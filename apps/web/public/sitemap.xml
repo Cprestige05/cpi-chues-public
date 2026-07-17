@@ -1,0 +1,256 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+
+  <!-- ═══ PAGE PILIER — Logement enseignant Sénégal ═══ -->
+  <url>
+    <loc>https://cpi-chues.com/logement-enseignant-senegal</loc>
+    <lastmod>2026-06-01</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>1.0</priority>
+    <image:image>
+      <image:loc>https://res.cloudinary.com/dhh5g4a2h/image/upload/v1776947849/Famille_africaine_devant_leur_maison_moderne_xobzb4.png</image:loc>
+      <image:title>Programme logement enseignants Sénégal — CPI × CHUES Thiès</image:title>
+      <image:caption>Villas et parcelles viabilisées à Ngolfagnick, Thiès pour les enseignants membres CHUES</image:caption>
+    </image:image>
+  </url>
+
+  <!-- ═══ PAGE D'ACCUEIL ═══ -->
+  <url>
+    <loc>https://cpi-chues.com/</loc>
+    <lastmod>2026-06-01</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>1.0</priority>
+    <image:image>
+      <image:loc>https://res.cloudinary.com/dhh5g4a2h/image/upload/v1776947849/Maison_moderne_et_famille_souriante_y8szh0.png</image:loc>
+      <image:title>CPI CHUES — Programme immobilier pour enseignants du Sénégal</image:title>
+      <image:caption>Villas clé en main et parcelles viabilisées à Ngolfagnick, Thiès — financement CBAO</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://res.cloudinary.com/dhh5g4a2h/image/upload/v1776770076/Famille_africaine_devant_une_maison_moderne_mlbhdo.png</image:loc>
+      <image:title>Famille enseignante devant sa villa CPI CHUES à Thiès</image:title>
+      <image:caption>Programme CPI × CHUES — propriété accessible aux enseignants du Sénégal</image:caption>
+    </image:image>
+  </url>
+
+  <!-- ═══ VILLAS ═══ -->
+  <url>
+    <loc>https://cpi-chues.com/villas</loc>
+    <lastmod>2026-06-01</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <image:image>
+      <image:loc>https://res.cloudinary.com/dhh5g4a2h/image/upload/v1776947849/Famille_africaine_devant_leur_maison_moderne_xobzb4.png</image:loc>
+      <image:title>Villas F3, F4, F4 R+1 pour enseignants — Programme CPI CHUES Thiès</image:title>
+      <image:caption>Villas clé en main à partir de 29 700 000 FCFA — Ngolfagnick, Thiès</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://res.cloudinary.com/dhh5g4a2h/image/upload/v1776770076/Famille_africaine_devant_une_maison_moderne_mlbhdo.png</image:loc>
+      <image:title>Villa enseignant Sénégal — Programme CPI CHUES financement CBAO</image:title>
+      <image:caption>Financement CBAO jusqu'à 25 ans — accès à la propriété pour les enseignants</image:caption>
+    </image:image>
+  </url>
+
+  <!-- Villa F3 -->
+  <url>
+    <loc>https://cpi-chues.com/villas/f3</loc>
+    <lastmod>2026-06-01</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <image:image>
+      <image:loc>https://res.cloudinary.com/dhh5g4a2h/image/upload/v1776947849/Famille_africaine_devant_leur_maison_moderne_xobzb4.png</image:loc>
+      <image:title>Villa F3 85 m² pour enseignants — Programme CPI CHUES Thiès Sénégal</image:title>
+      <image:caption>Villa F3 — 2 chambres, 85 m², clé en main — Ngolfagnick, Thiès — 29 700 000 FCFA</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://res.cloudinary.com/dhh5g4a2h/image/upload/v1776770961/IMG-20260407-WA0032_lawm4g.jpg</image:loc>
+      <image:title>Chantier villas CPI CHUES Ngolfagnick Thiès — avancement travaux</image:title>
+      <image:caption>Avancement chantier Programme CPI CHUES — Ngolfagnick, Thiès, Sénégal</image:caption>
+    </image:image>
+  </url>
+
+  <!-- Villa F4 -->
+  <url>
+    <loc>https://cpi-chues.com/villas/f4</loc>
+    <lastmod>2026-06-01</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <image:image>
+      <image:loc>https://res.cloudinary.com/dhh5g4a2h/image/upload/v1776770076/Famille_africaine_devant_une_maison_moderne_mlbhdo.png</image:loc>
+      <image:title>Villa F4 110 m² pour familles d'enseignants — Programme CPI CHUES Thiès</image:title>
+      <image:caption>Villa F4 RDC — 3 chambres, suite parentale, jardin privatif — 35 400 000 FCFA</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://res.cloudinary.com/dhh5g4a2h/image/upload/v1776770961/IMG-20260407-WA0032_lawm4g.jpg</image:loc>
+      <image:title>Chantier CPI CHUES — construction villas enseignants Ngolfagnick</image:title>
+      <image:caption>Avancement travaux programme immobilier enseignants — CPI CHUES Thiès</image:caption>
+    </image:image>
+  </url>
+
+  <!-- Villa F4 R+1 -->
+  <url>
+    <loc>https://cpi-chues.com/villas/f4-r1</loc>
+    <lastmod>2026-06-01</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <image:image>
+      <image:loc>https://res.cloudinary.com/dhh5g4a2h/image/upload/v1776947849/Maison_moderne_et_famille_souriante_y8szh0.png</image:loc>
+      <image:title>Villa F4 R+1 130 m² grande famille enseignants — Programme CPI CHUES</image:title>
+      <image:caption>Villa F4 R+1 — 4 chambres, terrasse, 2 niveaux — 48 200 000 FCFA — Thiès Sénégal</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://res.cloudinary.com/dhh5g4a2h/image/upload/v1776770961/IMG-20260407-WA0032_lawm4g.jpg</image:loc>
+      <image:title>Chantier villas F4 R+1 CPI CHUES — Ngolfagnick Thiès</image:title>
+      <image:caption>Construction programme CPI CHUES — villas deux niveaux pour grandes familles d'enseignants</image:caption>
+    </image:image>
+  </url>
+
+  <!-- ═══ PARCELLES ═══ -->
+  <url>
+    <loc>https://cpi-chues.com/parcelles</loc>
+    <lastmod>2026-06-01</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <image:image>
+      <image:loc>https://res.cloudinary.com/dhh5g4a2h/image/upload/v1777296506/ChatGPT_Image_21_avr._2026_16_24_20_cdw7zw.png</image:loc>
+      <image:title>Parcelles viabilisées enseignants Thiès — Titre foncier individuel CPI CHUES</image:title>
+      <image:caption>Lots 200-225 m² viabilisés à Ngolfagnick — eau, électricité, titre foncier — dès 8 500 000 FCFA</image:caption>
+    </image:image>
+  </url>
+
+  <url>
+    <loc>https://cpi-chues.com/parcelle-construction</loc>
+    <lastmod>2026-06-01</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://res.cloudinary.com/dhh5g4a2h/image/upload/v1777296506/ChatGPT_Image_21_avr._2026_16_24_20_cdw7zw.png</image:loc>
+      <image:title>Parcelle + Construction enseignants Thiès — Programme CPI CHUES</image:title>
+      <image:caption>Parcelle viabilisée + construction personnalisée à Ngolfagnick — financement CBAO disponible</image:caption>
+    </image:image>
+  </url>
+
+  <!-- ═══ PROGRAMMES ═══ -->
+  <url>
+    <loc>https://cpi-chues.com/programmes</loc>
+    <lastmod>2026-06-01</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://res.cloudinary.com/dhh5g4a2h/image/upload/v1776770076/Famille_africaine_devant_une_maison_moderne_mlbhdo.png</image:loc>
+      <image:title>Catalogue programmes immobiliers CPI CHUES — Villas et parcelles Thiès</image:title>
+      <image:caption>Tous les programmes CPI CHUES pour enseignants du Sénégal — F3, F4, F4 R+1, parcelles</image:caption>
+    </image:image>
+  </url>
+
+  <!-- ═══ FINANCEMENT ═══ -->
+  <url>
+    <loc>https://cpi-chues.com/financement</loc>
+    <lastmod>2026-06-01</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+    <image:image>
+      <image:loc>https://res.cloudinary.com/dhh5g4a2h/image/upload/v1776770076/Famille_africaine_devant_une_maison_moderne_mlbhdo.png</image:loc>
+      <image:title>Financement CBAO pour enseignants du Sénégal — Offre AM SA KER</image:title>
+      <image:caption>Crédit immobilier CBAO jusqu'à 25 ans — taux préférentiel fonctionnaires de l'éducation</image:caption>
+    </image:image>
+  </url>
+
+  <!-- ═══ SIMULATEUR ═══ -->
+  <url>
+    <loc>https://cpi-chues.com/simulateur</loc>
+    <lastmod>2026-06-01</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+
+  <!-- ═══ COMMENT ÇA MARCHE ═══ -->
+  <url>
+    <loc>https://cpi-chues.com/comment-ca-marche</loc>
+    <lastmod>2026-06-01</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://res.cloudinary.com/dhh5g4a2h/image/upload/v1776770961/IMG-20260407-WA0032_lawm4g.jpg</image:loc>
+      <image:title>Comment devenir propriétaire enseignant avec CPI CHUES — 6 étapes</image:title>
+      <image:caption>Processus d'acquisition : inscription, dossier CBAO, contrat, chantier, remise des clés</image:caption>
+    </image:image>
+  </url>
+
+  <!-- ═══ ACTUALITÉS ═══ -->
+  <url>
+    <loc>https://cpi-chues.com/actualites</loc>
+    <lastmod>2026-06-01</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://res.cloudinary.com/dhh5g4a2h/image/upload/v1776770961/IMG-20260407-WA0032_lawm4g.jpg</image:loc>
+      <image:title>Actualités CPI Immobilier — Programme enseignants Sénégal</image:title>
+      <image:caption>Dernières nouvelles du programme CPI CHUES — avancement chantier et offres</image:caption>
+    </image:image>
+  </url>
+
+  <!-- ═══ À PROPOS & CONTACT ═══ -->
+  <url>
+    <loc>https://cpi-chues.com/about</loc>
+    <lastmod>2026-06-01</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://res.cloudinary.com/dhh5g4a2h/image/upload/v1776770961/IMG-20260407-WA0032_lawm4g.jpg</image:loc>
+      <image:title>CPI — Compagnie Prestige Immobilier — Promoteur enseignants Sénégal</image:title>
+      <image:caption>CPI Immobilier, promoteur spécialisé logements enseignants du Sénégal depuis 2014 — Ngolfagnick, Thiès</image:caption>
+    </image:image>
+  </url>
+
+  <url>
+    <loc>https://cpi-chues.com/contact</loc>
+    <lastmod>2026-06-01</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+
+  <url>
+    <loc>https://cpi-chues.com/faq</loc>
+    <lastmod>2026-06-01</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+
+  <!-- ═══ PAGES RÉGIONALES — longue traîne ═══ -->
+  <url><loc>https://cpi-chues.com/logement-enseignant-dakar</loc><lastmod>2026-06-01</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://cpi-chues.com/logement-enseignant-thies</loc><lastmod>2026-06-01</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://cpi-chues.com/logement-enseignant-diourbel</loc><lastmod>2026-06-01</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://cpi-chues.com/logement-enseignant-saint-louis</loc><lastmod>2026-06-01</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://cpi-chues.com/logement-enseignant-kaolack</loc><lastmod>2026-06-01</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://cpi-chues.com/logement-enseignant-ziguinchor</loc><lastmod>2026-06-01</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://cpi-chues.com/logement-enseignant-louga</loc><lastmod>2026-06-01</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://cpi-chues.com/logement-enseignant-fatick</loc><lastmod>2026-06-01</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://cpi-chues.com/logement-enseignant-kolda</loc><lastmod>2026-06-01</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://cpi-chues.com/logement-enseignant-tambacounda</loc><lastmod>2026-06-01</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://cpi-chues.com/logement-enseignant-matam</loc><lastmod>2026-06-01</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://cpi-chues.com/logement-enseignant-kaffrine</loc><lastmod>2026-06-01</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://cpi-chues.com/logement-enseignant-sedhiou</loc><lastmod>2026-06-01</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://cpi-chues.com/logement-enseignant-kedougou</loc><lastmod>2026-06-01</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
+
+  <!-- ═══ PAGES LÉGALES ═══ -->
+  <url>
+    <loc>https://cpi-chues.com/mentions-legales</loc>
+    <lastmod>2026-06-01</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.3</priority>
+  </url>
+  <url>
+    <loc>https://cpi-chues.com/confidentialite</loc>
+    <lastmod>2026-06-01</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.3</priority>
+  </url>
+  <url>
+    <loc>https://cpi-chues.com/cgu</loc>
+    <lastmod>2026-06-01</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.3</priority>
+  </url>
+
+</urlset>

@@ -1,0 +1,30 @@
+User-agent: *
+Allow: /
+
+# Espaces privés — non indexables
+Disallow: /superadmin
+Disallow: /superadmin/
+Disallow: /admin
+Disallow: /admin/
+Disallow: /agent
+Disallow: /agent/
+Disallow: /dashboard
+Disallow: /dashboard/
+Disallow: /connexion
+Disallow: /inscription
+Disallow: /inscription/
+Disallow: /en-attente-validation
+Disallow: /inscription-refusee
+Disallow: /reset-password
+Disallow: /forgot-password
+Disallow: /setup-admin
+Disallow: /notifications
+Disallow: /reserve-parcelle
+Disallow: /reserve-villa
+Disallow: /hcgi/
+
+# APIs et ressources techniques
+Disallow: /api/
+Disallow: /_pb/
+
+Sitemap: https://cpi-chues.com/sitemap.xml

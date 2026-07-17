@@ -1,0 +1,23 @@
+node_modules/
+dist/
+.DS_Store
+*.local
+apps/web/.vite/
+apps/api/node_modules/
+apps/pocketbase/node_modules/
+/tmp/
+.env
+.env.*
+!.env.example
+apps/web/.prerender-routes.json
+
+# Config locale Claude Code + worktrees (contiennent des secrets)
+.claude/
+
+# Données PocketBase (base SQLite : données clients réelles, ne jamais versionner)
+apps/pocketbase/pb_data/
+
+# Archives et artefacts de build à la racine
+/*.tar.gz
+/*.zip
+/CPI-CHUES DOSSIER_REPRISE_.pdf

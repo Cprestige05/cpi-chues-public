@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+    body { margin:0; padding:0; background:#f4f0eb; font-family:Arial,sans-serif; color:#333; }
+    .wrap { max-width:600px; margin:30px auto; background:#fff; border-radius:12px; overflow:hidden; box-shadow:0 4px 24px rgba(0,0,0,0.08); }
+    .header { background:#8B1A1A; padding:28px 32px; text-align:center; }
+    .header h1 { margin:0; color:#fff; font-size:22px; }
+    .header p  { margin:6px 0 0; color:rgba(255,255,255,.7); font-size:13px; }
+    .gold-bar  { height:3px; background:linear-gradient(90deg,#8B1A1A,#C8A96E,#8B1A1A); }
+    .body      { padding:32px; }
+    .reason-box { background:#fff8f0; border:1px solid #ffcc80; border-left:4px solid #e65100; border-radius:8px; padding:16px 20px; margin:20px 0; }
+    .reason-box p { margin:0; font-size:14px; color:#555; }
+    .reason-box strong { color:#e65100; display:block; margin-bottom:6px; }
+    .contact-box { background:#f9f5f0; border-radius:10px; padding:18px 20px; margin:24px 0; }
+    .cta        { display:block; margin:0 auto; background:#25D366; color:#fff; text-decoration:none; text-align:center; padding:14px 32px; border-radius:10px; font-size:15px; font-weight:700; }
+    .footer     { padding:20px 32px; background:#f9f5f0; text-align:center; font-size:12px; color:#aaa; border-top:1px solid #ede8e0; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="header">
+      <h1>CPI Immobilier — Dossier incomplet</h1>
+      <p>Information concernant votre demande d'inscription</p>
+    </div>
+    <div class="gold-bar"></div>
+    <div class="body">
+      <p style="font-size:15px;line-height:1.8">
+        Bonjour <strong>{{firstName}}</strong>,<br><br>
+        Après examen de votre dossier, notre équipe n'est pas en mesure de valider votre inscription pour le moment.
+      </p>
+
+      <div class="reason-box">
+        <strong>Motif communiqué par notre équipe :</strong>
+        <p>{{motif}}</p>
+      </div>
+
+      <p style="font-size:14px;line-height:1.8;color:#555">
+        Si vous pensez qu'il s'agit d'une erreur ou si vous souhaitez corriger votre dossier,
+        n'hésitez pas à nous contacter directement. Notre équipe reste disponible pour vous accompagner.
+      </p>
+
+      <div class="contact-box">
+        <p style="margin:0 0 12px;font-size:14px;font-weight:700;color:#333">Contactez-nous :</p>
+        <p style="margin:0 0 6px;font-size:13px;color:#666">📧 contact@cpi-chues.com</p>
+        <p style="margin:0;font-size:13px;color:#666">📞 +221 33 820 25 07 · +221 77 664 94 00</p>
+      </div>
+
+      <a class="cta" href="https://wa.me/221776649400?text=Bonjour%2C%20mon%20dossier%20a%20%C3%A9t%C3%A9%20refus%C3%A9%20et%20je%20souhaite%20avoir%20plus%20d%27informations.">
+        💬 Contacter notre équipe sur WhatsApp
+      </a>
+    </div>
+    <div class="footer">
+      CPI Immobilier SARL · Ngor Dakar · contact@cpi-chues.com<br>
+      Supervision : Mme Aminata Sall SY, Commissaire Principale
+    </div>
+  </div>
+</body>
+</html>

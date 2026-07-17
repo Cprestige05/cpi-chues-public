@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+    body { margin:0; padding:0; background:#f4f0eb; font-family:Arial,sans-serif; color:#333; }
+    .wrap { max-width:600px; margin:30px auto; background:#fff; border-radius:12px; overflow:hidden; box-shadow:0 4px 24px rgba(0,0,0,0.08); }
+    .header { background:#8B1A1A; padding:28px 32px; text-align:center; }
+    .header h1 { margin:0; color:#fff; font-size:22px; }
+    .header p  { margin:6px 0 0; color:rgba(255,255,255,.7); font-size:13px; }
+    .gold-bar  { height:3px; background:linear-gradient(90deg,#8B1A1A,#C8A96E,#8B1A1A); }
+    .body      { padding:32px; }
+    .icon      { width:72px; height:72px; background:#fff3e0; border-radius:50%; display:flex; align-items:center; justify-content:center; margin:0 auto 20px; font-size:36px; text-align:center; line-height:72px; }
+    .recap-box { background:#f9f5f0; border-radius:10px; padding:18px 20px; margin:20px 0; border:1px solid #e8e0d5; }
+    .recap-box .recap-title { font-size:12px; font-weight:700; text-transform:uppercase; letter-spacing:1px; color:#888; margin-bottom:14px; }
+    .recap-row { display:flex; justify-content:space-between; padding:8px 0; border-bottom:1px solid #f0ebe4; font-size:14px; }
+    .recap-row:last-child { border-bottom:none; }
+    .recap-row .rl { color:#888; }
+    .recap-row .rv { font-weight:600; color:#111; text-align:right; max-width:60%; }
+    .info-box { background:#e8f4ff; border-radius:10px; padding:16px 20px; margin:20px 0; border-left:4px solid #3b82f6; font-size:14px; color:#1e40af; }
+    .steps { margin:24px 0; }
+    .step  { display:flex; gap:14px; padding:14px 0; border-bottom:1px solid #f0ebe4; }
+    .step:last-child { border-bottom:none; }
+    .step-num { width:32px; height:32px; min-width:32px; background:#8B1A1A; color:#fff; border-radius:50%; display:flex; align-items:center; justify-content:center; font-weight:700; font-size:14px; text-align:center; line-height:32px; }
+    .step-body p { margin:0; font-size:14px; }
+    .step-body strong { font-size:14px; color:#111; }
+    .cta  { display:block; margin:28px auto 0; background:#8B1A1A; color:#fff; text-decoration:none; text-align:center; padding:14px 32px; border-radius:10px; font-size:15px; font-weight:700; }
+    .footer { padding:20px 32px; background:#f9f5f0; text-align:center; font-size:12px; color:#aaa; border-top:1px solid #ede8e0; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="header">
+      <h1>CPI Immobilier — Inscription reçue ✓</h1>
+      <p>Votre demande a bien été enregistrée</p>
+    </div>
+    <div class="gold-bar"></div>
+    <div class="body">
+      <div class="icon">📋</div>
+      <h2 style="text-align:center;margin:0 0 8px;font-size:20px">Merci {{firstName}} !</h2>
+      <p style="text-align:center;color:#666;font-size:14px;margin-bottom:24px">
+        Votre inscription au programme CPI × CHUES a bien été reçue.<br>
+        Notre équipe va examiner votre dossier dans les meilleurs délais.
+      </p>
+
+      <div class="recap-box">
+        <div class="recap-title">Récapitulatif de votre inscription</div>
+        <div class="recap-row">
+          <span class="rl">Nom complet</span>
+          <span class="rv">{{firstName}} {{lastName}}</span>
+        </div>
+        <div class="recap-row">
+          <span class="rl">Email</span>
+          <span class="rv">{{email}}</span>
+        </div>
+        <div class="recap-row">
+          <span class="rl">Téléphone</span>
+          <span class="rv">{{phone}}</span>
+        </div>
+        <div class="recap-row">
+          <span class="rl">Région / Pays</span>
+          <span class="rv">{{region}}</span>
+        </div>
+        <div class="recap-row">
+          <span class="rl">N° Accréditif CHUES</span>
+          <span class="rv">{{matricule_chues}}</span>
+        </div>
+        <div class="recap-row">
+          <span class="rl">Type de bien</span>
+          <span class="rv">{{typologie}}</span>
+        </div>
+        <div class="recap-row">
+          <span class="rl">Programme souhaité</span>
+          <span class="rv">{{programme}}</span>
+        </div>
+        <div class="recap-row">
+          <span class="rl">Date d'inscription</span>
+          <span class="rv">{{date}}</span>
+        </div>
+      </div>
+
+      <div class="info-box">
+        ℹ️ Un conseiller CPI prendra contact avec vous pour confirmer la réception de votre dossier et vous guider dans les prochaines étapes.
+      </div>
+
+      <div class="steps">
+        <div class="step">
+          <div class="step-num">1</div>
+          <div class="step-body">
+            <strong>Attendre la validation de votre dossier</strong>
+            <p style="color:#666;margin-top:4px">Notre équipe examine votre inscription. Vous recevrez un email de confirmation dès que votre compte sera activé.</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num">2</div>
+          <div class="step-body">
+            <strong>Préparer vos documents</strong>
+            <p style="color:#666;margin-top:4px">Préparez dès maintenant : CNI ou Passeport valide, justificatif de domicile (moins de 3 mois), 3 derniers bulletins de salaire, accréditif CHUES.</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num">3</div>
+          <div class="step-body">
+            <strong>Accéder à votre espace personnel</strong>
+            <p style="color:#666;margin-top:4px">Une fois votre compte validé, connectez-vous sur cpi-chues.com pour suivre votre dossier en temps réel et soumettre vos documents.</p>
+          </div>
+        </div>
+      </div>
+
+      <a class="cta" href="{{dashboardUrl}}">Se connecter à mon espace →</a>
+    </div>
+    <div class="footer">
+      CPI Immobilier SARL · Ngor Dakar · contact@cpi-chues.com<br>
+      Supervision : Mme Aminata Sall SY, Commissaire Principale<br>
+      Ce message est automatique, merci de ne pas y répondre directement.
+    </div>
+  </div>
+</body>
+</html>

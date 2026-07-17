@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+    body { margin:0; padding:0; background:#f4f0eb; font-family:Arial,sans-serif; color:#333; }
+    .wrap { max-width:600px; margin:30px auto; background:#fff; border-radius:12px; overflow:hidden; box-shadow:0 4px 24px rgba(0,0,0,0.08); }
+    .header { background:#8B1A1A; padding:28px 32px; text-align:center; }
+    .header h1 { margin:0; color:#fff; font-size:22px; }
+    .header p  { margin:6px 0 0; color:rgba(255,255,255,.7); font-size:13px; }
+    .gold-bar  { height:3px; background:linear-gradient(90deg,#8B1A1A,#C8A96E,#8B1A1A); }
+    .body      { padding:32px; }
+    .icon      { width:72px; height:72px; background:#fff8e8; border-radius:50%; display:flex; align-items:center; justify-content:center; margin:0 auto 20px; font-size:36px; text-align:center; line-height:72px; }
+    .dossier-box { background:#f9f5f0; border-radius:10px; padding:18px 20px; margin:24px 0; border:1px solid #e8e0d5; text-align:center; }
+    .dossier-box .label { font-size:12px; color:#888; text-transform:uppercase; letter-spacing:1px; margin-bottom:6px; }
+    .dossier-box .numero { font-family:monospace; font-size:22px; color:#8B1A1A; font-weight:700; }
+    .details-table { width:100%; border-collapse:collapse; margin:20px 0; }
+    .details-table tr td { padding:10px 12px; font-size:14px; border-bottom:1px solid #f0ebe4; }
+    .details-table tr:last-child td { border-bottom:none; }
+    .details-table .td-label { color:#888; width:50%; }
+    .details-table .td-value { font-weight:600; color:#111; }
+    .highlight-box { background:#e8f5e9; border-radius:10px; padding:16px 20px; margin:20px 0; border-left:4px solid #2a9d8f; }
+    .highlight-box .hl-label { font-size:12px; color:#555; margin-bottom:4px; }
+    .highlight-box .hl-value { font-size:20px; font-weight:700; color:#2a9d8f; }
+    .steps { margin:24px 0; }
+    .step  { display:flex; gap:14px; padding:14px 0; border-bottom:1px solid #f0ebe4; }
+    .step:last-child { border-bottom:none; }
+    .step-num { width:32px; height:32px; min-width:32px; background:#8B1A1A; color:#fff; border-radius:50%; display:flex; align-items:center; justify-content:center; font-weight:700; font-size:14px; text-align:center; line-height:32px; }
+    .step-body p { margin:0; font-size:14px; }
+    .step-body strong { font-size:14px; color:#111; }
+    .cta  { display:block; margin:28px auto 0; background:#8B1A1A; color:#fff; text-decoration:none; text-align:center; padding:14px 32px; border-radius:10px; font-size:15px; font-weight:700; }
+    .footer { padding:20px 32px; background:#f9f5f0; text-align:center; font-size:12px; color:#aaa; border-top:1px solid #ede8e0; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="header">
+      <h1>CPI Immobilier — Commande confirmée 🎉</h1>
+      <p>Votre projet immobilier est officiellement lancé</p>
+    </div>
+    <div class="gold-bar"></div>
+    <div class="body">
+      <div class="icon">🏡</div>
+      <h2 style="text-align:center;margin:0 0 8px;font-size:20px">Félicitations {{firstName}} !</h2>
+      <p style="text-align:center;color:#666;font-size:14px;margin-bottom:24px">
+        Votre commande CPI Immobilier est officiellement enregistrée.<br>
+        Le suivi de chantier est maintenant activé dans votre espace personnel.
+      </p>
+
+      <div class="dossier-box">
+        <div class="label">Numéro de dossier</div>
+        <div class="numero">{{numero_dossier}}</div>
+      </div>
+
+      <table class="details-table">
+        <tr>
+          <td class="td-label">Type de bien</td>
+          <td class="td-value">{{type_bien}}</td>
+        </tr>
+        <tr>
+          <td class="td-label">Surface</td>
+          <td class="td-value">{{surface}} m²</td>
+        </tr>
+        <tr>
+          <td class="td-label">Programme</td>
+          <td class="td-value">{{programme}}</td>
+        </tr>
+        <tr>
+          <td class="td-label">Prix total</td>
+          <td class="td-value">{{prix_total}} FCFA</td>
+        </tr>
+      </table>
+
+      <div class="highlight-box">
+        <div class="hl-label">Mensualité estimée</div>
+        <div class="hl-value">{{mensualite_totale}} FCFA / mois</div>
+      </div>
+
+      <div class="steps">
+        <div class="step">
+          <div class="step-num">1</div>
+          <div class="step-body">
+            <strong>Suivre l'avancement du chantier</strong>
+            <p style="color:#666;margin-top:4px">Connectez-vous à votre espace personnel, rubrique « Mon chantier », pour suivre chaque étape en temps réel avec photos et rapports.</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num">2</div>
+          <div class="step-body">
+            <strong>Consulter votre échéancier</strong>
+            <p style="color:#666;margin-top:4px">Retrouvez le détail de vos mensualités et les dates de paiement dans la rubrique « Mon échéancier ».</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num">3</div>
+          <div class="step-body">
+            <strong>Rester en contact</strong>
+            <p style="color:#666;margin-top:4px">Votre conseiller CPI est disponible pour toute question : +221 33 820 25 07 ou contact@cpi-chues.com.</p>
+          </div>
+        </div>
+      </div>
+
+      <a class="cta" href="{{dashboard_url}}">Accéder à mon espace →</a>
+    </div>
+    <div class="footer">
+      CPI Immobilier SARL · Ngor Dakar · contact@cpi-chues.com<br>
+      Supervision : Mme Aminata Sall SY, Commissaire Principale
+    </div>
+  </div>
+</body>
+</html>

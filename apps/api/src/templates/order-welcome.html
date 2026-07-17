@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <style>
+    body { font-family: Arial, sans-serif; line-height: 1.6; color: #333; }
+    .container { max-width: 600px; margin: 0 auto; padding: 20px; }
+    .header { background: linear-gradient(135deg, #007bff 0%, #0056b3 100%); color: white; padding: 30px; border-radius: 5px 5px 0 0; text-align: center; }
+    .header h1 { margin: 0; font-size: 28px; }
+    .header p { margin: 10px 0 0 0; font-size: 14px; opacity: 0.9; }
+    .content { background-color: #f9f9f9; padding: 30px; border-radius: 0 0 5px 5px; }
+    .section { margin-bottom: 25px; }
+    .section-title { font-size: 14px; font-weight: bold; color: #007bff; text-transform: uppercase; margin-bottom: 10px; border-bottom: 2px solid #007bff; padding-bottom: 5px; }
+    .info-row { display: flex; justify-content: space-between; padding: 8px 0; border-bottom: 1px solid #eee; }
+    .info-label { font-weight: bold; color: #555; }
+    .info-value { color: #333; text-align: right; }
+    .highlight { background-color: #e7f3ff; padding: 15px; border-left: 4px solid #007bff; margin: 15px 0; border-radius: 3px; }
+    .highlight-value { font-size: 18px; font-weight: bold; color: #007bff; }
+    .button-group { text-align: center; margin: 25px 0; }
+    .button { display: inline-block; background-color: #007bff; color: white; padding: 12px 30px; text-decoration: none; border-radius: 5px; margin: 0 10px; font-weight: bold; }
+    .button:hover { background-color: #0056b3; }
+    .button-secondary { background-color: #6c757d; }
+    .button-secondary:hover { background-color: #5a6268; }
+    .footer { margin-top: 30px; font-size: 12px; color: #666; text-align: center; border-top: 1px solid #eee; padding-top: 20px; }
+    .footer p { margin: 5px 0; }
+    .cpi-logo { font-size: 16px; font-weight: bold; color: #007bff; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <h1>🎉 Bienvenue!</h1>
+      <p>Votre commande a été créée avec succès</p>
+    </div>
+    <div class="content">
+      <p>Bonjour <strong>{{firstName}}</strong>,</p>
+      <p>Nous sommes heureux de vous confirmer que votre commande a été créée et approuvée par CPI Immobilier. Vous êtes maintenant en route vers l'acquisition de votre bien immobilier!</p>
+
+      <div class="section">
+        <div class="section-title">📋 Détails de votre commande</div>
+        <div class="info-row">
+          <span class="info-label">Numéro de dossier:</span>
+          <span class="info-value"><strong>{{numero_dossier}}</strong></span>
+        </div>
+        <div class="info-row">
+          <span class="info-label">Type de bien:</span>
+          <span class="info-value">{{type_bien}}</span>
+        </div>
+        <div class="info-row">
+          <span class="info-label">Surface:</span>
+          <span class="info-value">{{surface}} m²</span>
+        </div>
+        <div class="info-row">
+          <span class="info-label">Programme:</span>
+          <span class="info-value">{{programme}}</span>
+        </div>
+      </div>
+
+      <div class="section">
+        <div class="section-title">💰 Informations financières</div>
+        <div class="info-row">
+          <span class="info-label">Prix total:</span>
+          <span class="info-value"><strong>{{prix_total}} FCFA</strong></span>
+        </div>
+        <div class="highlight">
+          <div style="font-size: 12px; color: #666; margin-bottom: 5px;">Mensualité estimée:</div>
+          <div class="highlight-value">{{mensualite_totale}} FCFA</div>
+        </div>
+      </div>
+
+      <div class="section">
+        <div class="section-title">📊 Prochaines étapes</div>
+        <p>Voici ce que vous devez faire maintenant:</p>
+        <ol>
+          <li>Accédez à votre tableau de bord pour consulter le détail de votre échéancier</li>
+          <li>Téléchargez votre convention de financement</li>
+          <li>Effectuez votre premier paiement selon le calendrier établi</li>
+          <li>Suivez l'avancement de votre dossier en temps réel</li>
+        </ol>
+      </div>
+
+      <div class="button-group">
+        <a href="{{dashboard_url}}/echeancier" class="button">Voir mon échéancier</a>
+        <a href="{{dashboard_url}}/commandes/{{order_id}}" class="button button-secondary">Détails de la commande</a>
+      </div>
+
+      <div class="section">
+        <p><strong>Questions?</strong> Notre équipe est à votre disposition pour vous aider. N'hésitez pas à nous contacter:</p>
+        <p style="margin: 10px 0;">
+          📧 <a href="mailto:support@cpi-chues.com" style="color: #007bff; text-decoration: none;">support@cpi-chues.com</a><br>
+          📞 +221 77 XXX XXXX
+        </p>
+      </div>
+
+      <p>Merci de votre confiance et bienvenue dans la famille CPI Immobilier!</p>
+      <p>Cordialement,<br><strong>L'équipe CPI Immobilier</strong></p>
+    </div>
+    <div class="footer">
+      <p><span class="cpi-logo">CPI IMMOBILIER</span></p>
+      <p>&copy; 2025 CPI Immobilier. Tous droits réservés.</p>
+      <p>Dakar, Sénégal</p>
+    </div>
+  </div>
+</body>
+</html>

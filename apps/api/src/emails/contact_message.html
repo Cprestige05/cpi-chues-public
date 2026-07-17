@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nouveau message de contact</title>
+  <style>
+    body { font-family: Arial, sans-serif; line-height: 1.6; color: #333; margin: 0; padding: 0; background-color: #f4f4f4; }
+    .container { max-width: 600px; margin: 30px auto; background: #fff; border-radius: 8px; overflow: hidden; box-shadow: 0 2px 8px rgba(0,0,0,0.08); }
+    .header { background-color: #8B1A1A; padding: 28px 30px; text-align: center; }
+    .header h1 { color: #fff; margin: 0; font-size: 22px; font-weight: bold; letter-spacing: 0.5px; }
+    .header p { color: #C8A96E; margin: 6px 0 0; font-size: 14px; }
+    .content { padding: 30px; }
+    .label { font-size: 11px; font-weight: bold; text-transform: uppercase; letter-spacing: 1px; color: #8B1A1A; margin-bottom: 4px; }
+    .value { font-size: 15px; color: #222; margin-bottom: 20px; padding: 10px 14px; background: #f9f7f4; border-left: 3px solid #C8A96E; border-radius: 0 4px 4px 0; }
+    .message-box { font-size: 15px; color: #333; background: #f9f7f4; border-left: 3px solid #C8A96E; padding: 14px; border-radius: 0 4px 4px 0; white-space: pre-wrap; line-height: 1.7; }
+    .divider { border: none; border-top: 1px solid #eee; margin: 24px 0; }
+    .cta { text-align: center; margin: 28px 0 10px; }
+    .cta a { display: inline-block; background: #8B1A1A; color: #fff; text-decoration: none; padding: 12px 28px; border-radius: 6px; font-weight: bold; font-size: 14px; }
+    .footer { background: #1C0A10; padding: 18px 30px; text-align: center; }
+    .footer p { color: rgba(255,255,255,0.4); font-size: 12px; margin: 0; }
+    .footer a { color: #C8A96E; text-decoration: none; }
+    @media (max-width: 600px) { .content { padding: 20px; } }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <h1>📩 Nouveau message de contact</h1>
+      <p>Reçu depuis le formulaire de contact du site</p>
+    </div>
+    <div class="content">
+
+      <div class="label">Nom complet</div>
+      <div class="value">{{nom}}</div>
+
+      <div class="label">Adresse email</div>
+      <div class="value"><a href="mailto:{{email}}" style="color:#8B1A1A;">{{email}}</a></div>
+
+      <div class="label">Téléphone</div>
+      <div class="value">{{telephone}}</div>
+
+      <div class="label">Sujet</div>
+      <div class="value">{{sujet}}</div>
+
+      <hr class="divider">
+
+      <div class="label">Message</div>
+      <div class="message-box">{{message}}</div>
+
+      <div class="cta">
+        <a href="https://cpi-chues.com/superadmin/leads">Voir dans le tableau de bord →</a>
+      </div>
+
+    </div>
+    <div class="footer">
+      <p>&copy; 2025 CPI Immobilier SARL · <a href="https://cpi-chues.com">cpi-chues.com</a></p>
+    </div>
+  </div>
+</body>
+</html>

@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+    body { margin:0; padding:0; background:#f4f0eb; font-family:Arial,sans-serif; color:#333; }
+    .wrap { max-width:600px; margin:30px auto; background:#fff; border-radius:12px; overflow:hidden; box-shadow:0 4px 24px rgba(0,0,0,0.08); }
+    .header { background:#8B1A1A; padding:28px 32px; text-align:center; }
+    .header h1 { margin:0; color:#fff; font-size:22px; letter-spacing:.5px; }
+    .header p  { margin:6px 0 0; color:rgba(255,255,255,.7); font-size:13px; }
+    .gold-bar  { height:3px; background:linear-gradient(90deg,#8B1A1A,#C8A96E,#8B1A1A); }
+    .body      { padding:32px; }
+    .badge     { display:inline-block; background:#e8f5e9; color:#2e7d32; border:1px solid #a5d6a7; padding:4px 14px; border-radius:20px; font-size:12px; font-weight:700; margin-bottom:20px; }
+    .doc-box   { background:#f9f5f0; border-radius:10px; padding:20px; margin:20px 0; border-left:4px solid #C8A96E; }
+    .doc-box p { margin:0 0 8px; font-size:14px; }
+    .doc-box .label { color:#888; font-size:12px; font-weight:600; text-transform:uppercase; letter-spacing:.5px; }
+    .doc-box .value { color:#333; font-size:15px; font-weight:700; margin-top:2px; }
+    .info-grid { background:#fff; border:1px solid #ede8e0; border-radius:10px; overflow:hidden; margin:20px 0; }
+    .info-row  { display:flex; justify-content:space-between; padding:10px 16px; border-bottom:1px solid #ede8e0; font-size:13px; }
+    .info-row:last-child { border-bottom:none; }
+    .info-label { color:#888; font-weight:600; }
+    .info-value { color:#333; font-weight:500; }
+    .cta { display:block; margin:24px auto 0; background:#8B1A1A; color:#fff; text-decoration:none; text-align:center; padding:14px 32px; border-radius:10px; font-size:15px; font-weight:700; }
+    .footer { padding:20px 32px; background:#f9f5f0; text-align:center; font-size:12px; color:#aaa; border-top:1px solid #ede8e0; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="header">
+      <h1>CPI CHUES — Nouveau document reçu</h1>
+      <p>Action requise : validation du document</p>
+    </div>
+    <div class="gold-bar"></div>
+    <div class="body">
+      <span class="badge">📄 Nouveau document soumis</span>
+      <p style="font-size:15px;line-height:1.7">
+        Bonjour,<br><br>
+        Un client vient de soumettre un document CBAO sur la plateforme CPI CHUES.
+        Veuillez vous connecter pour le valider ou le rejeter.
+      </p>
+
+      <div class="doc-box">
+        <p class="label">Document reçu</p>
+        <p class="value">{{docNom}}</p>
+      </div>
+
+      <div class="info-grid">
+        <div class="info-row"><span class="info-label">Client</span>         <span class="info-value">{{clientNom}}</span></div>
+        <div class="info-row"><span class="info-label">Email client</span>   <span class="info-value">{{clientEmail}}</span></div>
+        <div class="info-row"><span class="info-label">N° dossier</span>     <span class="info-value">#{{refId}}</span></div>
+        <div class="info-row"><span class="info-label">Type document</span>  <span class="info-value">{{docType}}</span></div>
+        <div class="info-row"><span class="info-label">Date soumission</span><span class="info-value">{{dateEnvoi}}</span></div>
+      </div>
+
+      <p style="font-size:13px;color:#666;line-height:1.6">
+        Connectez-vous à l'interface d'administration pour consulter le document,
+        vérifier son authenticité et prendre une décision (valider ou rejeter).
+      </p>
+
+      <a class="cta" href="{{adminLink}}">Voir le dossier et valider →</a>
+    </div>
+    <div class="footer">
+      CPI CHUES Immobilier · <a href="https://cpi-chues.com" style="color:#C8A96E;">cpi-chues.com</a> ·
+      <a href="mailto:contact@cpi-chues.com" style="color:#C8A96E;">contact@cpi-chues.com</a>
+    </div>
+  </div>
+</body>
+</html>
