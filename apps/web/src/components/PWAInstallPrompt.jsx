@@ -168,7 +168,7 @@ function PWABanner({ onInstall, onDismiss }) {
       <div className="mx-auto max-w-lg mb-4 px-4">
         <div className="bg-white rounded-2xl shadow-2xl border border-gray-200 p-4 flex items-center gap-4">
           {/* App icon */}
-          <div className="w-12 h-12 rounded-xl bg-[#8B1A1A] flex items-center justify-center text-2xl flex-shrink-0 shadow-sm">
+          <div className="w-12 h-12 rounded-xl bg-[#1400FF] flex items-center justify-center text-2xl flex-shrink-0 shadow-sm">
             🏠
           </div>
 
@@ -186,7 +186,7 @@ function PWABanner({ onInstall, onDismiss }) {
           <div className="flex flex-col gap-2 flex-shrink-0">
             <button
               onClick={handleInstall}
-              className="flex items-center gap-1.5 px-3 py-2 rounded-xl bg-[#8B1A1A] text-white text-xs font-semibold hover:bg-[#7a1717] transition-colors shadow-sm"
+              className="flex items-center gap-1.5 px-3 py-2 rounded-xl bg-[#1400FF] text-white text-xs font-semibold hover:bg-[#0E00CC] transition-colors shadow-sm"
             >
               <Download className="w-3.5 h-3.5" />
               Installer

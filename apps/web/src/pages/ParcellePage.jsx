@@ -21,7 +21,7 @@ import WhatsAppButton from '@/components/WhatsAppButton.jsx';
 import pb from '@/lib/pocketbaseClient.js';
 import { trackEvent } from '@/lib/analytics.js';
 import { useAuth } from '@/contexts/AuthContext.jsx';
-import { fadeUp, stagger, BURGUNDY, GOLD, DARK, CREAM } from '@/lib/motion.js';
+import { fadeUp, stagger, BURGUNDY, GOLD, GOLD_DARK, DARK, CREAM } from '@/lib/motion.js';
 
 /* ── helpers ─────────────────────────────────────────────────────────────── */
 const fmt    = (n) => Number(n).toLocaleString('fr-FR');
@@ -40,16 +40,11 @@ const STATUT = {
 };
 const getStatut = (s) => STATUT[s] || { label: s || '—', bg: '#f3f4f6', text: '#6b7280', dot: '#9ca3af', badge: '#6b7280' };
 
-/* ── Couleurs des îlots (cycle de 8) ────────────────────────────────────── */
+/* ── Couleurs des îlots (charte : bleu / bordeaux / or) ──────────────────── */
 const ILOT_PALETTE = [
-  { bg: '#fef2f2', border: '#fecaca', text: '#b91c1c', dot: '#ef4444' },  // red
-  { bg: '#eff6ff', border: '#bfdbfe', text: '#1d4ed8', dot: '#3b82f6' },  // blue
-  { bg: '#f0fdf4', border: '#bbf7d0', text: '#15803d', dot: '#22c55e' },  // green
-  { bg: '#fefce8', border: '#fde68a', text: '#a16207', dot: '#eab308' },  // yellow
-  { bg: '#f5f3ff', border: '#ddd6fe', text: '#6d28d9', dot: '#8b5cf6' },  // purple
-  { bg: '#fff7ed', border: '#fed7aa', text: '#c2410c', dot: '#f97316' },  // orange
-  { bg: '#ecfeff', border: '#a5f3fc', text: '#0e7490', dot: '#06b6d4' },  // cyan
-  { bg: '#fdf4ff', border: '#f0abfc', text: '#a21caf', dot: '#d946ef' },  // fuchsia
+  { bg: '#eef0ff', border: '#c7ccff', text: '#1400FF', dot: '#1400FF' },  // bleu
+  { bg: '#fbeeee', border: '#e8cfce', text: '#5D1615', dot: '#5D1615' },  // bordeaux
+  { bg: '#fdf6ec', border: '#f2ddb8', text: '#9a6410', dot: '#D38918' },  // or
 ];
 const ilotColor = (ilotNum) => ILOT_PALETTE[(Number(ilotNum) - 1) % ILOT_PALETTE.length];
 
@@ -71,7 +66,7 @@ const FALLBACK_LOTS = [
 const STRENGTHS = [
   { icon: ShieldCheck, title: 'Sécurité juridique',        desc: 'Titre foncier individuel remis à chaque propriétaire.' },
   { icon: MapPin,      title: 'Viabilisation totale',      desc: 'Eau, électricité et voirie accessibles.' },
-  { icon: Banknote,    title: 'Financement CBAO',           desc: 'Crédit immobilier sur 25 ans, taux préférentiel CHUES.' },
+  { icon: Banknote,    title: 'Financement bancaire',           desc: 'Crédit immobilier sur 25 ans, taux préférentiel CHUES.' },
   { icon: Landmark,    title: 'Cadre légal CHUES',          desc: 'Convention tripartite signée le 07/01/2026.' },
   { icon: Clock,       title: 'Construire à votre rythme', desc: 'La construction peut venir quand vous voulez.' },
   { icon: Building2,   title: 'Option villa',               desc: "Combinez parcelle + construction d'une villa CPI." },
@@ -80,16 +75,16 @@ const FAQ_ITEMS = [
   { q: "Puis-je acheter une parcelle sans être enseignant ?",  a: "Non, le programme est réservé aux membres de la CHUES en règle avec leurs cotisations." },
   { q: "Le titre foncier est-il individuel ?",                 a: "Oui. Chaque acquéreur reçoit un titre foncier individuel à son nom." },
   { q: "Puis-je construire immédiatement ?",                   a: "Oui, les terrains sont viabilisés. Vous pouvez aussi attendre." },
-  { q: "Comment est versé le financement CBAO ?",              a: "La CBAO effectue un versement unique à CPI. Vous remboursez sur 25 ans max." },
+  { q: "Comment est versé le financement bancaire ?",              a: "La banque partenaire effectue un versement unique à CPI. Vous remboursez sur 25 ans max." },
   { q: "Qu'est-ce qu'un lot en angle ou double façade ?",      a: "Un lot 'Angle' est en coin d'îlot (2 façades exposées sur la rue). 'Double Facade' signifie que le lot bénéficie d'une exposition sur deux voies publiques." },
-  { q: "Comment est fixé le remboursement mensuel ?",          a: "La CBAO fixe les conditions de remboursement (taux, durée, mensualité) après analyse de votre dossier. Contactez notre équipe pour une étude personnalisée." },
+  { q: "Comment est fixé le remboursement mensuel ?",          a: "La banque partenaire fixe les conditions de remboursement (taux, durée, mensualité) après analyse de votre dossier. Contactez notre équipe pour une étude personnalisée." },
 ];
 const ACQUISITION_FALLBACK = [
   { num:'01', label:'Inscription sur la plateforme', desc:"Créez votre compte, complétez vos informations et soumettez vos documents.", delai:null, color: BURGUNDY },
-  { num:'02', label:'Crédit conso CBAO',             desc:"Le dossier est étudié et validé par la CBAO.",                              delai:'48h max', color: GOLD },
-  { num:'03', label:'Signature du contrat',          desc:"Signez votre contrat de réservation pour sécuriser la parcelle.",           delai:null, color:'#1A3A5C' },
-  { num:'04', label:'Régularisation foncière CPI',   desc:"CPI prend en charge toutes les démarches administratives et foncières.",    delai:null, color:'#166534' },
-  { num:'05', label:'Remise du titre foncier',       desc:"Le titre foncier est remis personnellement à votre nom.",                   delai:null, color:'#7C3AED' },
+  { num:'02', label:'Crédit conso partenaire',             desc:"Le dossier est étudié et validé par la banque partenaire.",                              delai:'48h max', color: BURGUNDY },
+  { num:'03', label:'Signature du contrat',          desc:"Signez votre contrat de réservation pour sécuriser la parcelle.",           delai:null, color: BURGUNDY },
+  { num:'04', label:'Régularisation foncière CPI',   desc:"CPI prend en charge toutes les démarches administratives et foncières.",    delai:null, color: BURGUNDY },
+  { num:'05', label:'Remise du titre foncier',       desc:"Le titre foncier est remis personnellement à votre nom.",                   delai:null, color: BURGUNDY },
 ];
 
 /* ── Composants utilitaires ─────────────────────────────────────────────── */
@@ -105,7 +100,7 @@ const Reveal = ({ children, className = '', delay = 0 }) => {
 };
 
 const FaqItem = ({ q, a, open, toggle }) => (
-  <div className="border-b last:border-b-0" style={{ borderColor: 'rgba(200,169,110,0.15)' }}>
+  <div className="border-b last:border-b-0" style={{ borderColor: 'rgba(211,137,24,0.15)' }}>
     <button onClick={toggle} className="w-full flex items-center justify-between py-5 text-left gap-4 text-white/90 hover:text-white transition-colors font-medium" aria-expanded={open}>
       <span className="text-sm">{q}</span>
       <motion.span animate={{ rotate: open ? 180 : 0 }} transition={{ duration: 0.25 }}>
@@ -170,7 +165,7 @@ const LotCard = ({ lot, waNumber, ilotNum }) => {
         {/* Surface + forme */}
         <div className="flex items-center gap-3 flex-wrap">
           <span className="flex items-center gap-1 text-sm font-bold" style={{ color: DARK }}>
-            <Maximize2 size={13} style={{ color: GOLD }} />
+            <Maximize2 size={13} style={{ color: GOLD_DARK }} />
             {fmtSurface(lot.surface)}
           </span>
           {forme && (
@@ -190,7 +185,7 @@ const LotCard = ({ lot, waNumber, ilotNum }) => {
           )}
           {caracteristique && (
             <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[11px] font-semibold"
-              style={{ background: `${GOLD}15`, color: '#7A5C20', border: `1px solid ${GOLD}30` }}>
+              style={{ background: `${GOLD}15`, color: GOLD_DARK, border: `1px solid ${GOLD}30` }}>
               <Tag size={9} /> {caracteristique}
             </span>
           )}
@@ -367,10 +362,77 @@ const IlotAccordion = ({ ilotNum, lots, isExpanded, onToggle, waNumber }) => {
   );
 };
 
+/* ── Carte d'îlot (grille — niveau 1) ────────────────────────────────────── */
+const IlotCard = ({ ilotNum, lots, onSelect }) => {
+  const ic      = ilotColor(ilotNum);
+  const total   = lots.length;
+  const dispo   = lots.filter(l => l.statut === 'disponible').length;
+  const pct     = total ? Math.round(dispo / total * 100) : 0;
+  const surfaces = lots.map(l => parseInt(String(l.surface).replace(/[^\d]/g, ''), 10)).filter(n => !isNaN(n) && n > 0);
+  const minS = surfaces.length ? Math.min(...surfaces) : null;
+  const maxS = surfaces.length ? Math.max(...surfaces) : null;
+  const prices = lots.map(l => Number(l.prix)).filter(n => !isNaN(n) && n > 0);
+  const minP = prices.length ? Math.min(...prices) : null;
+
+  return (
+    <motion.button
+      onClick={() => onSelect(ilotNum)}
+      whileHover={{ y: -5 }}
+      className="group relative text-left rounded-3xl bg-white overflow-hidden flex flex-col transition-shadow hover:shadow-[0_16px_40px_rgba(21,14,61,0.10)]"
+      style={{ border: `1px solid ${ic.border}`, boxShadow: '0 2px 12px rgba(21,14,61,0.05)' }}>
+      <div className="h-1.5 w-full" style={{ background: ic.dot }} />
+      <div className="p-5 flex flex-col flex-1">
+        {/* En-tête */}
+        <div className="flex items-center gap-3 mb-4">
+          <div className="w-12 h-12 rounded-2xl flex items-center justify-center text-white font-black text-lg shrink-0"
+            style={{ background: ic.dot, boxShadow: `0 6px 16px ${ic.dot}45` }}>
+            {ilotNum}
+          </div>
+          <div className="min-w-0">
+            <div className="font-bold text-base leading-tight" style={{ color: DARK }}>Îlot {ilotNum}</div>
+            <div className="text-xs text-gray-500 mt-0.5">{total} lot{total > 1 ? 's' : ''}</div>
+          </div>
+          {dispo > 0 ? (
+            <span className="ml-auto inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-bold shrink-0"
+              style={{ background: '#dcfce7', color: '#166534' }}>
+              <span className="w-1.5 h-1.5 rounded-full bg-green-500" />{dispo} dispo
+            </span>
+          ) : (
+            <span className="ml-auto text-[11px] font-bold text-gray-400 shrink-0">Complet</span>
+          )}
+        </div>
+        {/* Jauge de disponibilité */}
+        <div className="mb-4">
+          <div className="w-full h-2 bg-gray-100 rounded-full overflow-hidden">
+            <div className="h-full rounded-full transition-all duration-700"
+              style={{ width: `${pct}%`, background: dispo > 0 ? '#22c55e' : '#94a3b8' }} />
+          </div>
+          <div className="text-[11px] text-gray-400 mt-1">{pct}% disponible</div>
+        </div>
+        {/* Fourchettes surface / prix */}
+        <div className="grid grid-cols-2 gap-3 mt-auto">
+          <div className="rounded-xl p-2.5" style={{ background: ic.bg }}>
+            <div className="flex items-center gap-1 text-[10px] text-gray-400 uppercase tracking-wide"><Ruler size={10} /> Surface</div>
+            <div className="text-sm font-bold mt-0.5" style={{ color: DARK }}>{minS ? (minS === maxS ? `${minS}` : `${minS}–${maxS}`) : '—'} m²</div>
+          </div>
+          <div className="rounded-xl p-2.5" style={{ background: ic.bg }}>
+            <div className="flex items-center gap-1 text-[10px] text-gray-400 uppercase tracking-wide"><Tag size={10} /> À partir de</div>
+            <div className="text-sm font-bold mt-0.5" style={{ color: DARK }}>{minP ? fmt(minP) : '—'}</div>
+          </div>
+        </div>
+        {/* CTA */}
+        <div className="flex items-center justify-end gap-1.5 mt-4 text-sm font-bold transition-transform group-hover:translate-x-0.5" style={{ color: ic.dot }}>
+          Voir les lots <ChevronRight size={15} />
+        </div>
+      </div>
+    </motion.button>
+  );
+};
+
 /* ══════════════════════════════════════════════════════════════════════════ */
 export default function ParcellePage() {
 
-  const { isAdminOrSuperAdmin } = useAuth();
+  const { isAdmin } = useAuth();
 
   /* ── État principal ──────────────────────────────────────────────────── */
   const [allLots,       setAllLots]       = useState([]);
@@ -443,7 +505,34 @@ export default function ParcellePage() {
       setLoadingAll(false);
     });
 
-    return () => { ok = false; };
+    // ── Synchro temps réel : refléter tout changement de statut des lots ──
+    let unsub = null;
+    pb.collection('biens').subscribe('*', (e) => {
+      if (!ok) return;
+      const r = e.record;
+      if (!r) return;
+      const isParcelle = r.typologie === 'PARCELLE_200' || r.typologie === 'PARCELLE_225';
+      setAllLots(prev => {
+        if (e.action === 'delete') return prev.filter(l => l.id !== r.id);
+        if (!isParcelle) return prev;
+        const mapped = {
+          id: r.id, ilot: r.ilot, numero_lot: r.numero_lot, statut: r.statut,
+          surface: r.surface, prix: r.prix, orientation: r.orientation,
+          notes_internes: r.notes_internes, zone: r.zone, typologie: r.typologie, programId: r.programId,
+        };
+        const idx = prev.findIndex(l => l.id === r.id);
+        if (idx === -1) return [...prev, mapped];
+        const next = prev.slice();
+        next[idx] = { ...next[idx], ...mapped };
+        return next;
+      });
+    }, { $autoCancel: false }).then(u => { unsub = u; }).catch(() => {});
+
+    return () => {
+      ok = false;
+      if (unsub) { try { unsub(); } catch { /* noop */ } }
+      else { try { pb.collection('biens').unsubscribe('*'); } catch { /* noop */ } }
+    };
   }, []);
 
   /* ── Données dérivées ────────────────────────────────────────────────── */
@@ -451,14 +540,14 @@ export default function ParcellePage() {
   // Filtrage global
   const filteredLots = useMemo(() => {
     return allLots.filter(lot => {
-      if (!isAdminOrSuperAdmin && lot.statut !== 'disponible') return false;
+      if (!isAdmin && lot.statut !== 'disponible') return false;
       if (filterStatut !== 'all' && lot.statut !== filterStatut) return false;
       if (searchLot && !String(lot.numero_lot).toLowerCase().includes(searchLot.toLowerCase())
           && !String(lot.ilot).toLowerCase().includes(searchLot.toLowerCase())) return false;
       if (selectedIlot !== 'tous' && String(lot.ilot) !== String(selectedIlot)) return false;
       return true;
     });
-  }, [allLots, filterStatut, searchLot, selectedIlot, isAdminOrSuperAdmin]);
+  }, [allLots, filterStatut, searchLot, selectedIlot, isAdmin]);
 
   // Groupement par îlot (trié numériquement)
   const groupedByIlot = useMemo(() => {
@@ -596,7 +685,7 @@ export default function ParcellePage() {
         <meta property="og:site_name" content="CPI Immobilier Sénégal" />
         <meta property="og:locale" content="fr_SN" />
         <meta property="og:title" content="Parcelles viabilisées pour enseignants — CPI Immobilier" />
-        <meta property="og:description" content="Parcelles viabilisées à Thiès avec titre foncier individuel. Programme exclusif enseignants, financement CBAO." />
+        <meta property="og:description" content="Parcelles viabilisées à Thiès avec titre foncier individuel. Programme exclusif enseignants, financement bancaire." />
         <meta property="og:url" content="https://cpi-chues.com/parcelles" />
         <meta property="og:image" content="https://res.cloudinary.com/dhh5g4a2h/image/upload/f_auto,q_auto/v1777296506/ChatGPT_Image_21_avr._2026_16_24_20_cdw7zw.png" />
         <meta property="og:image:width" content="1200" />
@@ -604,7 +693,7 @@ export default function ParcellePage() {
         <meta property="og:image:alt" content="Parcelles viabilisées à Thiès pour enseignants du Sénégal — CPI Immobilier" />
         <meta name="twitter:card" content="summary_large_image" />
         <meta name="twitter:title" content="Parcelles viabilisées pour enseignants — CPI Immobilier" />
-        <meta name="twitter:description" content="Parcelles viabilisées à Thiès avec titre foncier individuel. Programme exclusif enseignants, financement CBAO." />
+        <meta name="twitter:description" content="Parcelles viabilisées à Thiès avec titre foncier individuel. Programme exclusif enseignants, financement bancaire." />
         <meta name="twitter:image" content="https://res.cloudinary.com/dhh5g4a2h/image/upload/f_auto,q_auto/v1777296506/ChatGPT_Image_21_avr._2026_16_24_20_cdw7zw.png" />
         <script type="application/ld+json">{JSON.stringify({
           '@context': 'https://schema.org',
@@ -618,7 +707,7 @@ export default function ParcellePage() {
           '@context': 'https://schema.org',
           '@type': 'RealEstateListing',
           name: `Parcelles viabilisées pour enseignants — Ngolfagnick, Thiès (${overallStats.total} lots)`,
-          description: `${overallStats.total} lots viabilisés à Ngolfagnick, Thiès pour les enseignants du Sénégal membres CHUES. Superficie 200–225 m², eau, électricité, titre foncier individuel. Financement CBAO jusqu'à 25 ans.`,
+          description: `${overallStats.total} lots viabilisés à Ngolfagnick, Thiès pour les enseignants du Sénégal membres CHUES. Superficie 200–225 m², eau, électricité, titre foncier individuel. Financement bancaire jusqu'à 25 ans.`,
           url: 'https://cpi-chues.com/parcelles',
           image: 'https://images.unsplash.com/photo-1558618666-fcd25c85cd64?q=80&w=1600&auto=format&fit=crop',
           address: {
@@ -652,7 +741,7 @@ export default function ParcellePage() {
             { '@type': 'LocationFeatureSpecification', name: 'Réseau électrique SENELEC', value: true },
             { '@type': 'LocationFeatureSpecification', name: 'Voies goudronnées', value: true },
             { '@type': 'LocationFeatureSpecification', name: 'Titre foncier individuel', value: true },
-            { '@type': 'LocationFeatureSpecification', name: 'Financement CBAO disponible', value: true },
+            { '@type': 'LocationFeatureSpecification', name: 'Financement bancaire disponible', value: true },
           ],
           seller: {
             '@type': 'Organization',
@@ -674,10 +763,10 @@ export default function ParcellePage() {
 
       <Header />
 
-      <main className="min-h-screen" style={{ background: CREAM }}>
+      <main id="main-content" tabIndex={-1} className="min-h-screen" style={{ background: CREAM }}>
 
         {/* ═══ HERO ════════════════════════════════════════════════════════ */}
-        <section ref={heroRef} className="relative min-h-[85vh] flex items-center overflow-hidden" style={{ background: DARK }}>
+        <section ref={heroRef} className="relative min-h-[80vh] flex items-center overflow-hidden" style={{ background: DARK }}>
           <motion.div className="absolute inset-0 scale-110 bg-cover bg-center"
             style={{
               backgroundImage: parcelleCms['hero_background']?.image_url ? `url(${parcelleCms['hero_background'].image_url})` : 'none',
@@ -720,8 +809,8 @@ export default function ParcellePage() {
                   {[
                     { label: 'Lots disponibles', value: loadingAll ? '…' : String(overallStats.disponible), color: '#22c55e' },
                     { label: 'Îlots', value: loadingAll ? '…' : String(overallStats.nbIlots), color: GOLD },
-                    { label: 'Durée CBAO',        value: parcelleCms.duree_cbao?.title || '25 ans', color: '#60a5fa' },
-                    { label: 'Titre foncier',     value: 'Individuel', color: '#a78bfa' },
+                    { label: 'Durée du prêt',        value: parcelleCms.duree_cbao?.title || '25 ans', color: '#8AA0FF' },
+                    { label: 'Titre foncier',     value: 'Individuel', color: GOLD },
                   ].map(({ label, value, color }) => (
                     <div key={label} className="px-5 py-3 rounded-xl text-center"
                       style={{ background: 'rgba(255,255,255,0.06)', border: '1px solid rgba(255,255,255,0.1)' }}>
@@ -753,19 +842,19 @@ export default function ParcellePage() {
 
           <motion.div animate={{ y: [0, 8, 0] }} transition={{ repeat: Infinity, duration: 2 }}
             className="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-1">
-            <span className="text-white/30 text-xs">Explorer les îlots</span>
-            <ChevronDown size={16} className="text-white/30" />
+            <span className="text-white/60 text-xs">Explorer les îlots</span>
+            <ChevronDown size={16} className="text-white/60" />
           </motion.div>
         </section>
 
         {/* ═══ STATS GLOBALES ══════════════════════════════════════════════ */}
         <section style={{ background: DARK }}>
           <div className="max-w-6xl mx-auto px-5 sm:px-8 py-8">
-            <div className="grid grid-cols-3 gap-4">
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
               {[
                 { label: 'Total lots',    value: overallStats.total,      color: GOLD,      icon: Layers },
                 { label: 'Disponibles',   value: overallStats.disponible, color: '#22c55e', icon: CheckCircle2 },
-                { label: 'Îlots totaux',  value: overallStats.nbIlots,    color: '#a78bfa', icon: Grid3x3 },
+                { label: 'Îlots totaux',  value: overallStats.nbIlots,    color: '#8AA0FF', icon: Grid3x3 },
               ].map(({ label, value, color, icon: Icon }) => (
                 <div key={label} className="flex flex-col items-center py-5 rounded-2xl"
                   style={{ background: 'rgba(255,255,255,0.04)', border: '1px solid rgba(255,255,255,0.07)' }}>
@@ -773,10 +862,27 @@ export default function ParcellePage() {
                   <p className="text-2xl font-black" style={{ color }}>
                     {loadingAll ? '…' : value}
                   </p>
-                  <p className="text-white/40 text-xs uppercase tracking-wider mt-0.5">{label}</p>
+                  <p className="text-white/70 text-xs uppercase tracking-wider mt-0.5">{label}</p>
                 </div>
               ))}
             </div>
+
+            {/* Barre de disponibilité globale */}
+            {!loadingAll && overallStats.total > 0 && (
+              <div className="mt-5">
+                <div className="flex items-center justify-between text-xs mb-2">
+                  <span className="text-white/60 font-semibold uppercase tracking-wider">Disponibilité globale</span>
+                  <span className="font-bold" style={{ color: '#22c55e' }}>
+                    {Math.round(overallStats.disponible / overallStats.total * 100)}% disponible
+                    <span className="text-white/70 font-medium"> · {overallStats.disponible}/{overallStats.total} lots</span>
+                  </span>
+                </div>
+                <div className="w-full h-2.5 rounded-full overflow-hidden" style={{ background: 'rgba(255,255,255,0.08)' }}>
+                  <div className="h-full rounded-full transition-all duration-700"
+                    style={{ width: `${Math.round(overallStats.disponible / overallStats.total * 100)}%`, background: 'linear-gradient(90deg,#16a34a,#4ade80)' }} />
+                </div>
+              </div>
+            )}
           </div>
         </section>
 
@@ -876,12 +982,12 @@ export default function ParcellePage() {
                       <div className="absolute top-4 right-4 flex gap-2">
                         <a href={planMasse.image_url} target="_blank" rel="noopener noreferrer"
                           className="flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-bold text-white shadow-lg"
-                          style={{ background: 'rgba(28,10,16,0.80)', backdropFilter: 'blur(8px)' }}>
+                          style={{ background: 'rgba(21,14,61,0.80)', backdropFilter: 'blur(8px)' }}>
                           <ExternalLink size={12} /> Plein écran
                         </a>
                         <a href={planMasse.image_url} download="plan-masse-cpi.pdf"
                           className="flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-bold text-white shadow-lg"
-                          style={{ background: `rgba(139,26,26,0.85)`, backdropFilter: 'blur(8px)' }}>
+                          style={{ background: `rgba(20,0,255,0.85)`, backdropFilter: 'blur(8px)' }}>
                           <Download size={12} /> Télécharger
                         </a>
                       </div>
@@ -911,18 +1017,23 @@ export default function ParcellePage() {
                     <div className="flex flex-wrap items-center justify-between gap-3 px-6 py-4 border-t border-gray-100 bg-white">
                       <div className="flex flex-wrap items-center gap-4">
                         <div className="flex items-center gap-2 text-sm text-gray-500">
-                          <Grid3x3 size={14} style={{ color: GOLD }} />
+                          <Grid3x3 size={14} style={{ color: GOLD_DARK }} />
                           <span><strong className="text-gray-700">{overallStats.nbIlots}</strong> îlots</span>
                         </div>
                         <div className="flex items-center gap-2 text-sm text-gray-500">
-                          <Layers size={14} style={{ color: GOLD }} />
+                          <Layers size={14} style={{ color: GOLD_DARK }} />
                           <span><strong className="text-gray-700">{overallStats.total}</strong> lots</span>
                         </div>
                         <div className="flex items-center gap-2 text-sm text-gray-500">
-                          <ShieldCheck size={14} style={{ color: GOLD }} />
+                          <ShieldCheck size={14} style={{ color: GOLD_DARK }} />
                           <span>Titre foncier individuel</span>
                         </div>
                       </div>
+                      <button onClick={() => document.getElementById('lots-section')?.scrollIntoView({ behavior: 'smooth', block: 'start' })}
+                        className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-sm font-bold text-white transition-transform hover:-translate-y-0.5"
+                        style={{ background: BURGUNDY, boxShadow: `0 4px 16px ${BURGUNDY}30` }}>
+                        <Grid3x3 size={14} /> Voir le catalogue des îlots <ArrowRight size={14} />
+                      </button>
                     </div>
                   </>
                 ) : (
@@ -958,25 +1069,17 @@ export default function ParcellePage() {
                     <p className="text-gray-500 mt-1 text-sm">
                       {filteredStats.total} lot{filteredStats.total > 1 ? 's' : ''} ·{' '}
                       <span className="text-green-600 font-semibold">{filteredStats.disponible} disponible{filteredStats.disponible > 1 ? 's' : ''}</span>
-                      {isAdminOrSuperAdmin && filteredStats.reserve > 0 && <> · <span className="text-amber-600 font-semibold">{filteredStats.reserve} réservé{filteredStats.reserve > 1 ? 's' : ''}</span></>}
+                      {isAdmin && filteredStats.reserve > 0 && <> · <span className="text-amber-600 font-semibold">{filteredStats.reserve} réservé{filteredStats.reserve > 1 ? 's' : ''}</span></>}
                       {filterStatut !== 'all' || searchLot || selectedIlot !== 'tous' ? <> · <span className="text-primary">filtre actif</span></> : null}
                     </p>
                   </div>
 
-                  {/* Actions */}
-                  {selectedIlot === 'tous' && sortedIlotKeys.length > 1 && (
-                    <div className="flex gap-2">
-                      <button onClick={expandAll}
-                        className="flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-bold border transition-colors hover:bg-gray-50"
-                        style={{ borderColor: `${BURGUNDY}30`, color: BURGUNDY }}>
-                        <ChevronsUpDown size={12} /> Tout déplier
-                      </button>
-                      <button onClick={collapseAll}
-                        className="flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-bold border transition-colors hover:bg-gray-50 border-gray-200 text-gray-500">
-                        Tout replier
-                      </button>
-                    </div>
-                  )}
+                  {/* Légende statut */}
+                  <div className="flex items-center gap-4 text-[11px] font-semibold text-gray-500 flex-wrap">
+                    <span className="inline-flex items-center gap-1.5"><span className="w-2.5 h-2.5 rounded-full bg-green-500" /> Disponible</span>
+                    <span className="inline-flex items-center gap-1.5"><span className="w-2.5 h-2.5 rounded-full bg-amber-400" /> Réservé</span>
+                    <span className="inline-flex items-center gap-1.5"><span className="w-2.5 h-2.5 rounded-full bg-gray-300" /> Vendu</span>
+                  </div>
                 </div>
 
                 {/* Filtres statut + recherche */}
@@ -991,7 +1094,7 @@ export default function ParcellePage() {
                         onClick={() => setFilterStatut(key)}
                         className="px-3 py-1.5 rounded-lg text-xs font-bold transition-all flex items-center gap-1"
                         style={{
-                          background: filterStatut === key ? (key === 'all' ? BURGUNDY : '#1f2937') : 'transparent',
+                          background: filterStatut === key ? (key === 'all' ? BURGUNDY : BURGUNDY) : 'transparent',
                           color: filterStatut === key ? 'white' : (color || '#666'),
                         }}>
                         {label}
@@ -1010,8 +1113,8 @@ export default function ParcellePage() {
                       style={{ focusRingColor: BURGUNDY }}
                     />
                     {searchLot && (
-                      <button onClick={() => setSearchLot('')} className="absolute right-2 top-1/2 -translate-y-1/2">
-                        <X size={12} className="text-gray-400" />
+                      <button type="button" aria-label="Effacer la recherche" onClick={() => setSearchLot('')} className="absolute right-2 top-1/2 -translate-y-1/2 p-1">
+                        <X size={14} className="text-gray-500" />
                       </button>
                     )}
                   </div>
@@ -1053,23 +1156,29 @@ export default function ParcellePage() {
               </Reveal>
 
             /* ── ACCORDÉONS PAR ÎLOT ────────────────────────────────── */
+            /* ── NIVEAU 2 : lots de l'îlot sélectionné ──────────────── */
+            ) : selectedIlot !== 'tous' ? (
+              <>
+                <button onClick={() => handleSelectIlot('tous')}
+                  className="inline-flex items-center gap-2 mb-6 px-4 py-2 rounded-xl text-sm font-bold border transition-colors hover:bg-white"
+                  style={{ borderColor: `${BURGUNDY}30`, color: BURGUNDY }}>
+                  <ChevronLeft size={15} /> Tous les îlots
+                </button>
+                <motion.div variants={stagger} initial="hidden" animate="visible"
+                  className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-3">
+                  {(groupedByIlot[selectedIlot] || []).map((lot) => (
+                    <LotCard key={lot.id} lot={lot} ilotNum={selectedIlot} waNumber={waNumber} />
+                  ))}
+                </motion.div>
+              </>
+
+            /* ── NIVEAU 1 : grille de cartes d'îlots ────────────────── */
             ) : (
               <>
-                <div className="space-y-3">
-                  {pagedIlotKeys.map((ilotKey) => {
-                    const lots = groupedByIlot[ilotKey];
-                    const isExpanded = expandedIlots.has(ilotKey);
-                    return (
-                      <IlotAccordion
-                        key={ilotKey}
-                        ilotNum={ilotKey}
-                        lots={lots}
-                        isExpanded={isExpanded}
-                        onToggle={() => toggleIlot(ilotKey)}
-                        waNumber={waNumber}
-                      />
-                    );
-                  })}
+                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+                  {pagedIlotKeys.map((ilotKey) => (
+                    <IlotCard key={ilotKey} ilotNum={ilotKey} lots={groupedByIlot[ilotKey]} onSelect={handleSelectIlot} />
+                  ))}
                 </div>
 
                 {/* ── Pagination îlots ── */}
@@ -1101,9 +1210,9 @@ export default function ParcellePage() {
             {!loadingAll && filteredStats.total > 0 && (
               <Reveal className="mt-8">
                 <div className="flex items-start gap-3 p-4 rounded-2xl bg-white border border-gray-100 shadow-sm">
-                  <BadgeCheck size={18} className="mt-0.5 flex-shrink-0" style={{ color: GOLD }} />
+                  <BadgeCheck size={18} className="mt-0.5 flex-shrink-0" style={{ color: GOLD_DARK }} />
                   <p className="text-sm text-gray-500 leading-relaxed">
-                    <strong className="text-gray-700">Tous les lots sont viabilisés</strong> — eau, électricité et voirie accessibles. Titre foncier individuel remis à chaque propriétaire. Prix indicatifs, conditions de financement définitives fixées par la CBAO.
+                    <strong className="text-gray-700">Tous les lots sont viabilisés</strong> — eau, électricité et voirie accessibles. Titre foncier individuel remis à chaque propriétaire. Prix indicatifs, conditions de financement définitives fixées par la banque partenaire.
                   </p>
                 </div>
               </Reveal>
@@ -1160,11 +1269,11 @@ export default function ParcellePage() {
             <Reveal>
               {/* Carte principale */}
               <div className="bg-white rounded-3xl overflow-hidden shadow-lg"
-                style={{ border: `1.5px solid ${BURGUNDY}18`, boxShadow: `0 8px 48px rgba(139,26,26,0.10)` }}>
+                style={{ border: `1.5px solid ${BURGUNDY}18`, boxShadow: `0 8px 48px rgba(20,0,255,0.10)` }}>
 
                 {/* Bandeau supérieur bordeaux */}
                 <div className="px-7 pt-6 pb-5 flex items-center gap-4"
-                  style={{ background: `linear-gradient(135deg,${BURGUNDY} 0%,#5A1010 100%)` }}>
+                  style={{ background: `linear-gradient(135deg,${BURGUNDY} 0%,#0C00A8 100%)` }}>
                   {/* Logo CBAO — éditable via image_url dans le CMS (section "cbao_section") */}
                   {parcelleCms['cbao_section']?.image_url
                     ? <img src={parcelleCms['cbao_section'].image_url} alt="CBAO logo"
@@ -1175,7 +1284,7 @@ export default function ParcellePage() {
                   }
                   <div>
                     <p className="text-white font-black text-lg leading-tight">
-                      {parcelleCms['cbao_section']?.title || 'Financement exclusif CBAO Attijariwafa Bank'}
+                      {parcelleCms['cbao_section']?.title || 'Financement par nos banques partenaires'}
                     </p>
                     <p className="text-white/60 text-xs mt-0.5">Partenaire bancaire officiel du programme CPI Enseignants</p>
                   </div>
@@ -1185,11 +1294,11 @@ export default function ParcellePage() {
                 <div className="px-7 py-6">
                   <p className="text-gray-600 leading-relaxed mb-6 text-sm sm:text-base">
                     {parcelleCms['cbao_section']?.description ||
-                      'Pour les parcelles, la CBAO verse la totalité du financement en une seule fois à CPI Immobilier après validation de votre dossier. Vous remboursez ensuite mensuellement pendant 25 ans maximum.'}
+                      'Pour les parcelles, la banque partenaire verse la totalité du financement en une seule fois à CPI Immobilier après validation de votre dossier. Vous remboursez ensuite mensuellement pendant 25 ans maximum.'}
                   </p>
 
                   {/* Grille de chiffres clés */}
-                  <div className="grid grid-cols-3 gap-4 mb-7">
+                  <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-7">
                     {[
                       { val: '25 ans', label: 'Durée max.' },
                       { val: '100%',   label: 'Financement' },
@@ -1210,7 +1319,7 @@ export default function ParcellePage() {
                       href={parcelleCms['cbao_cta']?.description || 'https://cbaobank.com/fr/espace-media/actualites/credit-am-sa-ker'}
                       target="_blank" rel="noopener noreferrer"
                       className="flex-1 inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-2xl text-sm font-bold text-white transition-all hover:-translate-y-0.5 hover:shadow-lg"
-                      style={{ background: `linear-gradient(135deg,${BURGUNDY},#5A1010)`, boxShadow: `0 4px 20px ${BURGUNDY}30` }}>
+                      style={{ background: `linear-gradient(135deg,${BURGUNDY},#0C00A8)`, boxShadow: `0 4px 20px ${BURGUNDY}30` }}>
                       <ExternalLink size={15} />
                       {parcelleCms['cbao_cta']?.title || 'Ouvrir un compte CBAO — Offre AM SA KER'}
                     </a>
@@ -1234,7 +1343,7 @@ export default function ParcellePage() {
             <Reveal className="text-center mb-12">
               <span className="inline-block px-4 py-1.5 rounded-full text-xs font-bold uppercase tracking-widest mb-4"
                 style={{ background:`${GOLD}20`, color:GOLD }}>
-                {parcelleCms['processus_badge']?.title || 'Financement CBAO'}
+                {parcelleCms['processus_badge']?.title || 'Financement bancaire'}
               </span>
               <h2 className="text-2xl sm:text-3xl font-bold text-white mb-3">
                 {parcelleCms['processus_titre']?.title || "Processus d'acquisition foncière"}
@@ -1297,7 +1406,7 @@ export default function ParcellePage() {
             </Reveal>
             <Reveal>
               <div className="rounded-3xl px-6 py-2 shadow-2xl"
-                style={{ background:'rgba(255,255,255,0.04)', border:'1px solid rgba(200,169,110,0.15)', boxShadow:'0 8px 48px rgba(0,0,0,0.30)' }}>
+                style={{ background:'rgba(255,255,255,0.04)', border:'1px solid rgba(211,137,24,0.15)', boxShadow:'0 8px 48px rgba(0,0,0,0.30)' }}>
                 {resolvedFaqs.map((item, i) => (
                   <FaqItem key={i} q={item.q} a={item.a}
                     open={openFaq === i} toggle={() => setOpenFaq(openFaq === i ? null : i)} />
@@ -1342,7 +1451,7 @@ export default function ParcellePage() {
                   </motion.span>
                 </Link>
               </div>
-              <p className="mt-8 text-sm text-white/40">
+              <p className="mt-8 text-sm text-white/70">
                 Enseignant en région ?{' '}
                 <Link to="/logement-enseignant-thies" className="font-semibold underline" style={{ color: GOLD }}>
                   Découvrez le programme à Thiès

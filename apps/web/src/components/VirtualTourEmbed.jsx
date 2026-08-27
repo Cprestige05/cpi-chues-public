@@ -127,7 +127,7 @@ function TourModal({ open, embedUrl, platform, title, tourUrl, onClose }) {
         {/* Modal header */}
         <div className="flex items-center justify-between px-4 py-3 bg-gray-800">
           <div className="flex items-center gap-2">
-            <House className="w-4 h-4 text-[#C8A96E]" />
+            <House className="w-4 h-4 text-[#D38918]" />
             <span className="text-sm font-medium text-white truncate max-w-xs">
               {title || "Visite virtuelle"}
             </span>

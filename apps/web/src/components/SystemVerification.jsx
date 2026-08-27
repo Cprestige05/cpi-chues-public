@@ -19,7 +19,7 @@ export default function SystemVerification() {
       "- Removed setInterval 5-minute polling. Implemented real-time tracking with pb.collection('registrations').subscribe() to trigger fetchStats() exactly when 'create' or 'update' events occur.");
     
     console.log('%c[PASS] 4. RegistrationDetailPage.jsx RBAC', 'color: #10b981; font-weight: bold', 
-      "- Action buttons (Approuver, Signer, Rejeter) are strictly limited to 'superadmin' role. Internal notes field is accessible to both 'admin' and 'superadmin'.");
+      "- Action buttons (Approuver, Signer, Rejeter) and the internal notes field are available to the 'admin' role.");
     
     console.log('%c[PASS] 5. ClientDashboardLayout.jsx', 'color: #10b981; font-weight: bold', 
       "- Efficiently fetches registration data once per session and propagates it downwards via <Outlet context={{ registration, registrationId, unreadNotifCount }} />.");

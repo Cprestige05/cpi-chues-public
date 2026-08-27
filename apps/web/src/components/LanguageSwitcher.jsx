@@ -53,14 +53,14 @@ export default function LanguageSwitcher({ className = "" }) {
               onClick={() => { setLang(l.code); setOpen(false); }}
               className={`w-full flex items-center gap-2.5 px-3 py-2.5 text-sm text-left hover:bg-gray-50 transition-colors ${
                 l.code === lang
-                  ? "bg-[#8B1A1A]/5 text-[#8B1A1A] font-semibold"
+                  ? "bg-[#1400FF]/5 text-[#1400FF] font-semibold"
                   : "text-gray-700"
               }`}
             >
               <span className="text-base leading-none">{l.flag}</span>
               <span>{l.label}</span>
               {l.code === lang && (
-                <span className="ml-auto w-1.5 h-1.5 rounded-full bg-[#8B1A1A]" />
+                <span className="ml-auto w-1.5 h-1.5 rounded-full bg-[#1400FF]" />
               )}
             </button>
           ))}

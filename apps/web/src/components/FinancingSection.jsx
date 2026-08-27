@@ -7,9 +7,9 @@ const FinancingSection = () => {
     <section id="financing" className="section-padding bg-white scroll-mt-20 border-t border-border">
       <div className="container-custom">
         <div className="text-center mb-16">
-          <h2 className="text-foreground mb-4">Financement facilité avec CBAO</h2>
+          <h2 className="text-foreground mb-4">Financement facilité avec nos banques partenaires</h2>
           <p className="text-muted-foreground text-lg max-w-2xl mx-auto">
-            En tant qu'enseignant, bénéficiez de conditions de crédit exceptionnelles grâce à notre partenariat exclusif avec la CBAO.
+            En tant qu'enseignant, bénéficiez de conditions de crédit exceptionnelles grâce à notre partenariat privilégié avec nos banques partenaires.
           </p>
         </div>
 
@@ -33,7 +33,7 @@ const FinancingSection = () => {
             <div className="w-24 h-24 bg-white rounded-full border-4 border-accent flex items-center justify-center mb-6 shadow-lg">
               <Clock size={32} className="text-accent" />
             </div>
-            <h3 className="text-xl font-bold mb-3 text-foreground">2. CBAO étudie ma demande</h3>
+            <h3 className="text-xl font-bold mb-3 text-foreground">2. La banque partenaire étudie ma demande</h3>
             <p className="text-muted-foreground text-sm">
               Traitement prioritaire pour les enseignants. Réponse de principe sous <strong className="text-foreground">15 à 30 jours</strong>.
             </p>

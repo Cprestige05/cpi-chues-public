@@ -92,7 +92,7 @@ const STATUS_TRANSITIONS = {
 
 const AdminInscriptionsPage = () => {
   const location = useLocation();
-  const basePath = location.pathname.startsWith('/superadmin') ? '/superadmin' : '/admin';
+  const basePath = location.pathname.startsWith('/admin') ? '/admin' : '/admin';
   const [registrations, setRegistrations] = useState([]);
   const [viewMode, setViewMode] = useState('table'); // 'table' | 'cards'
   const [commercials, setCommercials] = useState([]);

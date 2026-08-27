@@ -1,6 +1,7 @@
 
 import React, { Suspense, lazy, useEffect, useRef } from 'react';
 import { Route, Routes, BrowserRouter as Router, Navigate } from 'react-router-dom';
+import { MotionConfig } from 'framer-motion';
 import { Toaster } from 'sonner';
 import { AuthProvider, useAuth } from '@/contexts/AuthContext.jsx';
 import pb from '@/lib/pocketbaseClient.js';
@@ -11,19 +12,18 @@ import ScrollToTop from '@/components/ScrollToTop.jsx';
 import MaintenanceMode from '@/components/MaintenanceMode.jsx';
 import ClientDashboardLayout from '@/components/ClientDashboardLayout.jsx';
 import AdminLayout from '@/components/AdminLayout.jsx';
-import SuperAdminLayout from '@/components/SuperAdminLayout.jsx';
 import LoadingSpinner from '@/components/LoadingSpinner.jsx';
 import SystemVerification from '@/components/SystemVerification.jsx';
 import ErrorBoundary from '@/components/ErrorBoundary.jsx';
+import ExternalRedirect from '@/components/ExternalRedirect.jsx';
 
 // Critical Pages (lazy loaded for better code-splitting)
 const ConfirmationPage = lazy(() => import('@/pages/ConfirmationPage.jsx'));
 
 const PendingValidationPage   = lazy(() => import('@/pages/PendingValidationPage.jsx'));
 const InscriptionRefuseePage  = lazy(() => import('@/pages/InscriptionRefuseePage.jsx'));
-const HomePage = lazy(() => import('@/pages/HomePage.jsx'));
 const LoginPage = lazy(() => import('@/pages/LoginPage.jsx'));
-const RegistrationPage = lazy(() => import('@/pages/RegistrationPage.jsx'));
+const HomePage = lazy(() => import('@/pages/HomePage.jsx'));
 const ProgramsCatalogPage = lazy(() => import('@/pages/ProgramsCatalogPage.jsx'));
 const ProgramDetailPage = lazy(() => import('@/pages/ProgramDetailPage.jsx'));
 const ContactPage = lazy(() => import('@/pages/ContactPage.jsx'));
@@ -49,6 +49,7 @@ const NotFoundPage = lazy(() => import('@/pages/NotFoundPage.jsx'));
 
 // New Public
 const SimulateurPage = lazy(() => import('@/pages/SimulateurPage.jsx'));
+const SimulateurDashboard = lazy(() => import('@/components/SimulateurPage.jsx'));
 const ProgramsPage = lazy(() => import('@/pages/ProgramsPage.jsx'));
 const VillasPage = lazy(() => import('@/pages/VillasPage.jsx'));
 const VillaDetailPage = lazy(() => import('@/pages/VillaDetailPage.jsx'));
@@ -113,44 +114,14 @@ const AdminNouvellesInscriptionsPage = lazy(() => import('@/pages/AdminNouvelles
 
 // Agent Commercial Lazy
 const AgentCommercialDashboard = lazy(() => import('@/pages/AgentCommercialDashboard.jsx'));
-const AdminCommercialDashboard = lazy(() => import('@/pages/AdminCommercialDashboard.jsx'));
-const AdminTerrainDashboard = lazy(() => import('@/pages/AdminTerrainDashboard.jsx'));
 
-// SuperAdmin New Modules Lazy
-const SuperAdminDashboardPage = lazy(() => import('@/pages/SuperAdminDashboardPage.jsx'));
-const SuperAdminDossiersBancairesPage = lazy(() => import('@/pages/SuperAdminDossiersBancairesPage.jsx'));
-const SuperAdminContratsPage = lazy(() => import('@/pages/SuperAdminContratsPage.jsx'));
-const SuperAdminReservationsPage = lazy(() => import('@/pages/SuperAdminReservationsPage.jsx'));
-const SuperAdminSupportPage = lazy(() => import('@/pages/SuperAdminSupportPage.jsx'));
-const SuperAdminActualitesPage = lazy(() => import('@/pages/SuperAdminActualitesPage.jsx'));
-const SuperAdminTemoignagesPage = lazy(() => import('@/pages/SuperAdminTemoignagesPage.jsx'));
-
-// SuperAdmin Lazy
-const SuperAdminContentEditorPage = lazy(() => import('@/pages/SuperAdminContentEditorPage.jsx'));
-const SuperAdminDataResetPage = lazy(() => import('@/pages/SuperAdminDataResetPage.jsx'));
-const SuperAdminDocumentsOfficielPage = lazy(() => import('@/pages/SuperAdminDocumentsOfficielPage.jsx'));
-const SuperAdminAuditLogPage = lazy(() => import('@/pages/SuperAdminAuditLogPage.jsx'));
-const SuperAdminBroadcastPage = lazy(() => import('@/pages/SuperAdminBroadcastPage.jsx'));
-const SuperAdminImportPage = lazy(() => import('@/pages/SuperAdminImportPage.jsx'));
-const SuperAdminCalendarPage = lazy(() => import('@/pages/SuperAdminCalendarPage.jsx'));
-const SuperAdminAnalyticsPage = lazy(() => import('@/pages/SuperAdminAnalyticsPage.jsx'));
-const SuperAdminTrafficPage = lazy(() => import('@/pages/SuperAdminTrafficPage.jsx'));
-const SuperAdminCommissionsPage = lazy(() => import('@/pages/SuperAdminCommissionsPage.jsx'));
-const SuperAdminSignaturePage = lazy(() => import('@/pages/SuperAdminSignaturePage.jsx'));
-const SuperAdminKanbanPage = lazy(() => import('@/pages/SuperAdminKanbanPage.jsx'));
-const SuperAdminAutomationPage = lazy(() => import('@/pages/SuperAdminAutomationPage.jsx'));
-const SuperAdminPDFGeneratorPage = lazy(() => import('@/pages/SuperAdminPDFGeneratorPage.jsx'));
-const SuperAdminTemplatesPage = lazy(() => import('@/pages/SuperAdminTemplatesPage.jsx'));
-const SuperAdminExportComptablePage = lazy(() => import('@/pages/SuperAdminExportComptablePage.jsx'));
-const SuperAdminLeadsCRMPage = lazy(() => import('@/pages/SuperAdminLeadsCRMPage.jsx'));
-const SuperAdminTeamDashboard = lazy(() => import('@/pages/SuperAdminTeamDashboard.jsx'));
+// (Rôle Administrateur unique — toutes les fonctions privilégiées sont sous /admin/*)
 const ClientSignaturePage = lazy(() => import('@/pages/ClientSignaturePage.jsx'));
 const ClientFamilySharePage = lazy(() => import('@/pages/ClientFamilySharePage.jsx'));
 
 // Guide pages (one per role)
 const GuideClientPage = lazy(() => import('@/pages/GuideClientPage.jsx'));
 const GuideAdminPage = lazy(() => import('@/pages/GuideAdminPage.jsx'));
-const GuideSuperAdminPage = lazy(() => import('@/pages/GuideSuperAdminPage.jsx'));
 const GuideAgentCommercialPage = lazy(() => import('@/pages/GuideAgentCommercialPage.jsx'));
 
 // Route-level ErrorBoundary wrapper — resets on each navigation
@@ -190,7 +161,9 @@ function App() {
       <ThemeProvider>
       <LanguageProvider>
       <AuthProvider>
+        <MotionConfig reducedMotion="user">
         <Router>
+          <a href="#main-content" className="skip-link">Aller au contenu principal</a>
           <GlobalHeartbeat />
           <ScrollToTop />
           <SystemVerification />
@@ -204,8 +177,13 @@ function App() {
               <Route path="/programmes" element={<ProgramsCatalogPage />} />
               <Route path="/programmes/:slug" element={<ProgramDetailPage />} />
               <Route path="/contact" element={<ContactPage />} />
-              <Route path="/connexion" element={<LoginPage />} />
-              <Route path="/inscription" element={<RegistrationPage />} />
+              {/* Authentification déplacée vers l'application « Mon espace ».
+                  On redirige (au lieu de supprimer) pour préserver favoris & SEO. */}
+              <Route path="/connexion" element={<ExternalRedirect />} />
+              {/* Connexion PocketBase native au site 3000 (dashboards Admin/Agent/Client) —
+                  additive : /connexion reste redirigée vers « Mon espace » (5173). */}
+              <Route path="/login" element={<LoginPage />} />
+              <Route path="/inscription" element={<ExternalRedirect />} />
               <Route path="/inscription/confirmation" element={<ConfirmationPage />} />
               <Route path="/en-attente-validation" element={<PendingValidationPage />} />
               <Route path="/inscription-refusee" element={<InscriptionRefuseePage />} />
@@ -246,6 +224,7 @@ function App() {
               {/* Client Protected Routes */}
               <Route element={<ProtectedRoute requireUser={true}><ClientDashboardLayout /></ProtectedRoute>}>
                 <Route path="/dashboard" element={<ClientDashboardPage />} />
+                <Route path="/dashboard/simulateur" element={<SimulateurDashboard />} />
                 <Route path="/dashboard/profil" element={<ClientProfilPage />} />
                 <Route path="/dashboard/commande" element={<ClientCommandePage />} />
                 <Route path="/dashboard/documents" element={<ClientDocumentsPage />} />
@@ -269,7 +248,11 @@ function App() {
               <Route path="/admin" element={<Navigate to="/admin/dashboard" replace />} />
               
               <Route element={<ProtectedRoute requireAdmin={true}><AdminLayout /></ProtectedRoute>}>
-                <Route path="/admin/dashboard" element={<AdminDashboard superAdminMode={false} />} />
+                <Route path="/admin/dashboard" element={<AdminDashboard />} />
+                <Route path="/admin/simulateur" element={<SimulateurDashboard />} />
+                {/* Fonctions privilégiées accessibles à l'Administrateur */}
+                <Route path="/admin/utilisateurs" element={<AdminUtilisateursPage />} />
+                <Route path="/admin/parametres" element={<AdminParametresPage />} />
                 <Route path="/admin/dossiers" element={<AdminDossiersPage />} />
                 <Route path="/admin/dossiers-en-attente" element={<AdminDossiersEnAttentePage />} />
                 <Route path="/admin/documents-manquants" element={<AdminDocumentsManquantsPage />} />
@@ -295,76 +278,11 @@ function App() {
                 <Route path="/admin/guide" element={<GuideAdminPage />} />
               </Route>
 
-              {/* SuperAdmin Protected Routes */}
-              <Route path="/superadmin" element={<Navigate to="/superadmin/dashboard" replace />} />
-              
-              <Route element={<ProtectedRoute requireSuperAdmin={true}><SuperAdminLayout /></ProtectedRoute>}>
-                <Route path="/superadmin/dashboard" element={<SuperAdminDashboardPage />} />
-                <Route path="/superadmin/reservations" element={<SuperAdminReservationsPage />} />
-                <Route path="/superadmin/dossiers-bancaires" element={<SuperAdminDossiersBancairesPage />} />
-                <Route path="/superadmin/contrats" element={<SuperAdminContratsPage />} />
-                <Route path="/superadmin/support" element={<SuperAdminSupportPage />} />
-                <Route path="/superadmin/actualites" element={<SuperAdminActualitesPage />} />
-                <Route path="/superadmin/temoignages" element={<SuperAdminTemoignagesPage />} />
-                <Route path="/superadmin/inscriptions" element={<AdminInscriptionsPage />} />
-                <Route path="/superadmin/inscriptions/:id" element={<RegistrationDetailPage />} />
-                <Route path="/superadmin/clients" element={<AdminClientsPage />} />
-                <Route path="/superadmin/clients/:id" element={<ClientDetailPage />} />
-                <Route path="/superadmin/commandes" element={<AdminCommandesPage />} />
-                <Route path="/superadmin/commandes/:id" element={<AdminCommandeDetailPage />} />
-                <Route path="/superadmin/diaspora" element={<AdminDiasporaPage />} />
-                <Route path="/superadmin/fluentcrm" element={<AdminFluentCRMPage />} />
-                <Route path="/superadmin/regions" element={<AdminRegionsPage />} />
-                <Route path="/superadmin/programmes" element={<AdminProgrammesPage readOnly={false} />} />
-                <Route path="/superadmin/biens" element={<AdminBiensPage readOnly={false} categoryFilter="villa" />} />
-                <Route path="/superadmin/parcelles-catalogue" element={<AdminBiensPage readOnly={false} categoryFilter="parcelle" />} />
-                <Route path="/superadmin/documents" element={<AdminDocumentsPage />} />
-                <Route path="/superadmin/documents-officiels" element={<SuperAdminDocumentsOfficielPage />} />
-                <Route path="/superadmin/paiements" element={<AdminPaiementsPage />} />
-                <Route path="/superadmin/rapports" element={<AdminReportsPage />} />
-                <Route path="/superadmin/suivi" element={<AdminSuiviPage />} />
-                <Route path="/superadmin/utilisateurs" element={<AdminUtilisateursPage />} />
-                <Route path="/superadmin/parametres" element={<AdminParametresPage />} />
-                <Route path="/superadmin/contenu" element={<SuperAdminContentEditorPage />} />
-                <Route path="/superadmin/audit" element={<SuperAdminAuditLogPage />} />
-                <Route path="/superadmin/broadcast" element={<SuperAdminBroadcastPage />} />
-                <Route path="/superadmin/import" element={<SuperAdminImportPage />} />
-                <Route path="/superadmin/calendrier" element={<SuperAdminCalendarPage />} />
-                <Route path="/superadmin/analytique" element={<SuperAdminAnalyticsPage />} />
-                <Route path="/superadmin/trafic" element={<SuperAdminTrafficPage />} />
-                <Route path="/superadmin/commissions" element={<SuperAdminCommissionsPage />} />
-                <Route path="/superadmin/signatures" element={<SuperAdminSignaturePage />} />
-                <Route path="/superadmin/kanban" element={<SuperAdminKanbanPage />} />
-                <Route path="/superadmin/automatisations" element={<SuperAdminAutomationPage />} />
-                <Route path="/superadmin/pdf" element={<SuperAdminPDFGeneratorPage />} />
-                <Route path="/superadmin/modeles" element={<SuperAdminTemplatesPage />} />
-                <Route path="/superadmin/export-comptable" element={<SuperAdminExportComptablePage />} />
-                <Route path="/superadmin/leads" element={<SuperAdminLeadsCRMPage />} />
-                <Route path="/superadmin/equipe" element={<SuperAdminTeamDashboard />} />
-                <Route path="/superadmin/guide" element={<GuideSuperAdminPage />} />
-                <Route path="/superadmin/reset" element={<SuperAdminDataResetPage />} />
-                {/* SuperAdmin-only dashboards (terrain + commercial belong to superadmin) */}
-                <Route path="/superadmin/terrain" element={<AdminTerrainDashboard />} />
-                <Route path="/superadmin/commercial" element={<AdminCommercialDashboard />} />
-                <Route path="/superadmin/documents-manquants" element={<AdminDocumentsManquantsPage />} />
-              </Route>
+              {/* L'Administrateur accède à toutes ses fonctions via /admin/* */}
 
-              {/* Agent Commercial + Commercial Protected Routes */}
-              <Route path="/agent/dashboard" element={<ProtectedRoute requireRole={['agent_commercial', 'commercial']}><AgentCommercialDashboard /></ProtectedRoute>} />
-              <Route path="/agent/guide"     element={<ProtectedRoute requireRole={['agent_commercial', 'commercial']}><GuideAgentCommercialPage /></ProtectedRoute>} />
-
-              {/* Agent Terrain Protected Route */}
-              <Route path="/agent/terrain" element={<ProtectedRoute requireRole="agent_terrain"><AdminTerrainDashboard /></ProtectedRoute>} />
-
-              {/* ── PERMANENT RULE: Admin ≠ SuperAdmin ──
-                  Fonctionnalités système/config/plateforme réservées au superadmin.
-                  Les routes ci-dessous ne sont PAS dans le wrapper admin (pas de doublon). */}
-              <Route path="/admin/utilisateurs" element={<Navigate to="/superadmin/utilisateurs" replace />} />
-              <Route path="/admin/parametres"   element={<Navigate to="/superadmin/parametres"   replace />} />
-              <Route path="/admin/terrain"      element={<Navigate to="/superadmin/terrain"      replace />} />
-              <Route path="/admin/commercial"   element={<Navigate to="/superadmin/commercial"   replace />} />
-              <Route path="/admin/audit"        element={<Navigate to="/superadmin/audit"        replace />} />
-              <Route path="/admin/analytique"   element={<Navigate to="/superadmin/analytique"   replace />} />
+              {/* Agent CPI (commercial) Protected Routes */}
+              <Route path="/agent/dashboard" element={<ProtectedRoute requireRole="commercial"><AgentCommercialDashboard /></ProtectedRoute>} />
+              <Route path="/agent/guide"     element={<ProtectedRoute requireRole="commercial"><GuideAgentCommercialPage /></ProtectedRoute>} />
 
               <Route path="*" element={<NotFoundPage />} />
             </Routes>
@@ -373,6 +291,7 @@ function App() {
           </Suspense>
           <Toaster position="top-center" />
         </Router>
+        </MotionConfig>
       </AuthProvider>
       </LanguageProvider>
       </ThemeProvider>

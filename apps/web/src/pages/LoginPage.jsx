@@ -66,18 +66,14 @@ const LoginPage = () => {
 
   const redirectAfterAuth = async (authData) => {
     const role = authData?.record?.role;
-    if (role === 'superadmin') {
-      navigate('/superadmin/dashboard', { replace: true });
-    } else if (role === 'admin') {
+    if (role === 'admin') {
       navigate('/admin/dashboard', { replace: true });
+    } else if (role === 'commercial') {
+      navigate('/agent/dashboard', { replace: true });
     } else if (role === 'user') {
       await pb.collection('users').update(authData.record.id, { onboarding_completed: true }, { $autoCancel: false });
       await pb.collection('users').authRefresh({ $autoCancel: false });
       navigate('/dashboard', { replace: true });
-    } else if (role === 'agent_commercial' || role === 'commercial') {
-      navigate('/agent/dashboard', { replace: true });
-    } else if (role === 'agent_terrain') {
-      navigate('/agent/terrain', { replace: true });
     } else {
       navigate('/', { replace: true });
     }
@@ -152,7 +148,7 @@ const LoginPage = () => {
 
       <Header />
 
-      <main className="flex-grow pt-24 lg:pt-28">
+      <main id="main-content" tabIndex={-1} className="flex-grow pt-24 lg:pt-28">
         <HeroSection
           title="Connexion"
           breadcrumb={

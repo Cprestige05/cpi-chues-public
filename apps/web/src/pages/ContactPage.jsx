@@ -26,8 +26,8 @@ const Reveal = ({ children, className = '', delay = 0 }) => {
 };
 
 const INPUT_CLS = `w-full bg-white/[0.06] border border-white/10 rounded-xl px-4 py-3.5 text-white
-  placeholder:text-white/30 text-sm focus:outline-none focus:border-[#C8A96E] focus:ring-1
-  focus:ring-[#C8A96E] transition-all`;
+  placeholder:text-white/60 text-sm focus:outline-none focus:border-[#D38918] focus:ring-1
+  focus:ring-[#D38918] transition-all`;
 
 /* ════════════════════════════════════════════════════════════════════════ */
 export default function ContactPage() {
@@ -82,7 +82,7 @@ export default function ContactPage() {
         userId: 'broadcast',
         title: `📩 Nouveau message de ${form.nom}`,
         message: `Sujet : "${form.sujet || 'Sans sujet'}" — ${form.email}`,
-        type: 'info', isRead: false, link: '/superadmin/leads',
+        type: 'info', isRead: false, link: '/admin/leads',
       }, { $autoCancel: false }).catch(() => {});
 
       apiServerClient.fetch('/send-email', {
@@ -148,7 +148,7 @@ export default function ContactPage() {
           description: 'Programme immobilier dédié aux enseignants du Sénégal : villas et parcelles à Thiès. Financement CBAO, titre foncier.',
           priceRange: '8 500 000 FCFA – 48 200 000 FCFA',
           currenciesAccepted: 'XOF',
-          paymentAccepted: 'Crédit CBAO, virement bancaire',
+          paymentAccepted: 'Crédit bancaire, virement bancaire',
           telephone: '+221776649400',
           email: 'cpi@cpi-immobilier.com',
           address: {
@@ -193,7 +193,7 @@ export default function ContactPage() {
 
       <Header />
 
-      <main style={{ background: DARK, minHeight: '100vh' }}>
+      <main id="main-content" tabIndex={-1} style={{ background: DARK, minHeight: '100vh' }}>
 
         {/* ── Hero strip ────────────────────────────────────────────────── */}
         <section className="relative min-h-[80vh] flex items-center px-5 sm:px-8 overflow-hidden" style={{ background: DARK }}>
@@ -238,7 +238,7 @@ export default function ContactPage() {
                 {/* Contact info card */}
                 <Reveal>
                   <div className="p-7 rounded-2xl" style={{ background: 'rgba(255,255,255,0.05)', border: '1px solid rgba(255,255,255,0.08)' }}>
-                    <h3 className="font-bold text-white mb-6 text-lg">Nos coordonnées</h3>
+                    <h2 className="font-bold text-white mb-6 text-lg">Nos coordonnées</h2>
                     <div className="space-y-5">
                       <div className="flex items-start gap-4">
                         <div className="w-10 h-10 rounded-xl flex items-center justify-center flex-shrink-0"
@@ -246,7 +246,7 @@ export default function ContactPage() {
                           <MapPin size={18} style={{ color: GOLD }} />
                         </div>
                         <div>
-                          <p className="text-white/40 text-xs font-medium uppercase tracking-wider mb-1">Adresse</p>
+                          <p className="text-white/70 text-xs font-medium uppercase tracking-wider mb-1">Adresse</p>
                           {adresse.map((l, i) => <p key={i} className="text-white/80 text-sm">{l}</p>)}
                         </div>
                       </div>
@@ -257,7 +257,7 @@ export default function ContactPage() {
                           <Phone size={18} style={{ color: GOLD }} />
                         </div>
                         <div>
-                          <p className="text-white/40 text-xs font-medium uppercase tracking-wider mb-1">Téléphone</p>
+                          <p className="text-white/70 text-xs font-medium uppercase tracking-wider mb-1">Téléphone</p>
                           {phones.map((p, i) => {
                             const clean = p.replace(/\s/g, '').replace(/^\+/, '');
                             const isWa  = p.includes('77');
@@ -278,7 +278,7 @@ export default function ContactPage() {
                           <Mail size={18} style={{ color: GOLD }} />
                         </div>
                         <div>
-                          <p className="text-white/40 text-xs font-medium uppercase tracking-wider mb-1">Email</p>
+                          <p className="text-white/70 text-xs font-medium uppercase tracking-wider mb-1">Email</p>
                           <a href={`mailto:${email}`} className="text-sm hover:text-white transition-colors break-all"
                             style={{ color: 'rgba(255,255,255,0.8)' }}>{email}</a>
                         </div>
@@ -287,7 +287,7 @@ export default function ContactPage() {
 
                     {/* Socials */}
                     <div className="mt-6 pt-6" style={{ borderTop: '1px solid rgba(255,255,255,0.08)' }}>
-                      <p className="text-white/40 text-xs font-medium uppercase tracking-wider mb-3">Réseaux sociaux</p>
+                      <p className="text-white/70 text-xs font-medium uppercase tracking-wider mb-3">Réseaux sociaux</p>
                       <div className="flex gap-2">
                         {[
                           { href: fbLink, Icon: Facebook, label: 'Facebook' },
@@ -345,7 +345,7 @@ export default function ContactPage() {
               <div className="lg:col-span-3">
                 <Reveal>
                   <div className="p-8 rounded-2xl" style={{ background: 'rgba(255,255,255,0.04)', border: '1px solid rgba(255,255,255,0.08)' }}>
-                    <h3 className="font-bold text-white text-xl mb-6">Envoyer un message</h3>
+                    <h2 className="font-bold text-white text-xl mb-6">Envoyer un message</h2>
 
                     <AnimatePresence mode="wait">
                       {done ? (
@@ -383,7 +383,7 @@ export default function ContactPage() {
                                 <option value="">Choisir un sujet</option>
                                 <option value="villa">Villas</option>
                                 <option value="parcelle">Parcelles</option>
-                                <option value="financement">Financement CBAO</option>
+                                <option value="financement">Financement bancaire</option>
                                 <option value="programme">Programme enseignants</option>
                                 <option value="construction">Construction / Suivi chantier</option>
                                 <option value="autre">Autre</option>

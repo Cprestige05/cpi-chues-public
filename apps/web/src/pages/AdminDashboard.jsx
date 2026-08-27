@@ -14,13 +14,13 @@ import { logDebug, logError, logDataFetch } from '@/lib/debugUtils.js';
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 
-// Error Boundary protected SuperAdmin Components
-import SuperAdminKPIBar from '@/components/SuperAdminKPIBar.jsx';
-import SuperAdminBlockedDossiers from '@/components/SuperAdminBlockedDossiers.jsx';
-import SuperAdminConversionFunnel from '@/components/SuperAdminConversionFunnel.jsx';
-import SuperAdminMonthlyChart from '@/components/SuperAdminMonthlyChart.jsx';
-import SuperAdminPropertyTypeChart from '@/components/SuperAdminPropertyTypeChart.jsx';
-import SuperAdminCachePanel from '@/components/SuperAdminCachePanel.jsx';
+// Error Boundary protected Admin analytics components
+import AdminKPIBar from '@/components/AdminKPIBar.jsx';
+import AdminBlockedDossiers from '@/components/AdminBlockedDossiers.jsx';
+import AdminConversionFunnel from '@/components/AdminConversionFunnel.jsx';
+import AdminMonthlyChart from '@/components/AdminMonthlyChart.jsx';
+import AdminPropertyTypeChart from '@/components/AdminPropertyTypeChart.jsx';
+import AdminCachePanel from '@/components/AdminCachePanel.jsx';
 
 // ── Animation variants ────────────────────────────────────────────────────────
 
@@ -134,7 +134,7 @@ const AnimatedNumber = ({ value, className = '' }) => {
 
 // ── Main component ────────────────────────────────────────────────────────────
 
-const AdminDashboard = ({ superAdminMode = false }) => {
+const AdminDashboard = () => {
   const [stats, setStats] = useState({
     registrations: { total: 0, pending: 0, approved: 0, rejected: 0, docsMissing: 0 },
     orders: { total: 0, inProgress: 0, completed: 0 },
@@ -146,7 +146,7 @@ const AdminDashboard = ({ superAdminMode = false }) => {
   const [lastUpdated, setLastUpdated] = useState(new Date());
 
   const fetchStats = useCallback(async () => {
-    logDebug('AdminDashboard', `Fetching dashboard statistics (SuperAdminMode: ${superAdminMode})`);
+    logDebug('AdminDashboard', 'Fetching dashboard statistics');
     setLoading(true);
     setError(null);
 
@@ -215,7 +215,7 @@ const AdminDashboard = ({ superAdminMode = false }) => {
     } finally {
       setLoading(false);
     }
-  }, [superAdminMode]);
+  }, []);
 
   useEffect(() => {
     fetchStats();
@@ -280,35 +280,31 @@ const AdminDashboard = ({ superAdminMode = false }) => {
         transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
         className="rounded-2xl overflow-hidden"
         style={{
-          background: 'linear-gradient(135deg, #8B1A1A 0%, #5a1010 50%, #3A0E14 100%)',
+          background: 'linear-gradient(135deg, #1400FF 0%, #0C00A8 50%, #3A0E14 100%)',
         }}
       >
         <div className="px-8 py-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div className="flex items-center gap-4">
-            {superAdminMode && (
-              <motion.div
-                initial={{ scale: 0 }}
-                animate={{ scale: 1 }}
-                transition={{ delay: 0.2, type: 'spring', stiffness: 260, damping: 18 }}
-                className="p-2.5 bg-[#C8A96E]/20 rounded-full border border-[#C8A96E]/30"
-              >
-                <Shield className="text-[#C8A96E]" size={24} />
-              </motion.div>
-            )}
+            <motion.div
+              initial={{ scale: 0 }}
+              animate={{ scale: 1 }}
+              transition={{ delay: 0.2, type: 'spring', stiffness: 260, damping: 18 }}
+              className="p-2.5 bg-[#D38918]/20 rounded-full border border-[#D38918]/30"
+            >
+              <Shield className="text-[#D38918]" size={24} />
+            </motion.div>
             <div>
               <h1 className="text-2xl sm:text-3xl font-bold text-white tracking-tight">
-                {superAdminMode ? 'Mode Super Administrateur' : 'Vue d\'ensemble'}
+                Vue d'ensemble
               </h1>
               <p className="text-white/70 text-sm mt-0.5">
-                {superAdminMode
-                  ? 'Accès complet à toutes les fonctionnalités et paramètres du système.'
-                  : 'Indicateurs clés de performance et suivi d\'activité'}
+                Indicateurs clés de performance et suivi d'activité
               </p>
             </div>
           </div>
           <div className="flex items-center gap-3">
             <div className="flex items-center gap-2 text-white/60 text-xs bg-white/10 px-3 py-1.5 rounded-lg backdrop-blur-sm">
-              <PulsingDot color="#C8A96E" />
+              <PulsingDot color="#D38918" />
               <Clock size={12} />
               <span>Mis à jour : {lastUpdated.toLocaleTimeString('fr-FR')}</span>
             </div>
@@ -346,37 +342,35 @@ const AdminDashboard = ({ superAdminMode = false }) => {
         )}
       </AnimatePresence>
 
-      {/* ── SuperAdmin Exclusive Sections ── */}
-      {superAdminMode && (
-        <motion.div
-          variants={staggerContainer}
-          initial="hidden"
-          animate="visible"
-          className="space-y-8 mb-12"
-        >
-          <motion.div variants={scaleIn}>
-            {SuperAdminKPIBar && <SuperAdminKPIBar />}
-          </motion.div>
-
-          <motion.div variants={scaleIn} className="grid grid-cols-1 lg:grid-cols-2 gap-8">
-            {SuperAdminBlockedDossiers && <SuperAdminBlockedDossiers />}
-            {SuperAdminConversionFunnel && <SuperAdminConversionFunnel />}
-          </motion.div>
-
-          <motion.div variants={scaleIn} className="grid grid-cols-1 lg:grid-cols-2 gap-8">
-            {SuperAdminMonthlyChart && <SuperAdminMonthlyChart />}
-            {SuperAdminPropertyTypeChart && <SuperAdminPropertyTypeChart />}
-          </motion.div>
-
-          <motion.div variants={scaleIn}>
-            <SuperAdminCachePanel onRefreshDashboard={fetchStats} />
-          </motion.div>
-
-          <motion.div variants={fadeUpVariants} className="border-t border-border pt-8">
-            <h2 className="text-xl font-bold text-foreground mb-6">Statistiques Opérationnelles</h2>
-          </motion.div>
+      {/* ── Sections analytiques Administrateur ── */}
+      <motion.div
+        variants={staggerContainer}
+        initial="hidden"
+        animate="visible"
+        className="space-y-8 mb-12"
+      >
+        <motion.div variants={scaleIn}>
+          {AdminKPIBar && <AdminKPIBar />}
         </motion.div>
-      )}
+
+        <motion.div variants={scaleIn} className="grid grid-cols-1 lg:grid-cols-2 gap-8">
+          {AdminBlockedDossiers && <AdminBlockedDossiers />}
+          {AdminConversionFunnel && <AdminConversionFunnel />}
+        </motion.div>
+
+        <motion.div variants={scaleIn} className="grid grid-cols-1 lg:grid-cols-2 gap-8">
+          {AdminMonthlyChart && <AdminMonthlyChart />}
+          {AdminPropertyTypeChart && <AdminPropertyTypeChart />}
+        </motion.div>
+
+        <motion.div variants={scaleIn}>
+          <AdminCachePanel onRefreshDashboard={fetchStats} />
+        </motion.div>
+
+        <motion.div variants={fadeUpVariants} className="border-t border-border pt-8">
+          <h2 className="text-xl font-bold text-foreground mb-6">Statistiques Opérationnelles</h2>
+        </motion.div>
+      </motion.div>
 
       {/* ── KPI cards grid ── */}
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
@@ -425,7 +419,7 @@ const AdminDashboard = ({ superAdminMode = false }) => {
                 {stats.registrations.docsMissing > 0 && <PulsingDot color="#ea580c" />}
               </div>
               <Button asChild variant="outline" className="w-full bg-white text-orange-700 border-orange-200 hover:bg-orange-100">
-                <Link to={superAdminMode ? '/superadmin/documents-manquants' : '/admin/documents'}>Voir la liste</Link>
+                <Link to="/admin/documents-manquants">Voir la liste</Link>
               </Button>
             </CardContent>
           </Card>
@@ -488,23 +482,22 @@ const AdminDashboard = ({ superAdminMode = false }) => {
         </KpiCard>
       </div>
 
-      {/* ── SuperAdmin quick-nav links ── */}
-      {superAdminMode && (
-        <motion.div
-          variants={staggerContainer}
-          initial="hidden"
-          animate="visible"
-          className="grid grid-cols-1 md:grid-cols-2 gap-4 mt-8"
-        >
+      {/* ── Liens de navigation rapide Administrateur ── */}
+      <motion.div
+        variants={staggerContainer}
+        initial="hidden"
+        animate="visible"
+        className="grid grid-cols-1 md:grid-cols-2 gap-4 mt-8"
+      >
           {[
             {
-              to: '/superadmin/utilisateurs',
+              to: '/admin/utilisateurs',
               icon: <Users size={20} />,
               title: 'Gérer les utilisateurs',
               desc: 'Ajouter, modifier ou supprimer des accès',
             },
             {
-              to: '/superadmin/parametres',
+              to: '/admin/parametres',
               icon: <Settings size={20} />,
               title: 'Paramètres système',
               desc: 'Configuration globale de l\'application',
@@ -512,19 +505,19 @@ const AdminDashboard = ({ superAdminMode = false }) => {
           ].map((item, i) => (
             <motion.div key={item.to} custom={i} variants={slideInLeft}>
               <Link to={item.to} className="block group">
-                <Card className="border-[#C8A96E]/40 hover:border-[#C8A96E] transition-all shadow-sm hover:shadow-md">
+                <Card className="border-[#D38918]/40 hover:border-[#D38918] transition-all shadow-sm hover:shadow-md">
                   <CardContent className="p-5 flex items-center justify-between">
                     <div className="flex items-center gap-4">
-                      <div className="p-3 bg-[#C8A96E]/10 rounded-lg text-[#C8A96E]">
+                      <div className="p-3 bg-[#D38918]/10 rounded-lg text-[#D38918]">
                         {item.icon}
                       </div>
                       <div>
-                        <h3 className="font-bold text-foreground group-hover:text-[#C8A96E] transition-colors">{item.title}</h3>
+                        <h3 className="font-bold text-foreground group-hover:text-[#D38918] transition-colors">{item.title}</h3>
                         <p className="text-sm text-muted-foreground">{item.desc}</p>
                       </div>
                     </div>
                     <motion.div
-                      className="text-muted-foreground group-hover:text-[#C8A96E] transition-colors"
+                      className="text-muted-foreground group-hover:text-[#D38918] transition-colors"
                       whileHover={{ x: 4 }}
                       transition={{ type: 'spring', stiffness: 400, damping: 20 }}
                     >
@@ -535,8 +528,7 @@ const AdminDashboard = ({ superAdminMode = false }) => {
               </Link>
             </motion.div>
           ))}
-        </motion.div>
-      )}
+      </motion.div>
     </div>
   );
 };

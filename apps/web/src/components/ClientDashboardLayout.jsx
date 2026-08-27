@@ -4,7 +4,7 @@ import { Link, useLocation, Outlet, useNavigate } from 'react-router-dom';
 import {
   LayoutDashboard, User, ShoppingCart, FileText, Activity,
   MessageSquare, CreditCard, Bell, LogOut, Menu, X, Share2,
-  Calendar, Users, BookOpen, ChevronRight
+  Calendar, Users, BookOpen, ChevronRight, Calculator
 } from 'lucide-react';
 import { useAuth } from '@/contexts/AuthContext.jsx';
 import pb from '@/lib/pocketbaseClient.js';
@@ -30,6 +30,7 @@ const NAV_GROUPS = [
     items: [
       { path: '/dashboard/paiements',     label: 'Mon financement',  icon: CreditCard },
       { path: '/dashboard/echeancier',    label: 'Échéancier',       icon: Calendar },
+      { path: '/dashboard/simulateur',    label: 'Simulateur',       icon: Calculator },
     ],
   },
   {
@@ -57,24 +58,24 @@ const NavItem = ({ item, isActive, badge, onClick }) => (
     onClick={onClick}
     className={`group flex items-center justify-between px-3 py-2.5 rounded-xl text-sm font-medium transition-all duration-150 ${
       isActive
-        ? 'bg-[#8B1A1A]/10 text-[#8B1A1A]'
+        ? 'bg-[#1400FF]/10 text-[#1400FF]'
         : 'text-gray-500 hover:text-gray-900 hover:bg-gray-100/80'
     }`}
   >
     <div className="flex items-center gap-3">
       <div className={`w-7 h-7 rounded-lg flex items-center justify-center flex-shrink-0 transition-colors ${
-        isActive ? 'bg-[#8B1A1A]/12 text-[#8B1A1A]' : 'text-gray-400 group-hover:text-gray-600 group-hover:bg-gray-100'
+        isActive ? 'bg-[#1400FF]/12 text-[#1400FF]' : 'text-gray-400 group-hover:text-gray-600 group-hover:bg-gray-100'
       }`}>
         <item.icon size={15} />
       </div>
       <span>{item.label}</span>
     </div>
     {badge > 0 && (
-      <span className="bg-[#8B1A1A] text-white text-[10px] font-bold min-w-[18px] h-[18px] px-1 rounded-full flex items-center justify-center">
+      <span className="bg-[#1400FF] text-white text-[10px] font-bold min-w-[18px] h-[18px] px-1 rounded-full flex items-center justify-center">
         {badge > 9 ? '9+' : badge}
       </span>
     )}
-    {isActive && !badge && <ChevronRight size={13} className="text-[#8B1A1A]/40" />}
+    {isActive && !badge && <ChevronRight size={13} className="text-[#1400FF]/40" />}
   </Link>
 );
 
@@ -88,6 +89,14 @@ const ClientDashboardLayout = () => {
   const [unreadMsgCount,   setUnreadMsgCount]   = useState(0);
   const [registration,     setRegistration]      = useState(null);
   const [registrationId,   setRegistrationId]    = useState(null);
+
+  /* A11y : fermer le menu mobile avec Échap */
+  useEffect(() => {
+    if (!isMobileMenuOpen) return;
+    const onKey = (e) => { if (e.key === 'Escape') setIsMobileMenuOpen(false); };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [isMobileMenuOpen]);
 
   useEffect(() => {
     if (!currentUser) return;
@@ -166,8 +175,8 @@ const ClientDashboardLayout = () => {
             className="rounded-full flex items-center justify-center overflow-hidden flex-shrink-0 transition-all group-hover:scale-105"
             style={{
               width: 38, height: 38,
-              background: 'linear-gradient(135deg, #8B1A1A, #5C0F0F)',
-              boxShadow: '0 0 0 2px #C8A96E55, 0 2px 6px rgba(0,0,0,0.2)',
+              background: 'linear-gradient(135deg, #1400FF, #0E00CC)',
+              boxShadow: '0 0 0 2px #D3891855, 0 2px 6px rgba(0,0,0,0.2)',
             }}
           >
             <img
@@ -177,12 +186,12 @@ const ClientDashboardLayout = () => {
               className="rounded-full bg-white object-contain"
               style={{ width: 30, height: 30, padding: '2px' }}
             />
-            <div className="rounded-full bg-white items-center justify-center font-bold text-[#8B1A1A] text-xs"
+            <div className="rounded-full bg-white items-center justify-center font-bold text-[#1400FF] text-xs"
               style={{ display: 'none', width: 30, height: 30 }}>C</div>
           </div>
           <div>
             <p className="font-bold text-gray-900 text-sm leading-tight">CPI Immobilier</p>
-            <p className="text-[10px] text-[#C8A96E] font-semibold uppercase tracking-wider">Espace client</p>
+            <p className="text-[10px] text-[#9A6410] font-semibold uppercase tracking-wider">Espace client</p>
           </div>
         </Link>
         <button
@@ -218,7 +227,7 @@ const ClientDashboardLayout = () => {
       {/* User footer */}
       <div className="px-4 py-4 border-t border-gray-100 bg-gray-50/60">
         <div className="flex items-center gap-3 mb-3">
-          <div className="w-9 h-9 rounded-xl bg-gradient-to-br from-[#C8A96E] to-[#A8893E] text-white flex items-center justify-center font-bold text-sm flex-shrink-0 shadow-sm">
+          <div className="w-9 h-9 rounded-xl bg-gradient-to-br from-[#D38918] to-[#A8893E] text-white flex items-center justify-center font-bold text-sm flex-shrink-0 shadow-sm">
             {avatarLetter}
           </div>
           <div className="flex-1 min-w-0">
@@ -257,15 +266,15 @@ const ClientDashboardLayout = () => {
               className="rounded-full flex items-center justify-center overflow-hidden flex-shrink-0"
               style={{
                 width: 32, height: 32,
-                background: 'linear-gradient(135deg, #8B1A1A, #5C0F0F)',
-                boxShadow: '0 0 0 2px #C8A96E55',
+                background: 'linear-gradient(135deg, #1400FF, #0E00CC)',
+                boxShadow: '0 0 0 2px #D3891855',
               }}
             >
               <img src="/logos/cpi.webp" alt="CPI"
                 onError={e => { e.currentTarget.style.display = 'none'; e.currentTarget.nextSibling.style.display = 'flex'; }}
                 className="rounded-full bg-white object-contain"
                 style={{ width: 24, height: 24, padding: '2px' }} />
-              <div className="rounded-full bg-white items-center justify-center font-bold text-[#8B1A1A] text-[10px]"
+              <div className="rounded-full bg-white items-center justify-center font-bold text-[#1400FF] text-[10px]"
                 style={{ display: 'none', width: 24, height: 24 }}>C</div>
             </div>
             <span className="font-bold text-gray-900 text-sm">CPI Immobilier</span>
@@ -275,12 +284,12 @@ const ClientDashboardLayout = () => {
           {totalBadge > 0 && (
             <Link to="/notifications" className="relative p-2 text-gray-500 hover:bg-gray-100 rounded-lg transition-colors">
               <Bell size={18} />
-              <span className="absolute top-1 right-1 w-4 h-4 flex items-center justify-center rounded-full bg-[#8B1A1A] text-[9px] font-bold text-white">
+              <span className="absolute top-1 right-1 w-4 h-4 flex items-center justify-center rounded-full bg-[#1400FF] text-[9px] font-bold text-white">
                 {totalBadge > 9 ? '9+' : totalBadge}
               </span>
             </Link>
           )}
-          <Link to="/dashboard/profil" className="w-8 h-8 rounded-xl bg-gradient-to-br from-[#C8A96E] to-[#A8893E] flex items-center justify-center font-bold text-white text-xs shadow-sm">
+          <Link to="/dashboard/profil" className="w-8 h-8 rounded-xl bg-gradient-to-br from-[#D38918] to-[#A8893E] flex items-center justify-center font-bold text-white text-xs shadow-sm">
             {avatarLetter}
           </Link>
         </div>
@@ -305,7 +314,7 @@ const ClientDashboardLayout = () => {
       </aside>
 
       {/* Main content */}
-      <main className="flex-1 pt-14 md:pt-0 min-h-screen min-w-0 overflow-x-hidden">
+      <main id="main-content" tabIndex={-1} className="flex-1 pt-14 md:pt-0 min-h-screen min-w-0 overflow-x-hidden">
         <div className="p-4 sm:p-6 md:p-8 max-w-7xl mx-auto">
           <Outlet context={{ registration, registrationId, unreadNotifCount }} />
         </div>

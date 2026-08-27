@@ -13,7 +13,7 @@
  *
  * Also exports:
  *   KeyboardShortcutsHelp  — modal component showing all shortcuts (press "?")
- *   SUPERADMIN_SHORTCUTS   — default shortcut definitions for the SuperAdmin layout
+ *   ADMIN_SHORTCUTS   — default shortcut definitions for the Admin layout
  */
 
 import React, { useEffect, useState, useCallback, useRef } from 'react';
@@ -127,7 +127,7 @@ export function KeyboardShortcutsHelp({ shortcuts = [], isOpen, onClose }) {
         {/* Header */}
         <div className="flex items-center justify-between px-5 py-4 border-b border-zinc-100 dark:border-zinc-800">
           <div className="flex items-center gap-2 text-zinc-800 dark:text-zinc-100">
-            <Keyboard className="w-5 h-5 text-[#8B1A1A]" />
+            <Keyboard className="w-5 h-5 text-[#1400FF]" />
             <h2 className="text-base font-semibold">Raccourcis clavier</h2>
           </div>
           <button
@@ -218,15 +218,15 @@ const kbdCls =
   'inline-flex items-center justify-center px-1.5 py-0.5 rounded text-[11px] font-medium ' +
   'bg-zinc-100 dark:bg-zinc-800 border border-zinc-300 dark:border-zinc-600 text-zinc-700 dark:text-zinc-300';
 
-// ─── SUPERADMIN_SHORTCUTS factory ────────────────────────────────────────────
+// ─── ADMIN_SHORTCUTS factory ─────────────────────────────────────────────────
 // Returns the shortcut definitions. Accepts an object of action callbacks
 // so callers can wire up navigation / search open, etc.
 //
 // Usage:
-//   const shortcuts = SUPERADMIN_SHORTCUTS({ openSearch, navigate });
+//   const shortcuts = ADMIN_SHORTCUTS({ openSearch, navigate });
 //   useKeyboardShortcuts(shortcuts);
 
-export function SUPERADMIN_SHORTCUTS({ openSearch, navigate } = {}) {
+export function ADMIN_SHORTCUTS({ openSearch, navigate } = {}) {
   return [
     {
       key: 'k',
@@ -244,7 +244,7 @@ export function SUPERADMIN_SHORTCUTS({ openSearch, navigate } = {}) {
       meta: true,
       description: 'Nouvelles inscriptions',
       handler: () => {
-        if (typeof navigate === 'function') navigate('/superadmin/inscriptions');
+        if (typeof navigate === 'function') navigate('/admin/dossiers');
       },
     },
     {
@@ -253,7 +253,7 @@ export function SUPERADMIN_SHORTCUTS({ openSearch, navigate } = {}) {
       meta: true,
       description: 'Tableau de bord',
       handler: () => {
-        if (typeof navigate === 'function') navigate('/superadmin/dashboard');
+        if (typeof navigate === 'function') navigate('/admin/dashboard');
       },
     },
     {
@@ -283,13 +283,13 @@ export function SUPERADMIN_SHORTCUTS({ openSearch, navigate } = {}) {
   ];
 }
 
-// ─── Convenience hook that wires SUPERADMIN_SHORTCUTS + help modal ────────────
+// ─── Convenience hook that wires ADMIN_SHORTCUTS + help modal ─────────────────
 
-export function useSuperAdminShortcuts({ openSearch } = {}) {
+export function useAdminShortcuts({ openSearch } = {}) {
   const navigate = useNavigate();
   const [helpOpen, setHelpOpen] = useState(false);
 
-  const shortcuts = SUPERADMIN_SHORTCUTS({ openSearch, navigate });
+  const shortcuts = ADMIN_SHORTCUTS({ openSearch, navigate });
 
   // Override the "?" shortcut to toggle local state instead of dispatching
   const shortcutsWithHelp = shortcuts.map((sc) =>

@@ -13,8 +13,10 @@ import { Search, Plus, Edit, Trash2 } from 'lucide-react';
 import { toast } from 'sonner';
 import pb from '@/lib/pocketbaseClient';
 
+const ROLE_LABELS = { user: 'Client', commercial: 'Agent CPI', admin: 'Administrateur' };
+
 const AdminUtilisateursPage = () => {
-  const { isSuperAdmin } = useAuth();
+  const { isAdmin } = useAuth();
   const [users, setUsers] = useState([]);
   const [search, setSearch] = useState('');
   const [isModalOpen, setIsModalOpen] = useState(false);
@@ -37,8 +39,8 @@ const AdminUtilisateursPage = () => {
   };
 
   useEffect(() => {
-    if (isSuperAdmin) fetchUsers();
-  }, [isSuperAdmin, search]);
+    if (isAdmin) fetchUsers();
+  }, [isAdmin, search]);
 
   const handleOpenModal = (user = null) => {
     if (user) {
@@ -88,7 +90,7 @@ const AdminUtilisateursPage = () => {
     }
   };
 
-  if (!isSuperAdmin) return <><div className="p-8">Accès réservé aux super-administrateurs.</div></>;
+  if (!isAdmin) return <><div className="p-8">Accès réservé aux administrateurs.</div></>;
 
   return (
     <>
@@ -132,17 +134,17 @@ const AdminUtilisateursPage = () => {
                     <TableCell className="font-medium">{user.name || 'N/A'}</TableCell>
                     <TableCell>{user.email}</TableCell>
                     <TableCell>
-                      <Badge variant={user.role === 'superadmin' ? 'destructive' : user.role === 'admin' ? 'default' : 'secondary'}>
-                        {user.role || 'user'}
+                      <Badge variant={user.role === 'admin' ? 'default' : user.role === 'commercial' ? 'outline' : 'secondary'}>
+                        {ROLE_LABELS[user.role] || 'Client'}
                       </Badge>
                     </TableCell>
                     <TableCell>{new Date(user.created).toLocaleDateString()}</TableCell>
                     <TableCell className="text-right">
                       <div className="flex justify-end gap-2">
-                        <Button variant="ghost" size="icon" onClick={() => handleOpenModal(user)}>
+                        <Button variant="ghost" size="icon" aria-label={`Modifier ${user.name || user.email}`} onClick={() => handleOpenModal(user)}>
                           <Edit size={16} />
                         </Button>
-                        <Button variant="ghost" size="icon" className="text-destructive hover:text-destructive" onClick={() => handleDelete(user.id)}>
+                        <Button variant="ghost" size="icon" aria-label={`Supprimer ${user.name || user.email}`} className="text-destructive hover:text-destructive" onClick={() => handleDelete(user.id)}>
                           <Trash2 size={16} />
                         </Button>
                       </div>
@@ -176,12 +178,9 @@ const AdminUtilisateursPage = () => {
                 <Select value={formData.role} onValueChange={v => setFormData({...formData, role: v})}>
                   <SelectTrigger><SelectValue /></SelectTrigger>
                   <SelectContent>
-                    <SelectItem value="user">Utilisateur (Client)</SelectItem>
-                    <SelectItem value="agent_commercial">Agent Commercial</SelectItem>
-                    <SelectItem value="agent_terrain">Agent Terrain</SelectItem>
-                    <SelectItem value="comptable">Comptable</SelectItem>
+                    <SelectItem value="user">Client</SelectItem>
+                    <SelectItem value="commercial">Agent CPI</SelectItem>
                     <SelectItem value="admin">Administrateur</SelectItem>
-                    <SelectItem value="superadmin">Super Administrateur</SelectItem>
                   </SelectContent>
                 </Select>
               </div>

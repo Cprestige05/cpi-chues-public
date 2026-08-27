@@ -1,6 +1,7 @@
 
 import React, { useState, useEffect } from 'react';
 import { Helmet } from 'react-helmet';
+import { formatXOF } from '@/lib/utils';
 import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import {
@@ -56,9 +57,7 @@ const ParcelleConstructionPage = () => {
   const nMois = simDuree * 12;
   const monthlyPayment = Math.round((loanAmount * txMensuel * Math.pow(1 + txMensuel, nMois)) / (Math.pow(1 + txMensuel, nMois) - 1));
 
-  const formatCurrency = (value) => {
-    return new Intl.NumberFormat('fr-SN', { style: 'currency', currency: 'XOF', maximumFractionDigits: 0 }).format(value);
-  };
+  const formatCurrency = formatXOF;
 
   return (
     <div className="min-h-screen flex flex-col bg-background">
@@ -150,7 +149,7 @@ const ParcelleConstructionPage = () => {
 
       <Header />
 
-      <main className="flex-grow" style={{ paddingTop: '68px' }}>
+      <main id="main-content" tabIndex={-1} className="flex-grow" style={{ paddingTop: '68px' }}>
         {/* HERO SECTION */}
         <section className="relative py-24 md:py-32 overflow-hidden bg-[#1A0808] text-white">
           {pageImages['hero_background'] && (
@@ -161,17 +160,17 @@ const ParcelleConstructionPage = () => {
           
           <div className="container-custom relative z-10">
             <div className="max-w-3xl">
-              <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[#C8A96E]/20 text-[#C8A96E] font-bold text-sm mb-6 border border-[#C8A96E]/30">
+              <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[#D38918]/20 text-[#D38918] font-bold text-sm mb-6 border border-[#D38918]/30">
                 <ShieldCheck size={16} /> Parcours flexible pour enseignants
               </div>
               <h1 className="text-4xl md:text-5xl lg:text-6xl font-display font-bold mb-6 leading-tight">
-                Votre maison en <span className="text-[#C8A96E]">deux étapes</span>
+                Votre maison en <span className="text-[#D38918]">deux étapes</span>
               </h1>
               <p className="text-xl text-white/80 mb-10 leading-relaxed">
                 Achetez votre parcelle aujourd'hui. Construisez demain avec CPI. Sécurisez votre foncier maintenant et planifiez la construction à votre rythme.
               </p>
               <div className="flex flex-wrap gap-4">
-                <Link to="/reserve-parcelle" className="bg-[#C8A96E] hover:bg-[#B09050] text-[#280500] font-bold rounded-lg text-lg px-8 py-4 transition-colors">
+                <Link to="/reserve-parcelle" className="bg-[#D38918] hover:bg-[#B09050] text-[#280500] font-bold rounded-lg text-lg px-8 py-4 transition-colors">
                   Je réserve ma parcelle d'abord
                 </Link>
                 <Link to="/programmes" className="bg-transparent border-2 border-white text-white hover:bg-white/10 font-bold rounded-lg text-lg px-8 py-4 transition-colors">
@@ -201,19 +200,19 @@ const ParcelleConstructionPage = () => {
                 className="relative flex flex-col md:flex-row items-center justify-between mb-16"
               >
                 <div className="md:w-5/12 mb-8 md:mb-0 md:text-right pr-0 md:pr-8">
-                  <h3 className="text-2xl font-bold text-[#8B1A1A] mb-2">Étape 1 : Acquisition Parcelle</h3>
+                  <h3 className="text-2xl font-bold text-[#1400FF] mb-2">Étape 1 : Acquisition Parcelle</h3>
                   <p className="text-muted-foreground mb-4">Sécurisez votre terrain viabilisé avec Titre Foncier.</p>
                   <div className="inline-block bg-card border border-border rounded-xl p-4 text-left shadow-sm">
-                    <div className="flex items-center gap-2 text-sm font-bold mb-2"><Clock size={16} className="text-[#C8A96E]"/> Durée : Immédiat</div>
-                    <div className="flex items-center gap-2 text-sm font-bold mb-2"><CreditCard size={16} className="text-[#C8A96E]"/> Budget : À partir de 6.5M FCFA</div>
+                    <div className="flex items-center gap-2 text-sm font-bold mb-2"><Clock size={16} className="text-[#D38918]"/> Durée : Immédiat</div>
+                    <div className="flex items-center gap-2 text-sm font-bold mb-2"><CreditCard size={16} className="text-[#D38918]"/> Budget : À partir de 6.5M FCFA</div>
                     <ul className="text-sm text-muted-foreground space-y-1 mt-3">
                       <li>• Titre Foncier individuel</li>
                       <li>• Viabilisation complète</li>
-                      <li>• Financement CBAO possible</li>
+                      <li>• Financement bancaire possible</li>
                     </ul>
                   </div>
                 </div>
-                <div className="absolute left-1/2 -translate-x-1/2 w-12 h-12 rounded-full bg-[#8B1A1A] text-white flex items-center justify-center font-bold text-xl border-4 border-background z-10">
+                <div className="absolute left-1/2 -translate-x-1/2 w-12 h-12 rounded-full bg-[#1400FF] text-white flex items-center justify-center font-bold text-xl border-4 border-background z-10">
                   1
                 </div>
                 <div className="md:w-5/12 pl-0 md:pl-8">
@@ -231,11 +230,11 @@ const ParcelleConstructionPage = () => {
                 className="relative flex flex-col md:flex-row-reverse items-center justify-between"
               >
                 <div className="md:w-5/12 mb-8 md:mb-0 pl-0 md:pl-8">
-                  <h3 className="text-2xl font-bold text-[#8B1A1A] mb-2">Étape 2 : Construction</h3>
+                  <h3 className="text-2xl font-bold text-[#1400FF] mb-2">Étape 2 : Construction</h3>
                   <p className="text-muted-foreground mb-4">Confiez-nous la construction quand vous êtes prêt.</p>
                   <div className="inline-block bg-card border border-border rounded-xl p-4 shadow-sm">
-                    <div className="flex items-center gap-2 text-sm font-bold mb-2"><Clock size={16} className="text-[#C8A96E]"/> Durée : 24-30 mois</div>
-                    <div className="flex items-center gap-2 text-sm font-bold mb-2"><CreditCard size={16} className="text-[#C8A96E]"/> Budget : Selon modèle choisi</div>
+                    <div className="flex items-center gap-2 text-sm font-bold mb-2"><Clock size={16} className="text-[#D38918]"/> Durée : 24-30 mois</div>
+                    <div className="flex items-center gap-2 text-sm font-bold mb-2"><CreditCard size={16} className="text-[#D38918]"/> Budget : Selon modèle choisi</div>
                     <ul className="text-sm text-muted-foreground space-y-1 mt-3">
                       <li>• Plans architecturaux inclus</li>
                       <li>• Suivi de chantier rigoureux</li>
@@ -243,7 +242,7 @@ const ParcelleConstructionPage = () => {
                     </ul>
                   </div>
                 </div>
-                <div className="absolute left-1/2 -translate-x-1/2 w-12 h-12 rounded-full bg-[#C8A96E] text-white flex items-center justify-center font-bold text-xl border-4 border-background z-10">
+                <div className="absolute left-1/2 -translate-x-1/2 w-12 h-12 rounded-full bg-[#D38918] text-white flex items-center justify-center font-bold text-xl border-4 border-background z-10">
                   2
                 </div>
                 <div className="md:w-5/12 pr-0 md:pr-8">
@@ -261,21 +260,21 @@ const ParcelleConstructionPage = () => {
           <div className="container-custom">
             <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
               <div className="bg-card p-8 rounded-2xl border border-border shadow-sm">
-                <div className="w-14 h-14 bg-[#8B1A1A]/10 text-[#8B1A1A] rounded-xl flex items-center justify-center mb-6">
+                <div className="w-14 h-14 bg-[#1400FF]/10 text-[#1400FF] rounded-xl flex items-center justify-center mb-6">
                   <CreditCard size={28} />
                 </div>
                 <h3 className="text-xl font-bold mb-3">Flexibilité budgétaire</h3>
                 <p className="text-muted-foreground">Ne vous surendettez pas. Payez le terrain d'abord, reconstituez votre épargne, puis lancez la construction.</p>
               </div>
               <div className="bg-card p-8 rounded-2xl border border-border shadow-sm">
-                <div className="w-14 h-14 bg-[#8B1A1A]/10 text-[#8B1A1A] rounded-xl flex items-center justify-center mb-6">
+                <div className="w-14 h-14 bg-[#1400FF]/10 text-[#1400FF] rounded-xl flex items-center justify-center mb-6">
                   <ShieldCheck size={28} />
                 </div>
                 <h3 className="text-xl font-bold mb-3">Sécurité foncière</h3>
                 <p className="text-muted-foreground">Le terrain vous appartient avec un Titre Foncier en votre nom avant même le début des travaux.</p>
               </div>
               <div className="bg-card p-8 rounded-2xl border border-border shadow-sm">
-                <div className="w-14 h-14 bg-[#8B1A1A]/10 text-[#8B1A1A] rounded-xl flex items-center justify-center mb-6">
+                <div className="w-14 h-14 bg-[#1400FF]/10 text-[#1400FF] rounded-xl flex items-center justify-center mb-6">
                   <Home size={28} />
                 </div>
                 <h3 className="text-xl font-bold mb-3">Accompagnement CPI</h3>
@@ -286,7 +285,7 @@ const ParcelleConstructionPage = () => {
         </section>
 
         {/* SIMULATOR */}
-        <section className="py-20 bg-[#8B1A1A] text-white">
+        <section className="py-20 bg-[#1400FF] text-white">
           <div className="container-custom">
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
               <div>
@@ -299,11 +298,11 @@ const ParcelleConstructionPage = () => {
                   <div>
                     <label className="font-bold text-white block mb-3">Surface de la parcelle</label>
                     <div className="flex gap-4">
-                      <label className={`flex-1 p-3 rounded-lg border cursor-pointer text-center transition-colors ${simParcelle === 200 ? 'bg-[#C8A96E] border-[#C8A96E] text-[#280500] font-bold' : 'border-white/30 hover:bg-white/5'}`}>
+                      <label className={`flex-1 p-3 rounded-lg border cursor-pointer text-center transition-colors ${simParcelle === 200 ? 'bg-[#D38918] border-[#D38918] text-[#280500] font-bold' : 'border-white/30 hover:bg-white/5'}`}>
                         <input type="radio" name="parcelle" value={200} checked={simParcelle === 200} onChange={() => setSimParcelle(200)} className="hidden" />
                         200 m²
                       </label>
-                      <label className={`flex-1 p-3 rounded-lg border cursor-pointer text-center transition-colors ${simParcelle === 225 ? 'bg-[#C8A96E] border-[#C8A96E] text-[#280500] font-bold' : 'border-white/30 hover:bg-white/5'}`}>
+                      <label className={`flex-1 p-3 rounded-lg border cursor-pointer text-center transition-colors ${simParcelle === 225 ? 'bg-[#D38918] border-[#D38918] text-[#280500] font-bold' : 'border-white/30 hover:bg-white/5'}`}>
                         <input type="radio" name="parcelle" value={225} checked={simParcelle === 225} onChange={() => setSimParcelle(225)} className="hidden" />
                         225 m²
                       </label>
@@ -327,7 +326,7 @@ const ParcelleConstructionPage = () => {
                   <div>
                     <div className="flex justify-between mb-2">
                       <label className="font-bold text-white">Durée du crédit</label>
-                      <span className="text-[#C8A96E] font-bold">{simDuree} ans</span>
+                      <span className="text-[#D38918] font-bold">{simDuree} ans</span>
                     </div>
                     <Slider 
                       value={[simDuree]} 
@@ -340,7 +339,7 @@ const ParcelleConstructionPage = () => {
                   <div>
                     <div className="flex justify-between mb-2">
                       <label className="font-bold text-white">Apport personnel (%)</label>
-                      <span className="text-[#C8A96E] font-bold">{simApport}%</span>
+                      <span className="text-[#D38918] font-bold">{simApport}%</span>
                     </div>
                     <Slider 
                       value={[simApport]} 
@@ -366,14 +365,14 @@ const ParcelleConstructionPage = () => {
                   </div>
                   <div className="flex justify-between items-center pt-4 border-t border-border">
                     <span className="font-bold text-lg">Coût Total</span>
-                    <span className="font-bold text-xl text-[#8B1A1A]">{formatCurrency(totalCost)}</span>
+                    <span className="font-bold text-xl text-[#1400FF]">{formatCurrency(totalCost)}</span>
                   </div>
                 </div>
 
                 <div className="bg-muted/30 p-6 rounded-xl border border-border mb-6">
                   <div className="flex justify-between items-center mb-2">
                     <span className="text-sm font-medium">Apport initial</span>
-                    <span className="font-bold text-[#C8A96E]">{formatCurrency(apportAmount)}</span>
+                    <span className="font-bold text-[#D38918]">{formatCurrency(apportAmount)}</span>
                   </div>
                   <div className="flex justify-between items-center">
                     <span className="text-sm font-medium">Montant à financer</span>
@@ -383,11 +382,11 @@ const ParcelleConstructionPage = () => {
 
                 <div className="text-center">
                   <p className="text-sm text-muted-foreground mb-1">Mensualité estimée (sur {simDuree} ans)</p>
-                  <p className="text-4xl font-display font-bold text-[#8B1A1A] mb-2">{formatCurrency(monthlyPayment)}</p>
+                  <p className="text-4xl font-display font-bold text-[#1400FF] mb-2">{formatCurrency(monthlyPayment)}</p>
                   <p className="text-xs text-orange-600 font-medium mb-6 bg-orange-50 p-2 rounded-lg border border-orange-200">
-                    ⚠️ Durée max CBAO pour terrain nu : 25 ans. Pour acquisition + construction CPI : jusqu'à 25 ans.
+                    ⚠️ Durée max de financement pour terrain nu : 25 ans. Pour acquisition + construction CPI : jusqu'à 25 ans.
                   </p>
-                  <Link to="/reserve-parcelle" className="bg-[#8B1A1A] hover:bg-[#6A1212] text-white font-bold rounded-lg w-full py-4 text-lg block transition-colors">
+                  <Link to="/reserve-parcelle" className="bg-[#1400FF] hover:bg-[#6A1212] text-white font-bold rounded-lg w-full py-4 text-lg block transition-colors">
                     Démarrer mon projet
                   </Link>
                 </div>
@@ -416,7 +415,7 @@ const ParcelleConstructionPage = () => {
                 </AccordionContent>
               </AccordionItem>
               <AccordionItem value="item-3">
-                <AccordionTrigger className="text-left font-bold">Le crédit CBAO couvre-t-il les deux étapes ?</AccordionTrigger>
+                <AccordionTrigger className="text-left font-bold">Le crédit bancaire couvre-t-il les deux étapes ?</AccordionTrigger>
                 <AccordionContent className="text-muted-foreground leading-relaxed">
                   Vous pouvez faire un premier crédit pour le terrain. Une fois remboursé (ou si votre capacité d'endettement le permet), vous pouvez solliciter un second crédit pour la construction.
                 </AccordionContent>
@@ -430,14 +429,14 @@ const ParcelleConstructionPage = () => {
           <div className="container-custom">
             <h2 className="text-2xl font-display font-bold mb-8 text-foreground">Un conseiller dédié pour votre projet hybride</h2>
             <div className="flex flex-wrap justify-center gap-6 md:gap-12">
-              <a href="tel:+221338202507" className="flex items-center gap-3 text-lg font-medium hover:text-[#8B1A1A] transition-colors">
-                <div className="w-12 h-12 rounded-full bg-[#8B1A1A]/10 text-[#8B1A1A] flex items-center justify-center">
+              <a href="tel:+221338202507" className="flex items-center gap-3 text-lg font-medium hover:text-[#1400FF] transition-colors">
+                <div className="w-12 h-12 rounded-full bg-[#1400FF]/10 text-[#1400FF] flex items-center justify-center">
                   <Phone size={24} />
                 </div>
                 +221 33 820 25 07
               </a>
-              <a href="https://wa.me/221776649400" target="_blank" rel="noopener noreferrer" className="flex items-center gap-3 text-lg font-medium hover:text-[#8B1A1A] transition-colors">
-                <div className="w-12 h-12 rounded-full bg-[#8B1A1A]/10 text-[#8B1A1A] flex items-center justify-center">
+              <a href="https://wa.me/221776649400" target="_blank" rel="noopener noreferrer" className="flex items-center gap-3 text-lg font-medium hover:text-[#1400FF] transition-colors">
+                <div className="w-12 h-12 rounded-full bg-[#1400FF]/10 text-[#1400FF] flex items-center justify-center">
                   <MessageCircle size={24} />
                 </div>
                 WhatsApp

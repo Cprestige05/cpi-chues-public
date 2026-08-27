@@ -5,9 +5,10 @@
  */
 import PocketBase from 'pocketbase';
 
-const PB_URL = 'https://cpi-chues.com/hcgi/platform';
-const EMAIL  = 'admin@cprestige-immobilier.com';
-const PASS   = 'CPI.Admin2026!';
+const PB_URL = process.env.PB_URL || 'https://cpi-chues.com/hcgi/platform';
+const EMAIL  = process.env.PB_EMAIL;
+const PASS   = process.env.PB_PASS;
+if (!EMAIL || !PASS) { console.error('❌ Définir PB_EMAIL et PB_PASS dans l\'environnement.'); process.exit(1); }
 
 const COMPARE_SECTIONS = [
   { section_name: 'compare_actif',        title: 'Afficher la section comparaison', description: 'Masquer = désactiver cette section (is_active: false)', image_url: '', order: 130, is_active: true },

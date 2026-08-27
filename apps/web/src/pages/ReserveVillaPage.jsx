@@ -213,7 +213,7 @@ const ReserveVillaPage = () => {
 
       <Header />
 
-      <main className="flex-grow" style={{ paddingTop: '68px' }}>
+      <main id="main-content" tabIndex={-1} className="flex-grow" style={{ paddingTop: '68px' }}>
         
         {!bienId && !loadingBien && (
           <section className="py-20 text-center container-custom max-w-2xl">

@@ -42,8 +42,8 @@ const ConfidentialitePage = () => {
       <Header />
 
       {/* Hero Header */}
-      <section className="bg-[#8B1A1A] text-white py-16 md:py-20 relative overflow-hidden">
-        <div className="absolute inset-0 opacity-10 bg-[radial-gradient(circle_at_bottom_left,_var(--tw-gradient-stops))] from-[#C8A96E] via-transparent to-transparent" />
+      <section className="bg-[#1400FF] text-white py-16 md:py-20 relative overflow-hidden">
+        <div className="absolute inset-0 opacity-10 bg-[radial-gradient(circle_at_bottom_left,_var(--tw-gradient-stops))] from-[#D38918] via-transparent to-transparent" />
         <div className="container-custom relative z-10 text-center max-w-3xl mx-auto">
           <h1 className="text-3xl md:text-5xl font-bold font-display mb-4">
             Politique de Confidentialité
@@ -55,10 +55,10 @@ const ConfidentialitePage = () => {
       </section>
 
       {/* Main Content */}
-      <main className="flex-grow container-custom max-w-4xl py-12 md:py-16 space-y-8">
+      <main id="main-content" tabIndex={-1} className="flex-grow container-custom max-w-4xl py-12 md:py-16 space-y-8">
         <Card className="border-border shadow-sm">
           <CardHeader className="pb-4">
-            <CardTitle className="text-xl text-[#8B1A1A] font-bold">1. Introduction</CardTitle>
+            <CardTitle className="text-xl text-[#1400FF] font-bold">1. Introduction</CardTitle>
           </CardHeader>
           <CardContent className="text-muted-foreground space-y-2 leading-relaxed">
             <p>
@@ -69,14 +69,14 @@ const ConfidentialitePage = () => {
 
         <Card className="border-border shadow-sm">
           <CardHeader className="pb-4">
-            <CardTitle className="text-xl text-[#8B1A1A] font-bold">2. Données collectées</CardTitle>
+            <CardTitle className="text-xl text-[#1400FF] font-bold">2. Données collectées</CardTitle>
           </CardHeader>
           <CardContent className="text-muted-foreground space-y-4 leading-relaxed">
             <p>Nous pouvons être amenés à collecter les types de données suivants :</p>
             <ul className="list-disc pl-6 space-y-1 text-muted-foreground">
               <li><strong>Données d'identification :</strong> Nom, prénom, date de naissance, profession.</li>
               <li><strong>Coordonnées :</strong> Adresse email, numéro de téléphone, adresse postale.</li>
-              <li><strong>Données professionnelles et financières :</strong> Bulletin de salaire, capacité de remboursement (dans le cadre strict du montage de dossier CBAO).</li>
+              <li><strong>Données professionnelles et financières :</strong> Bulletin de salaire, capacité de remboursement (dans le cadre strict du montage de dossier de financement).</li>
               <li><strong>Données de navigation :</strong> Adresse IP, type de navigateur, pages visitées, temps passé sur le site.</li>
             </ul>
           </CardContent>
@@ -84,13 +84,13 @@ const ConfidentialitePage = () => {
 
         <Card className="border-border shadow-sm">
           <CardHeader className="pb-4">
-            <CardTitle className="text-xl text-[#8B1A1A] font-bold">3. Utilisation des données</CardTitle>
+            <CardTitle className="text-xl text-[#1400FF] font-bold">3. Utilisation des données</CardTitle>
           </CardHeader>
           <CardContent className="text-muted-foreground space-y-4 leading-relaxed">
             <p>Vos données personnelles sont principalement utilisées pour :</p>
             <ul className="list-disc pl-6 space-y-1 text-muted-foreground">
               <li>Le traitement de vos demandes de réservation (parcelles ou villas).</li>
-              <li>La constitution et le suivi de vos dossiers de financement auprès de la CBAO.</li>
+              <li>La constitution et le suivi de vos dossiers de financement auprès de nos banques partenaires.</li>
               <li>La communication concernant l'avancement de vos projets immobiliers.</li>
               <li>L'amélioration continue de nos services et de votre expérience de navigation.</li>
               <li>L'envoi de notifications importantes ou d'offres commerciales (si vous y avez consenti).</li>
@@ -100,7 +100,7 @@ const ConfidentialitePage = () => {
 
         <Card className="border-border shadow-sm">
           <CardHeader className="pb-4">
-            <CardTitle className="text-xl text-[#8B1A1A] font-bold">4. Protection des données</CardTitle>
+            <CardTitle className="text-xl text-[#1400FF] font-bold">4. Protection des données</CardTitle>
           </CardHeader>
           <CardContent className="text-muted-foreground space-y-2 leading-relaxed">
             <p>
@@ -114,7 +114,7 @@ const ConfidentialitePage = () => {
 
         <Card className="border-border shadow-sm">
           <CardHeader className="pb-4">
-            <CardTitle className="text-xl text-[#8B1A1A] font-bold">5. Droits de l'utilisateur</CardTitle>
+            <CardTitle className="text-xl text-[#1400FF] font-bold">5. Droits de l'utilisateur</CardTitle>
           </CardHeader>
           <CardContent className="text-muted-foreground space-y-2 leading-relaxed">
             <p>Conformément à la législation en vigueur sur la protection des données (notamment la loi sénégalaise sur les données à caractère personnel), vous disposez des droits suivants :</p>
@@ -129,7 +129,7 @@ const ConfidentialitePage = () => {
 
         <Card className="border-border shadow-sm">
           <CardHeader className="pb-4">
-            <CardTitle className="text-xl text-[#8B1A1A] font-bold">6. Cookies</CardTitle>
+            <CardTitle className="text-xl text-[#1400FF] font-bold">6. Cookies</CardTitle>
           </CardHeader>
           <CardContent className="text-muted-foreground space-y-2 leading-relaxed">
             <p>
@@ -143,11 +143,11 @@ const ConfidentialitePage = () => {
 
         <Card className="border-border shadow-sm">
           <CardHeader className="pb-4">
-            <CardTitle className="text-xl text-[#8B1A1A] font-bold">7. Contact</CardTitle>
+            <CardTitle className="text-xl text-[#1400FF] font-bold">7. Contact</CardTitle>
           </CardHeader>
           <CardContent className="text-muted-foreground space-y-2 leading-relaxed">
             <p>Pour toute question concernant notre politique de confidentialité ou pour exercer vos droits, vous pouvez nous contacter :</p>
-            <p><strong>Par email :</strong> <a href="mailto:cpi@cpi-immobilier.com" className="text-[#C8A96E] hover:underline">cpi@cpi-immobilier.com</a></p>
+            <p><strong>Par email :</strong> <a href="mailto:cpi@cpi-immobilier.com" className="text-[#D38918] hover:underline">cpi@cpi-immobilier.com</a></p>
             <p><strong>Par courrier :</strong> CPI SARL, Ngor, Lot N°8 à côté de la station Shell, Dakar, Sénégal.</p>
           </CardContent>
         </Card>

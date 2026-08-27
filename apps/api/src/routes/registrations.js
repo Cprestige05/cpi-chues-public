@@ -1,4 +1,5 @@
 import express from 'express';
+import crypto from 'crypto';
 import logger from '../utils/logger.js';
 import pb from '../utils/pocketbaseClient.js';
 import { generateDossierNumber } from '../utils/dossierNumberGenerator.js';
@@ -264,8 +265,8 @@ router.post('/:id/activate-account', requireAuth, requireAdmin, async (req, res)
     return res.status(400).json({ success: false, message: 'Aucun compte utilisateur trouvé pour cette inscription.' });
   }
 
-  // Generate new temporary password
-  const suffix = Math.random().toString(36).slice(2, 8).toUpperCase();
+  // Generate new temporary password — CSPRNG (crypto), non prédictible
+  const suffix = crypto.randomBytes(6).toString('hex').toUpperCase(); // 12 hex, ~48 bits
   const newTempPassword = `CPI-${suffix}`;
 
   // Reset user password AND activate account (verified: true)

@@ -18,13 +18,13 @@ export const LogoCPI = ({ className = '', size = 'md', withText = true }) => {
   return (
     <div className={`flex items-center gap-3 ${className}`}>
       {/* Remplacer par : <img src="/logos/cpi-logo.svg" alt="CPI Immobilier" className={sizes[size]} /> */}
-      <div className={`${sizes[size]} bg-[#8B1A1A] rounded-xl flex items-center justify-center text-white font-bold font-display shadow-md flex-shrink-0`}>
+      <div className={`${sizes[size]} bg-[#1400FF] rounded-xl flex items-center justify-center text-white font-bold font-display shadow-md flex-shrink-0`}>
         CPI
       </div>
       {withText && (
         <div className="flex flex-col leading-none">
-          <span className="font-display font-bold text-[#8B1A1A] leading-tight">CPI Immobilier</span>
-          <span className="text-xs text-[#C8A96E] font-medium mt-0.5 tracking-wide">Compagnie Prestige Immobilier</span>
+          <span className="font-display font-bold text-[#1400FF] leading-tight">CPI Immobilier</span>
+          <span className="text-xs text-[#9A6410] font-medium mt-0.5 tracking-wide">Compagnie Prestige Immobilier</span>
         </div>
       )}
     </div>

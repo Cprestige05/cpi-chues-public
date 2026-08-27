@@ -49,7 +49,7 @@ const simStyles = `
 `;
 
 /* ── Confetti (eligible result only) ── */
-const CONFETTI_COLORS = ['#8B1A1A', '#C8A96E', '#22c55e', '#facc15', '#3b82f6', '#f97316'];
+const CONFETTI_COLORS = ['#1400FF', '#D38918', '#22c55e', '#facc15', '#3b82f6', '#f97316'];
 const SimConfetti = () => {
   const pieces = Array.from({ length: 55 }, (_, i) => i);
   return (
@@ -108,7 +108,7 @@ const ProgressBar = ({ current, total }) => {
       <div className="w-full h-2 bg-border rounded-full overflow-hidden">
         <motion.div
           className="h-full rounded-full"
-          style={{ background: 'linear-gradient(90deg, #8B1A1A, #C8A96E)' }}
+          style={{ background: 'linear-gradient(90deg, #1400FF, #D38918)' }}
           initial={{ width: 0 }}
           animate={{ width: `${pct}%` }}
           transition={{ duration: 0.5, ease: 'easeOut' }}
@@ -161,7 +161,7 @@ const LeadCaptureForm = ({ answers, isEligible }) => {
         message: `${isEligible ? '✅ Éligible' : '❌ Non-éligible'} | Région: ${answers.region} | ${form.phone}`,
         type: 'info',
         isRead: false,
-        link: '/superadmin/leads',
+        link: '/admin/leads',
       }, { $autoCancel: false }).catch(() => {});
 
       trackEvent('Lead simulateur', { eligible: isEligible ? 'oui' : 'non', region: answers.region || 'non précisé' });
@@ -226,7 +226,7 @@ const LeadCaptureForm = ({ answers, isEligible }) => {
       <Button
         type="submit"
         disabled={saving || !form.firstName || !form.phone}
-        className="w-full h-10 text-sm rounded-xl bg-[#C8A96E] hover:bg-[#b5965d] text-[#280500] font-bold gap-2"
+        className="w-full h-10 text-sm rounded-xl bg-[#D38918] hover:bg-[#b5965d] text-[#280500] font-bold gap-2"
       >
         {saving ? <Loader2 size={16} className="animate-spin" /> : <Send size={15} />}
         {saving ? 'Envoi…' : 'Être contacté'}
@@ -331,7 +331,7 @@ const SimulateurPage = () => {
 
       {showConfetti && <SimConfetti />}
 
-      <main className="flex-grow flex items-center justify-center p-4">
+      <main id="main-content" tabIndex={-1} className="flex-grow flex items-center justify-center p-4">
         <div className="max-w-lg w-full">
           <motion.div
             initial={{ opacity: 0, y: -20 }}
@@ -429,7 +429,7 @@ const SimulateurPage = () => {
                       initial={{ scale: 0 }}
                       animate={{ scale: 1 }}
                       transition={{ type: 'spring', stiffness: 300, delay: 0.1 }}
-                      className="w-12 h-12 bg-[#C8A96E]/20 text-[#C8A96E] rounded-full flex items-center justify-center"
+                      className="w-12 h-12 bg-[#D38918]/20 text-[#D38918] rounded-full flex items-center justify-center"
                     >
                       <Briefcase size={24} />
                     </motion.div>
@@ -552,7 +552,7 @@ const SimulateurPage = () => {
                     transition={{ delay: 0.7 }}
                     className="text-muted-foreground text-lg px-4"
                   >
-                    Vous remplissez les critères pour bénéficier du programme Ngolfagnick Tassette et des facilités CBAO.
+                    Vous remplissez les critères pour bénéficier du programme Ngolfagnick Tassette et des facilités de financement partenaires.
                   </motion.p>
 
                   <motion.div initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.85 }}>

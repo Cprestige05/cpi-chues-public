@@ -29,7 +29,7 @@ const ConfirmationPage = () => {
       </Helmet>
       <Header />
 
-      <main className="flex-grow" style={{ paddingTop: '68px' }}>
+      <main id="main-content" tabIndex={-1} className="flex-grow" style={{ paddingTop: '68px' }}>
         <HeroSection
           title="Confirmation"
           breadcrumb={

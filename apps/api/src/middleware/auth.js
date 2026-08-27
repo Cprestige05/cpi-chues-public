@@ -6,11 +6,15 @@ const POCKETBASE_HOST = process.env.POCKETBASE_URL || 'http://localhost:8090';
 /**
  * Validates the PocketBase JWT token from the Authorization header.
  * Accepts both raw token and "Bearer <token>" format.
- * Decodes the JWT payload locally (no network round-trip to PocketBase).
- * Falls back to authRefresh only if local decode fails.
+ *
+ * SÉCURITÉ : la signature du token est TOUJOURS vérifiée côté serveur via
+ * authRefresh (appel à PocketBase). Le payload JWT n'est JAMAIS décodé
+ * localement pour en déduire l'identité ou le rôle — un attaquant pourrait
+ * forger un payload `role=superadmin` avec une signature invalide.
+ * L'identité et le rôle proviennent uniquement du record renvoyé par PocketBase.
  *
  * Attaches req.authUser = { id, email, role, ... } on success.
- * Returns 401 if missing/invalid/expired.
+ * Returns 401 if missing/invalid/expired/signature-invalide.
  */
 export const requireAuth = async (req, res, next) => {
   const authHeader = req.headers['authorization'];
@@ -23,86 +27,38 @@ export const requireAuth = async (req, res, next) => {
   // Accept both "Bearer <token>" (HTTP standard) and raw token
   const token = authHeader.startsWith('Bearer ') ? authHeader.slice(7) : authHeader;
 
-  // Quick JWT structure + expiry check via PocketBase SDK (no network)
   const tempPb = new Pocketbase(POCKETBASE_HOST);
   tempPb.autoCancellation(false);
   tempPb.authStore.save(token, null);
 
+  // Pré-contrôle bon marché : structure + expiration (locale, NON suffisant seul).
+  // La vérification de SIGNATURE est faite ci-dessous par authRefresh.
   if (!tempPb.authStore.isValid) {
     logger.warn(`[auth] Invalid/expired token — ${req.method} ${req.path}`);
     return res.status(401).json({ error: 'Token invalide ou expiré.' });
   }
 
-  // Decode JWT payload locally — avoids a PocketBase network round-trip
-  // PocketBase JWTs are standard HS256 JWTs; payload is base64url-encoded
-  try {
-    const [, payloadB64] = token.split('.');
-    const payload = JSON.parse(
-      Buffer.from(payloadB64, 'base64url').toString('utf8')
-    );
-
-    // Detect PocketBase superuser tokens (collectionName === '_superusers' or old admin type)
-    const collectionName = payload.collectionName || '';
-    const isSuperuserToken = collectionName === '_superusers' || payload.type === 'admin';
-
-    let role = payload.role || '';
-    if (!role) {
-      role = isSuperuserToken ? 'superadmin' : (collectionName || 'user');
-    }
-
-    req.authUser = {
-      id:    payload.id   || payload.sub || '',
-      email: payload.email || '',
-      role,
-      ...payload,
-    };
-
-    // Fallback: if role is still 'user' and we have an ID, look up real role in DB.
-    // This covers tokens that lack collectionName (e.g. old PocketBase superuser tokens).
-    if (role === 'user' && req.authUser.id) {
-      try {
-        // Check users collection first (normal case)
-        const rec = await tempPb.collection('users').getOne(req.authUser.id, { $autoCancel: false });
-        req.authUser.role = rec.role || 'user';
-        if (!req.authUser.email) req.authUser.email = rec.email || '';
-      } catch (_) {
-        // Not found in users — token may belong to _superusers with unusual payload
-        // authRefresh on _superusers validates the token server-side and returns the record
-        try {
-          const { record } = await tempPb.collection('_superusers').authRefresh({ $autoCancel: false });
-          req.authUser.role = 'superadmin';
-          if (!req.authUser.email) req.authUser.email = record.email || '';
-        } catch (_2) {
-          // Not a superuser either — keep role as 'user'
-        }
-      }
-    }
-
-    logger.info(`[auth] Authenticated (JWT decode): ${req.authUser.email} (${req.authUser.role}) — ${req.method} ${req.path}`);
-    return next();
-  } catch (decodeErr) {
-    // JWT payload decode failed — fall back to authRefresh (network call)
-    logger.warn(`[auth] JWT decode failed, falling back to authRefresh: ${decodeErr.message}`);
-  }
-
-  // Fallback: try users authRefresh, then _superusers authRefresh
+  // 1) Validation serveur contre la collection users (signature vérifiée par PocketBase)
   try {
     const { record } = await tempPb.collection('users').authRefresh({ $autoCancel: false });
-    req.authUser = record;
-    logger.info(`[auth] Authenticated (authRefresh/users): ${record.email} (${record.role}) — ${req.method} ${req.path}`);
+    req.authUser = { ...record, id: record.id, email: record.email, role: record.role || 'user' };
+    logger.info(`[auth] Authenticated (users): ${record.email} (${req.authUser.role}) — ${req.method} ${req.path}`);
     return next();
   } catch (_) {
-    // Token might belong to _superusers collection
+    // Le token appartient peut-être à la collection _superusers
   }
 
+  // 2) Validation serveur contre la collection _superusers
   try {
     const { record } = await tempPb.collection('_superusers').authRefresh({ $autoCancel: false });
-    req.authUser = { ...record, role: 'superadmin' };
-    logger.info(`[auth] Authenticated (authRefresh/_superusers): ${record.email} (superadmin) — ${req.method} ${req.path}`);
+    req.authUser = { ...record, id: record.id, email: record.email, role: 'superadmin' };
+    logger.info(`[auth] Authenticated (_superusers): ${record.email} (superadmin) — ${req.method} ${req.path}`);
     return next();
   } catch (err) {
-    logger.warn(`[auth] Token validation failed: ${err.message}`);
-    return res.status(401).json({ error: 'Impossible de valider le token.' });
+    // authRefresh a échoué sur les deux collections → signature invalide, token révoqué,
+    // ou utilisateur inexistant. On refuse.
+    logger.warn(`[auth] Token signature validation failed — ${req.method} ${req.path}: ${err.message}`);
+    return res.status(401).json({ error: 'Token invalide.' });
   }
 };
 

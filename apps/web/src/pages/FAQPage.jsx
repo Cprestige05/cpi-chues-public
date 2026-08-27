@@ -21,7 +21,7 @@ const staticFaqs = {
     },
     {
       q: 'L\'inscription est-elle payante ?',
-      a: 'Non, la création de votre compte et le dépôt de votre dossier sur la plateforme CPI sont totalement gratuits. Des frais de dossier de 1% seront prélevés par la CBAO uniquement si votre financement est approuvé.',
+      a: 'Non, la création de votre compte et le dépôt de votre dossier sur la plateforme CPI sont totalement gratuits. Des frais de dossier de 1% seront prélevés par la banque partenaire uniquement si votre financement est approuvé.',
     },
   ],
   'BIENS ET PROGRAMMES': [
@@ -34,14 +34,14 @@ const staticFaqs = {
       a: "Oui, la sécurité juridique est absolue. Tous nos programmes sont garantis par un Titre Foncier (TF) global qui sera morcelé et muté à votre nom lors de l'acquisition.",
     },
   ],
-  'FINANCEMENT CBAO': [
+  'FINANCEMENT BANCAIRE': [
     {
-      q: 'Quelles sont les conditions de financement avec la CBAO ?',
+      q: 'Quelles sont les conditions de financement avec la banque partenaire ?',
       a: "Grâce à notre partenariat exclusif via l'offre AM SA KER, les enseignants bénéficient de taux d'intérêt préférentiels, de durées de remboursement allongées (jusqu'à 25 ans) et de conditions d'apport initial assouplies.",
     },
     {
       q: 'Comment est calculée ma capacité d\'emprunt ?',
-      a: "La CBAO réalise une étude personnalisée basée sur vos revenus domiciliés, votre âge et votre taux d'endettement actuel afin de déterminer le montant maximum qui peut vous être accordé en toute sécurité.",
+      a: "La banque partenaire réalise une étude personnalisée basée sur vos revenus domiciliés, votre âge et votre taux d'endettement actuel afin de déterminer le montant maximum qui peut vous être accordé en toute sécurité.",
     },
   ],
 };
@@ -85,7 +85,7 @@ const FAQItem = ({ item, index, isOpen, onToggle }) => {
       animate={inView ? { opacity: 1, y: 0 } : {}}
       transition={{ duration: 0.55, delay: index * 0.07, ease: [0.22, 1, 0.36, 1] }}
       className={`rounded-xl overflow-hidden shadow-sm transition-colors duration-300 border-l-4 ${
-        isOpen ? 'border-[#8B1A1A] bg-white shadow-md' : 'border-transparent bg-[#F7F3EC]'
+        isOpen ? 'border-[#1400FF] bg-white shadow-md' : 'border-transparent bg-[#F4F6FB]'
       }`}
     >
       <button
@@ -95,11 +95,11 @@ const FAQItem = ({ item, index, isOpen, onToggle }) => {
       >
         <span className="font-display font-bold text-xl md:text-2xl text-gray-900 flex-1 pr-2">{item.q}</span>
         <motion.div
-          className="w-9 h-9 rounded-full bg-[#C8A96E]/20 flex items-center justify-center shrink-0"
+          className="w-9 h-9 rounded-full bg-[#D38918]/20 flex items-center justify-center shrink-0"
           animate={{ rotate: isOpen ? 45 : 0 }}
           transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
         >
-          <Plus className="w-5 h-5 text-[#8B1A1A]" />
+          <Plus className="w-5 h-5 text-[#1400FF]" />
         </motion.div>
       </button>
 
@@ -113,7 +113,7 @@ const FAQItem = ({ item, index, isOpen, onToggle }) => {
             transition={{ duration: 0.38, ease: [0.22, 1, 0.36, 1] }}
             className="overflow-hidden"
           >
-            <div className="text-gray-600 text-lg leading-relaxed px-6 pb-6 pt-2 border-t border-[#E8DDD0] mx-0">
+            <div className="text-gray-600 text-lg leading-relaxed px-6 pb-6 pt-2 border-t border-[#E2E6F0] mx-0">
               {item.a}
             </div>
           </motion.div>
@@ -214,18 +214,18 @@ const FAQPage = () => {
   };
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#F7F3EC]">
+    <div className="min-h-screen flex flex-col bg-[#F4F6FB]">
       <Helmet>
         <title>FAQ immobilier enseignants Sénégal | CPI CHUES</title>
-        <meta name="description" content="Toutes vos questions sur le programme CPI CHUES : éligibilité, financement CBAO, villas, parcelles, titre foncier et suivi de chantier au Sénégal." />
+        <meta name="description" content="Toutes vos questions sur le programme CPI CHUES : éligibilité, financement bancaire, villas, parcelles, titre foncier et suivi de chantier au Sénégal." />
         <link rel="canonical" href="https://cpi-chues.com/faq" />
         <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
-        <meta name="keywords" content="FAQ immobilier enseignant Sénégal, questions programme CHUES, aide achat villa Sénégal, éligibilité programme CPI, financement CBAO conditions, titre foncier questions, inscription programme enseignant, suivi chantier CPI, comment acheter logement enseignant, financement fonctionnaire Sénégal, CHUES cotisation conditions, délai livraison villa CPI" />
+        <meta name="keywords" content="FAQ immobilier enseignant Sénégal, questions programme CHUES, aide achat villa Sénégal, éligibilité programme CPI, financement bancaire conditions, titre foncier questions, inscription programme enseignant, suivi chantier CPI, comment acheter logement enseignant, financement fonctionnaire Sénégal, CHUES cotisation conditions, délai livraison villa CPI" />
         <meta property="og:type" content="website" />
         <meta property="og:site_name" content="CPI Immobilier Sénégal" />
         <meta property="og:locale" content="fr_SN" />
         <meta property="og:title" content="FAQ — Questions fréquentes | CPI Immobilier CHUES" />
-        <meta property="og:description" content="Toutes les réponses sur le programme immobilier CHUES : inscription, financement CBAO, types de biens et suivi de chantier." />
+        <meta property="og:description" content="Toutes les réponses sur le programme immobilier CHUES : inscription, financement bancaire, types de biens et suivi de chantier." />
         <meta property="og:url" content="https://cpi-chues.com/faq" />
         <meta property="og:image" content="https://res.cloudinary.com/dhh5g4a2h/image/upload/f_auto,q_auto/v1776947849/Maison_moderne_et_famille_souriante_y8szh0.png" />
         <meta property="og:image:width" content="1200" />
@@ -233,7 +233,7 @@ const FAQPage = () => {
         <meta property="og:image:alt" content="FAQ — Questions fréquentes CPI Immobilier CHUES" />
         <meta name="twitter:card" content="summary_large_image" />
         <meta name="twitter:title" content="FAQ — Questions fréquentes | CPI Immobilier CHUES" />
-        <meta name="twitter:description" content="Toutes les réponses sur le programme immobilier CHUES : inscription, financement CBAO, types de biens et suivi de chantier." />
+        <meta name="twitter:description" content="Toutes les réponses sur le programme immobilier CHUES : inscription, financement bancaire, types de biens et suivi de chantier." />
         <meta name="twitter:image" content="https://res.cloudinary.com/dhh5g4a2h/image/upload/f_auto,q_auto/v1776947849/Maison_moderne_et_famille_souriante_y8szh0.png" />
         <script type="application/ld+json">{JSON.stringify(faqJsonLd)}</script>
         <script type="application/ld+json">{JSON.stringify(breadcrumbJsonLd)}</script>
@@ -267,10 +267,10 @@ const FAQPage = () => {
 
       <Header />
 
-      <main className="flex-grow" style={{ paddingTop: '88px' }}>
+      <main id="main-content" tabIndex={-1} className="flex-grow" style={{ paddingTop: '88px' }}>
 
         {/* ── Hero ── */}
-        <section className="bg-gradient-to-br from-[#8B1A1A] to-[#5A1010] py-24 md:py-28 relative overflow-hidden">
+        <section className="bg-gradient-to-br from-[#1400FF] to-[#0C00A8] min-h-[80vh] flex items-center py-24 md:py-28 relative overflow-hidden">
           {pageContent['hero_background']?.image_url && (
             <img
               src={pageContent['hero_background'].image_url}
@@ -281,9 +281,9 @@ const FAQPage = () => {
           )}
           <div
             className="absolute inset-0 opacity-10"
-            style={{ backgroundImage: 'radial-gradient(#C8A96E 2px, transparent 2px)', backgroundSize: '30px 30px' }}
+            style={{ backgroundImage: 'radial-gradient(#D38918 2px, transparent 2px)', backgroundSize: '30px 30px' }}
           />
-          <div className="max-w-4xl mx-auto px-4 text-center relative z-10">
+          <div className="w-full max-w-4xl mx-auto px-4 text-center relative z-10">
             <AnimatedTitle
               text={pageContent['hero']?.title || 'Questions fréquentes'}
               className="text-5xl md:text-6xl font-bold text-white mb-6 font-display"
@@ -295,7 +295,7 @@ const FAQPage = () => {
               transition={{ delay: 0.6, duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
             >
               {pageContent['hero']?.description ||
-                'Tout ce que vous devez savoir sur le programme CPI CHUES, le financement CBAO et votre parcours vers la propriété.'}
+                'Tout ce que vous devez savoir sur le programme CPI CHUES, le financement bancaire et votre parcours vers la propriété.'}
             </motion.p>
 
             {/* Animated expanding search bar */}
@@ -347,20 +347,20 @@ const FAQPage = () => {
                   transition={{ duration: 0.3 }}
                   className="overflow-hidden"
                 >
-                  <div className="flex flex-wrap gap-0 border-b border-[#E8DDD0] mb-12 relative">
+                  <div className="flex flex-wrap gap-0 border-b border-[#E2E6F0] mb-12 relative">
                     {categories.map((cat) => (
                       <button
                         key={cat}
                         onClick={() => { setActiveCategory(cat); setOpenIndex(null); }}
                         className={`pb-4 px-2 mr-6 text-base font-semibold uppercase tracking-wider transition-colors relative ${
-                          activeCategory === cat ? 'text-[#8B1A1A]' : 'text-gray-500 hover:text-gray-900'
+                          activeCategory === cat ? 'text-[#1400FF]' : 'text-gray-500 hover:text-gray-900'
                         }`}
                       >
                         {cat}
                         {activeCategory === cat && (
                           <motion.div
                             layoutId="active-tab-underline"
-                            className="absolute bottom-0 left-0 w-full h-[3px] bg-[#C8A96E] rounded-t-md"
+                            className="absolute bottom-0 left-0 w-full h-[3px] bg-[#D38918] rounded-t-md"
                             transition={{ type: 'spring', stiffness: 380, damping: 30 }}
                           />
                         )}
@@ -381,14 +381,14 @@ const FAQPage = () => {
                   className="text-gray-500 mb-8 text-sm"
                 >
                   {filteredItems.length} résultat{filteredItems.length !== 1 ? 's' : ''} pour «{' '}
-                  <span className="text-[#8B1A1A] font-semibold">{searchQuery}</span> »
+                  <span className="text-[#1400FF] font-semibold">{searchQuery}</span> »
                 </motion.p>
               )}
             </AnimatePresence>
 
             {loadingFaq ? (
               <div className="flex justify-center py-20">
-                <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-[#8B1A1A]"></div>
+                <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-[#1400FF]"></div>
               </div>
             ) : (
               <AnimatePresence mode="wait">
@@ -433,7 +433,7 @@ const FAQPage = () => {
                   loading="lazy"
                 />
               )}
-              <div className="absolute inset-0 bg-[#8B1A1A]/75 flex items-center justify-center p-8 text-center">
+              <div className="absolute inset-0 bg-[#1400FF]/75 flex items-center justify-center p-8 text-center">
                 <h3 className="text-white font-display font-bold text-2xl md:text-3xl max-w-2xl mx-auto">
                   Un accompagnement total : de l'accord de prêt à la remise des clés.
                 </h3>
@@ -443,7 +443,7 @@ const FAQPage = () => {
         </section>
 
         {/* ── CTA Section ── */}
-        <section className="bg-[#1A1A1A] text-white text-center py-24 border-t-4 border-[#C8A96E]" ref={ctaRef}>
+        <section className="bg-[#1A1A1A] text-white text-center py-24 border-t-4 border-[#D38918]" ref={ctaRef}>
           <div className="max-w-4xl mx-auto px-4">
             <motion.h2
               className="text-4xl md:text-5xl font-bold mb-6 font-display"
@@ -472,9 +472,9 @@ const FAQPage = () => {
               <motion.div
                 animate={{
                   boxShadow: [
-                    '0 0 0 0 rgba(139,26,26,0)',
-                    '0 0 0 14px rgba(139,26,26,0.25)',
-                    '0 0 0 0 rgba(139,26,26,0)',
+                    '0 0 0 0 rgba(20,0,255,0)',
+                    '0 0 0 14px rgba(20,0,255,0.25)',
+                    '0 0 0 0 rgba(20,0,255,0)',
                   ],
                 }}
                 transition={{ duration: 2, repeat: Infinity, ease: 'easeInOut' }}
@@ -484,7 +484,7 @@ const FAQPage = () => {
                   href="https://wa.me/221776649400"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="w-full sm:w-auto flex items-center justify-center gap-3 px-10 py-5 bg-[#8B1A1A] text-white hover:bg-[#7A1515] font-bold rounded-xl transition-all duration-300 active:scale-[0.98] shadow-xl text-lg"
+                  className="w-full sm:w-auto flex items-center justify-center gap-3 px-10 py-5 bg-[#1400FF] text-white hover:bg-[#7A1515] font-bold rounded-xl transition-all duration-300 active:scale-[0.98] shadow-xl text-lg"
                 >
                   <MessageCircle size={24} />
                   Contactez-nous sur WhatsApp

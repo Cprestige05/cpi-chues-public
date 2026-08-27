@@ -51,7 +51,7 @@ const TIMELINE = [
   { year: '2014', title: 'Fondation de CPI', desc: "Création de la Compagnie de Promotion Immobilière avec la vision de démocratiser l'accès à la propriété." },
   { year: '2018', title: 'Partenariat CHUES', desc: 'Signature de la convention avec la Coopérative CHUES pour les enseignants du Sénégal.' },
   { year: '2022', title: 'Accord CBAO', desc: 'Partenariat bancaire avec CBAO Attijariwafa Bank pour des crédits immobiliers préférentiels.' },
-  { year: '2026', title: 'Convention tripartite', desc: 'Signature officielle le 07/01/2026 de la convention CPI–CHUES–CBAO pour le programme actuel.' },
+  { year: '2026', title: 'Convention tripartite', desc: 'Signature officielle le 07/01/2026 de la convention CPI–CHUES–Banque partenaire pour le programme actuel.' },
 ];
 
 const VALUES = [
@@ -215,7 +215,7 @@ export default function AboutPage() {
             'Programme immobilier enseignants Sénégal',
             'Villas clé en main Thiès',
             'Parcelles viabilisées Ngolfagnick',
-            'Financement CBAO fonctionnaires',
+            'Financement bancaire fonctionnaires',
             'Titre foncier individuel Sénégal',
           ],
           memberOf: [
@@ -259,7 +259,7 @@ export default function AboutPage() {
 
       <Header />
 
-      <main style={{ background: CREAM }}>
+      <main id="main-content" tabIndex={-1} style={{ background: CREAM }}>
 
         {/* ── Hero ──────────────────────────────────────────────────────── */}
         <section ref={heroRef} className="relative min-h-[80vh] flex items-center overflow-hidden" style={{ background: DARK }}>
@@ -315,8 +315,8 @@ export default function AboutPage() {
 
           <motion.div animate={{ y: [0, 8, 0] }} transition={{ repeat: Infinity, duration: 2 }}
             className="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-1">
-            <span className="text-white/30 text-xs">En savoir plus</span>
-            <ChevronDown size={16} className="text-white/30" />
+            <span className="text-white/60 text-xs">En savoir plus</span>
+            <ChevronDown size={16} className="text-white/60" />
           </motion.div>
         </section>
 
@@ -363,7 +363,7 @@ export default function AboutPage() {
                     className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
                     loading="lazy"
                   />
-                  <div className="absolute inset-0" style={{ background: 'linear-gradient(to top, rgba(28,10,16,0.85) 0%, transparent 55%)' }} />
+                  <div className="absolute inset-0" style={{ background: 'linear-gradient(to top, rgba(21,14,61,0.85) 0%, transparent 55%)' }} />
                   <div className="absolute bottom-0 left-0 right-0 p-7">
                     <p className="text-white font-bold text-xl mb-1">
                       {ac('histoire_caption', "L'excellence au service de l'habitat")}
@@ -485,7 +485,7 @@ export default function AboutPage() {
                 loading="lazy"
               />
               <div className="absolute inset-0 flex flex-col items-center justify-center text-center p-6"
-                style={{ background: 'rgba(28,10,16,0.75)' }}>
+                style={{ background: 'rgba(21,14,61,0.75)' }}>
                 <Reveal>
                   {(() => {
                     const raw = ac('equipe_banner', '');

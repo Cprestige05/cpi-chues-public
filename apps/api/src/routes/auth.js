@@ -201,6 +201,12 @@ router.post('/reset-password', async (req, res) => {
   if (!token || typeof token !== 'string') {
     return res.status(400).json({ success: false, message: 'Token requis' });
   }
+  // Le token est un hex de 64 caractères (crypto.randomBytes(32)). Toute autre
+  // forme est rejetée — empêche l'injection de filtre PocketBase.
+  if (!/^[a-f0-9]{64}$/.test(token)) {
+    logger.warn('[reset-password] Format de token invalide (rejeté)');
+    return res.status(400).json({ success: false, message: 'Lien invalide ou expiré' });
+  }
   if (!password || typeof password !== 'string') {
     return res.status(400).json({ success: false, message: 'Mot de passe requis' });
   }
@@ -217,7 +223,7 @@ router.post('/reset-password', async (req, res) => {
   try {
     // Find reset record
     const resetRecords = await pb.collection('password_resets').getFullList({
-      filter: `token = "${token}"`,
+      filter: pb.filter('token = {:token}', { token }),
     });
 
     if (resetRecords.length === 0) {
@@ -234,7 +240,7 @@ router.post('/reset-password', async (req, res) => {
 
     // Find user
     const users = await pb.collection('users').getFullList({
-      filter: `email = "${resetRecord.email}"`,
+      filter: pb.filter('email = {:email}', { email: resetRecord.email }),
     });
 
     if (users.length === 0) {

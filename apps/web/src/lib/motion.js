@@ -1,9 +1,17 @@
-// ── Shared animation variants for all public pages ──────────────────────────
-
-export const GOLD    = '#C8A96E';
-export const BURGUNDY = '#8B1A1A';
-export const DARK    = '#1C0A10';
-export const CREAM   = '#F7F3EC';
+// ── Shared animation variants + brand color tokens for all public pages ──────
+//
+// SOURCE UNIQUE des couleurs de marque (JS). Ces valeurs DOIVENT rester alignées
+// avec les tokens CSS de index.css (:root) :
+//   BURGUNDY = --primary   (#1400FF)   · GOLD  = --secondary (#D38918)
+//   CREAM    = --accent    (#F4F6FB)    · DARK  = navy de marque (#150E3D)
+// Utilisées en inline `style={{ ... }}` (dont le pattern d'opacité `${BURGUNDY}20`).
+// N'importez ces constantes que d'ici — ne les redéfinissez jamais localement.
+export const GOLD     = '#D38918';  // or / accent (fond sombre)
+export const GOLD_DARK = '#9A6410';  // or accessible pour TEXTE sur fond clair (≥ 4.5:1 AA)
+export const BURGUNDY = '#1400FF';  // bleu CHUES (primaire)
+export const DARK     = '#150E3D';  // navy
+export const CREAM    = '#F4F6FB';  // fond crème
+export const BORDEAUX = '#5D1615';  // bordeaux (secondaire de marque)
 
 // ── Variants ─────────────────────────────────────────────────────────────────
 export const fadeUp = {
@@ -59,7 +67,7 @@ export const pageTransition = {
 // ── Card hover ──────────────────────────────────────────────────────────────
 export const cardHover = {
   rest:  { y: 0, scale: 1, boxShadow: '0 1px 8px rgba(0,0,0,0.06)' },
-  hover: { y: -6, scale: 1.01, boxShadow: '0 16px 40px rgba(139,26,26,0.12)', transition: { duration: 0.25, ease: [0.22,1,0.36,1] } },
+  hover: { y: -6, scale: 1.01, boxShadow: '0 16px 40px rgba(20,0,255,0.12)', transition: { duration: 0.25, ease: [0.22,1,0.36,1] } },
 };
 
 export const buttonTap = { scale: 0.96, transition: { duration: 0.1 } };
@@ -69,5 +77,5 @@ export const buttonTap = { scale: 0.96, transition: { duration: 0.1 } };
 // Deux gradients composés : opacité calibrée pour que la photo soit visible
 // (~25-30 % de luminosité au centre) et les bords restent sombres (texte lisible).
 export const HERO_OVERLAY =
-  'linear-gradient(180deg,rgba(33,7,13,0.78) 0%,rgba(45,8,16,0.50) 35%,rgba(58,10,18,0.44) 70%,rgba(33,7,13,0.85) 100%),' +
-  'linear-gradient(90deg,rgba(33,7,13,0.70) 0%,rgba(90,16,24,0.46) 45%,rgba(120,22,28,0.28) 100%)';
+  'linear-gradient(180deg,rgba(13,7,33,0.78) 0%,rgba(16,8,45,0.50) 35%,rgba(18,10,58,0.44) 70%,rgba(13,7,33,0.85) 100%),' +
+  'linear-gradient(90deg,rgba(13,7,33,0.70) 0%,rgba(24,16,90,0.46) 45%,rgba(28,22,120,0.28) 100%)';

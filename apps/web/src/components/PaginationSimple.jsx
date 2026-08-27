@@ -8,7 +8,7 @@
  *   onNext       {function} — appelé au clic Suivant
  *   label        {string}   — optionnel, texte au centre (défaut "Page X sur Y")
  *   className    {string}   — classe CSS additionnelle sur le wrapper
- *   accentColor  {string}   — couleur hex du bouton Suivant (défaut #8B1A1A)
+ *   accentColor  {string}   — couleur hex du bouton Suivant (défaut #1400FF)
  *
  * Règle : aucun numéro cliquable. Uniquement Précédent / Suivant + indicateur textuel.
  */
@@ -19,7 +19,7 @@ export default function PaginationSimple({
   onNext,
   label,
   className = '',
-  accentColor = '#8B1A1A',
+  accentColor = '#1400FF',
 }) {
   if (!totalPages || totalPages <= 1) return null;
 
@@ -36,7 +36,7 @@ export default function PaginationSimple({
         disabled={isFirst}
         className="flex items-center gap-2 px-5 py-2.5 rounded-xl border font-bold text-sm transition-all
                    disabled:opacity-40 disabled:cursor-not-allowed
-                   hover:border-[#8B1A1A]/40 hover:text-[#8B1A1A]"
+                   hover:border-[#1400FF]/40 hover:text-[#1400FF]"
         style={{ borderColor: `${accentColor}30`, color: isFirst ? '#9ca3af' : accentColor }}
         aria-label="Page précédente"
       >

@@ -119,23 +119,20 @@ export const AuthProvider = ({ children }) => {
 
   const isRefused = registrationStatus === REFUSED_STATUS;
 
-  const isSuperAdmin        = currentUser?.role === 'superadmin';
+  // 'admin' est le seul tier privilégié (3 rôles : user/commercial/admin).
   const isAdmin             = currentUser?.role === 'admin';
   const isUser              = currentUser?.role === 'user';
-  const isCommercial        = currentUser?.role === 'commercial' || currentUser?.role === 'agent_commercial';
-  const isAgentTerrain      = currentUser?.role === 'agent_terrain';
-  const isAdminOrSuperAdmin = isAdmin || isSuperAdmin;
+  const isCommercial        = currentUser?.role === 'commercial'; // Agent CPI
+  const isAgentTerrain      = false; // rôle agent_terrain retiré (3 rôles : user/commercial/admin)
 
   const value = {
     currentUser,
     isAuthenticated,
     userRole: currentUser?.role || 'user',
-    isSuperAdmin,
     isAdmin,
     isUser,
     isCommercial,
     isAgentTerrain,
-    isAdminOrSuperAdmin,
     registrationStatus,
     registrationId,
     isDashboardActive,

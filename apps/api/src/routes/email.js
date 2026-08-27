@@ -17,6 +17,19 @@ const ALLOWED_TEMPLATES = [
   'order-welcome',
 ];
 
+/*
+ * Cet endpoint est PUBLIC par nécessité (formulaire de contact + inscription,
+ * appelés par des visiteurs non authentifiés). Pour empêcher son usage comme
+ * relais de phishing, on n'injecte JAMAIS de HTML brut fourni par l'appelant :
+ * toute valeur `data` est échappée avant insertion dans le template.
+ */
+const escapeHtml = (str) => String(str)
+  .replace(/&/g, '&amp;')
+  .replace(/</g, '&lt;')
+  .replace(/>/g, '&gt;')
+  .replace(/"/g, '&quot;')
+  .replace(/'/g, '&#039;');
+
 // POST /send-email
 router.post('/send-email', async (req, res) => {
   const { to, subject, templateName, data } = req.body;
@@ -72,8 +85,9 @@ router.post('/send-email', async (req, res) => {
     logger.info(`[send-email] Replacing placeholders with data...`);
     Object.entries(data).forEach(([key, value]) => {
       const placeholder = `{{${key}}}`;
-      processedHtml = processedHtml.replace(new RegExp(placeholder, 'g'), String(value));
-      logger.debug(`[send-email] Replaced ${placeholder} with ${value}`);
+      // Remplacement littéral (split/join) + échappement HTML : pas d'injection regex ni HTML
+      processedHtml = processedHtml.split(placeholder).join(escapeHtml(value));
+      logger.debug(`[send-email] Replaced ${placeholder}`);
     });
   }
 

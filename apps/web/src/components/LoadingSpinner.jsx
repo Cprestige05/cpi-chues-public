@@ -26,14 +26,14 @@ const LoadingSpinner = ({
     <div className="flex flex-col items-center gap-4">
       <div className={`relative ${s.outer} flex items-center justify-center`}>
         {/* Outer ring */}
-        <div className={`absolute inset-0 rounded-full border-2 border-[#C8A96E]/20`} />
+        <div className={`absolute inset-0 rounded-full border-2 border-[#D38918]/20`} />
         {/* Spinning arc */}
         <div
-          className={`absolute inset-0 rounded-full border-2 border-transparent border-t-[#8B1A1A] border-r-[#C8A96E]/60`}
+          className={`absolute inset-0 rounded-full border-2 border-transparent border-t-[#1400FF] border-r-[#D38918]/60`}
           style={{ animation: 'spin 0.8s linear infinite', willChange: 'transform' }}
         />
         {/* Center dot */}
-        <div className={`${s.dot} rounded-full bg-[#8B1A1A]`} />
+        <div className={`${s.dot} rounded-full bg-[#1400FF]`} />
       </div>
       {text && (
         <p className="text-sm font-medium text-gray-500 animate-pulse">{text}</p>

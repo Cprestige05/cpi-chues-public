@@ -104,9 +104,9 @@ const AdminFluentCRMPage = () => {
 
   const getSourceBadge = (source) => {
     if (source === 'Inscription') {
-      return <Badge className="bg-[#8B1A1A]/10 text-[#8B1A1A] border-[#8B1A1A]/20 border text-xs">Inscription</Badge>;
+      return <Badge className="bg-[#1400FF]/10 text-[#1400FF] border-[#1400FF]/20 border text-xs">Inscription</Badge>;
     }
-    return <Badge className="bg-[#C8A96E]/10 text-[#8B7020] border-[#C8A96E]/30 border text-xs">Formulaire</Badge>;
+    return <Badge className="bg-[#D38918]/10 text-[#8B7020] border-[#D38918]/30 border text-xs">Formulaire</Badge>;
   };
 
   // Filter leads
@@ -161,7 +161,7 @@ const AdminFluentCRMPage = () => {
             <RefreshCw size={16} className={`mr-2 ${loading ? 'animate-spin' : ''}`} />
             Actualiser
           </Button>
-          <Button className="bg-[#8B1A1A] hover:bg-[#8B1A1A]/90 text-white" onClick={handleExportCSV} disabled={!filtered.length}>
+          <Button className="bg-[#1400FF] hover:bg-[#1400FF]/90 text-white" onClick={handleExportCSV} disabled={!filtered.length}>
             <Download size={16} className="mr-2" /> Exporter CSV
           </Button>
         </div>
@@ -181,7 +181,7 @@ const AdminFluentCRMPage = () => {
             </p>
           </div>
           <Button variant="outline" size="sm" className="border-amber-300 text-amber-700 hover:bg-amber-100 shrink-0" asChild>
-            <a href="/superadmin/parametres">
+            <a href="/admin/parametres">
               <Settings size={14} className="mr-1.5" /> Paramètres
             </a>
           </Button>
@@ -190,8 +190,8 @@ const AdminFluentCRMPage = () => {
         {/* KPI Cards */}
         <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
           {[
-            { label: 'Total leads', value: stats.total, icon: Users, color: '#8B1A1A' },
-            { label: 'En attente', value: stats.new, icon: Clock, color: '#C8A96E' },
+            { label: 'Total leads', value: stats.total, icon: Users, color: '#1400FF' },
+            { label: 'En attente', value: stats.new, icon: Clock, color: '#D38918' },
             { label: 'Convertis / Validés', value: stats.converted, icon: CheckCircle2, color: '#1A6B3C' },
             { label: 'Via formulaire', value: stats.contacts, icon: MessageSquare, color: '#3B5998' },
           ].map(({ label, value, icon: Icon, color }) => (
@@ -253,7 +253,7 @@ const AdminFluentCRMPage = () => {
         <div className="bg-white rounded-2xl border border-border shadow-sm overflow-hidden">
           {loading ? (
             <div className="p-16 flex flex-col items-center justify-center text-muted-foreground">
-              <Loader2 className="animate-spin mb-4 text-[#8B1A1A]" size={32} />
+              <Loader2 className="animate-spin mb-4 text-[#1400FF]" size={32} />
               <p>Chargement des leads…</p>
             </div>
           ) : filtered.length === 0 ? (

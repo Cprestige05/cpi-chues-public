@@ -1,5 +1,6 @@
 
 import React, { useState, useEffect, useCallback } from 'react';
+import { formatXOF } from '@/lib/utils';
 import { Helmet } from 'react-helmet';
 import { useParams, useNavigate } from 'react-router-dom';
 import {
@@ -172,8 +173,7 @@ const PaymentCalendar = ({ echeances }) => {
   );
 };
 
-const formatCurrency = (amount) =>
-  new Intl.NumberFormat('fr-SN', { style: 'currency', currency: 'XOF', maximumFractionDigits: 0 }).format(amount || 0);
+const formatCurrency = formatXOF;
 
 const formatDate = (dateStr) => {
   if (!dateStr) return '-';
@@ -360,7 +360,7 @@ const ClientEcheancierPage = () => {
             <CalendarDays className="text-muted-foreground opacity-30 mb-4" size={48} />
             <p className="font-semibold text-foreground mb-2">Aucun échéancier disponible</p>
             <p className="text-muted-foreground text-sm max-w-sm">
-              Votre plan de remboursement n'a pas encore été généré. L'échéancier sera disponible après la signature de votre contrat de crédit avec la CBAO.
+              Votre plan de remboursement n'a pas encore été généré. L'échéancier sera disponible après la signature de votre contrat de crédit avec votre banque partenaire.
             </p>
             <Button className="mt-6 gap-2" onClick={() => navigate('/dashboard')}>
               <ArrowLeft size={16} /> Retour au tableau de bord
@@ -526,7 +526,7 @@ const ClientEcheancierPage = () => {
                 {lateCount} échéance{lateCount > 1 ? 's en retard' : ' en retard'}
               </p>
               <p className="text-red-700 text-sm mt-0.5">
-                Veuillez régulariser votre situation auprès de la CBAO le plus tôt possible pour éviter des pénalités.
+                Veuillez régulariser votre situation auprès de votre banque partenaire le plus tôt possible pour éviter des pénalités.
               </p>
             </div>
           </CardContent>

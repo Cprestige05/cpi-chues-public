@@ -219,7 +219,10 @@ if (window.navigation && window.self !== window.top) {
 const addTransformIndexHtml = {
 	name: 'add-transform-index-html',
 	transformIndexHtml(html) {
-		const tags = [
+		// Les handlers « Horizons » relaient erreurs et corps de réponses via
+		// postMessage(payload, '*') — utiles à l'édition, mais fuite d'infos en prod.
+		// → injectés UNIQUEMENT en développement.
+		const tags = isDev ? [
 			{
 				tag: 'script',
 				attrs: { type: 'module' },
@@ -250,7 +253,7 @@ const addTransformIndexHtml = {
 				children: configNavigationHandler,
 				injectTo: 'head',
 			},
-		];
+		] : [];
 
 		if (!isDev && process.env.TEMPLATE_BANNER_SCRIPT_URL && process.env.TEMPLATE_REDIRECT_URL) {
 			tags.push(
@@ -308,12 +311,35 @@ export default defineConfig({
 			'Cross-Origin-Embedder-Policy': 'credentialless',
 		},
 		allowedHosts: true,
+		// En production, nginx sert le front, PocketBase et l'API sous le même
+		// domaine : /hcgi/platform → PocketBase, /hcgi/api → API (préfixe retiré).
+		// Les clients front (src/lib/pocketbaseClient.js, src/lib/apiServerClient.js)
+		// utilisent ces chemins relatifs. Le serveur de dev reproduit ce routage
+		// pour que tout fonctionne en local sans toucher au code applicatif.
+		proxy: {
+			'/hcgi/platform': {
+				target: process.env.DEV_POCKETBASE_URL || 'http://127.0.0.1:8090',
+				changeOrigin: true,
+				ws: true,
+				rewrite: (p) => p.replace(/^\/hcgi\/platform/, ''),
+			},
+			'/hcgi/api': {
+				target: process.env.DEV_API_URL || 'http://127.0.0.1:3001',
+				changeOrigin: true,
+				rewrite: (p) => p.replace(/^\/hcgi\/api/, ''),
+			},
+		},
 	},
 	resolve: {
 		extensions: ['.jsx', '.js', '.tsx', '.ts', '.json',],
 		alias: {
 			'@': path.resolve(__dirname, './src'),
 		},
+	},
+	// Retire tous les console.*/debugger du bundle de PRODUCTION (évite la fuite
+	// d'infos de debug : emails, payloads, corps de réponses API).
+	esbuild: {
+		drop: isDev ? [] : ['console', 'debugger'],
 	},
 	build: {
 		chunkSizeWarningLimit: 1000,

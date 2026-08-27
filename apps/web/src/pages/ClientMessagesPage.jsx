@@ -76,7 +76,7 @@ const MessageBubble = ({ msg, isClient }) => {
   return (
     <div className={`flex gap-3 ${isClient ? 'flex-row-reverse' : 'flex-row'} items-end`}>
       <div className={`w-8 h-8 shrink-0 rounded-full flex items-center justify-center text-xs ${
-        isClient ? 'bg-[#8B1A1A] text-white' : 'bg-secondary text-secondary-foreground font-bold'
+        isClient ? 'bg-[#1400FF] text-white' : 'bg-secondary text-secondary-foreground font-bold'
       }`}>
         {isClient ? <User size={14} /> : 'CPI'}
       </div>
@@ -84,7 +84,7 @@ const MessageBubble = ({ msg, isClient }) => {
       <div className={`flex flex-col max-w-[72%] ${isClient ? 'items-end' : 'items-start'}`}>
         <div className={`px-4 py-2.5 ${
           isClient
-            ? 'bg-[#8B1A1A] text-white rounded-2xl rounded-br-sm'
+            ? 'bg-[#1400FF] text-white rounded-2xl rounded-br-sm'
             : 'bg-white border border-border text-foreground shadow-sm rounded-2xl rounded-bl-sm'
         }`}>
           {/* Text content */}
@@ -128,7 +128,7 @@ const MessageBubble = ({ msg, isClient }) => {
           <span className="text-[10px] text-muted-foreground">{formatTime(msg.created)}</span>
           {isClient && (
             <span className="text-[10px] text-muted-foreground">
-              {msg.read ? <CheckCheck size={12} className="text-[#C8A96E]" /> : <Check size={12} />}
+              {msg.read ? <CheckCheck size={12} className="text-[#D38918]" /> : <Check size={12} />}
             </span>
           )}
         </div>
@@ -425,7 +425,7 @@ const ClientMessagesPage = () => {
             <Button
               type="submit"
               disabled={(!newMessage.trim() && !attachedFile) || sending || loading}
-              className="shrink-0 px-4 bg-[#8B1A1A] hover:bg-[#6d1414]"
+              className="shrink-0 px-4 bg-[#1400FF] hover:bg-[#6d1414]"
             >
               {sending ? <Loader2 className="w-4 h-4 animate-spin" /> : <Send className="w-4 h-4" />}
             </Button>

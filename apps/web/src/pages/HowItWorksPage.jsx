@@ -31,7 +31,7 @@ const steps = [
   },
   {
     icon: Landmark,
-    title: "Je monte mon dossier CBAO",
+    title: "Je monte mon dossier de financement",
     duration: "15 à 30 jours",
     desc: "Notre équipe vous accompagne dans la constitution de votre dossier bancaire. Conditions préférentielles pour les fonctionnaires."
   },
@@ -59,7 +59,7 @@ const HowItWorksPage = () => {
 
       <Header />
 
-      <main className="flex-grow" style={{ paddingTop: '68px' }}>
+      <main id="main-content" tabIndex={-1} className="flex-grow" style={{ paddingTop: '68px' }}>
         <HeroSection 
           title="Comment ça marche"
           subtitle="Un parcours simple, guidé étape par étape."

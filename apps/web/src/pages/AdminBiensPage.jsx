@@ -1,6 +1,7 @@
 
 import React, { useState, useEffect, useMemo, useCallback } from 'react';
 import { Helmet } from 'react-helmet';
+import { formatXOF } from '@/lib/utils';
 import {
   Plus, Search, Loader2, Edit, Trash2, Home, AlertCircle,
   CheckCircle2, Clock, XCircle, BedDouble, Maximize2, Eye,
@@ -44,7 +45,7 @@ const TYPOLOGIES = [
     level: 'Plain-pied',
     prixIndicatif: 35400000,
     description: 'Séjour, 3 chambres dont suite parentale, 2 SDB, cuisine, véranda',
-    badgeColor: 'bg-[#8B1A1A]/10 text-[#8B1A1A]',
+    badgeColor: 'bg-[#1400FF]/10 text-[#1400FF]',
   },
   {
     value: 'F4_R1',
@@ -212,8 +213,7 @@ const STATIC_DEFAULTS = {
   },
 };
 
-const formatCurrency = (n) =>
-  new Intl.NumberFormat('fr-SN', { style: 'currency', currency: 'XOF', maximumFractionDigits: 0 }).format(n || 0);
+const formatCurrency = formatXOF;
 
 const getStatusBadge = (status) => {
   switch (status) {
@@ -236,11 +236,11 @@ const BienPreview = ({ formData, programs }) => {
   const monthly = Math.round(prix * r / (1 - Math.pow(1 + r, -n)));
 
   return (
-    <div className="mt-2 rounded-xl border-2 border-dashed border-[#C8A96E]/40 bg-[#F7F3EC] p-4">
+    <div className="mt-2 rounded-xl border-2 border-dashed border-[#D38918]/40 bg-[#F4F6FB] p-4">
       <p className="text-xs font-semibold text-[#8B6020] uppercase tracking-wider mb-3 flex items-center gap-1.5">
         <Eye size={12} /> Aperçu sur le site public
       </p>
-      <div className="bg-white rounded-lg border border-[#E8DDD0] p-4 shadow-sm">
+      <div className="bg-white rounded-lg border border-[#E2E6F0] p-4 shadow-sm">
         <div className="flex items-start justify-between mb-2">
           <div>
             <span className={`text-xs font-bold px-2 py-0.5 rounded-full ${typo.badgeColor}`}>{typo.label}</span>
@@ -260,7 +260,7 @@ const BienPreview = ({ formData, programs }) => {
           <span className="text-gray-400">{typo.level}</span>
         </div>
         <p className="text-xs text-gray-500 mb-2">{typo.description}</p>
-        <p className="text-lg font-bold text-[#8B1A1A]">{formatCurrency(prix)}</p>
+        <p className="text-lg font-bold text-[#1400FF]">{formatCurrency(prix)}</p>
         <p className="text-xs text-gray-400">≈ {formatCurrency(monthly)}/mois via CBAO sur {typo.category === 'Parcelle' ? '10' : '25'} ans</p>
         {formData.lot && <p className="text-xs text-gray-400 mt-1">Lot N° {formData.numero_lot}</p>}
       </div>
@@ -683,7 +683,7 @@ const AdminBiensPage = ({ readOnly = false, categoryFilter = null }) => {
     <div className="flex flex-col h-full">
       <Helmet>
         <title>
-          {categoryFilter === 'villa' ? 'Catalogue Villas' : categoryFilter === 'parcelle' ? 'Catalogue Parcelles' : 'Catalogue des Biens'} | SuperAdmin CPI
+          {categoryFilter === 'villa' ? 'Catalogue Villas' : categoryFilter === 'parcelle' ? 'Catalogue Parcelles' : 'Catalogue des Biens'} | Admin CPI
         </title>
       </Helmet>
 
@@ -723,7 +723,7 @@ const AdminBiensPage = ({ readOnly = false, categoryFilter = null }) => {
             <RefreshCw size={14} /> Rafraîchir
           </Button>
           {!readOnly && (
-            <Button onClick={() => handleOpenModal()} className="gap-2 bg-[#8B1A1A] hover:bg-[#7A1515]">
+            <Button onClick={() => handleOpenModal()} className="gap-2 bg-[#1400FF] hover:bg-[#7A1515]">
               <Plus size={16} /> Ajouter un bien
             </Button>
           )}
@@ -735,7 +735,7 @@ const AdminBiensPage = ({ readOnly = false, categoryFilter = null }) => {
         {/* Stats */}
         <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
           {[
-            { label: 'Total biens', value: stats.total,      icon: Home,         color: 'bg-[#8B1A1A]/10 text-[#8B1A1A]' },
+            { label: 'Total biens', value: stats.total,      icon: Home,         color: 'bg-[#1400FF]/10 text-[#1400FF]' },
             { label: 'Disponibles', value: stats.disponible, icon: CheckCircle2, color: 'bg-emerald-100 text-emerald-600' },
             { label: 'Réservés',    value: stats.reserve,    icon: Clock,        color: 'bg-amber-100 text-amber-600' },
             { label: 'Vendus',      value: stats.vendu,      icon: XCircle,      color: 'bg-gray-100 text-gray-500' },
@@ -793,7 +793,7 @@ const AdminBiensPage = ({ readOnly = false, categoryFilter = null }) => {
               <Button
                 size="sm"
                 className="mt-3 gap-2 text-white"
-                style={{ background: '#8B1A1A' }}
+                style={{ background: '#1400FF' }}
                 disabled={isSeedingVillas}
                 onClick={handleSeedVillas}
               >
@@ -808,10 +808,10 @@ const AdminBiensPage = ({ readOnly = false, categoryFilter = null }) => {
 
         {/* Note si DB vraiment vide (aucun bien dans la catégorie) */}
         {!loading && !fetchError && filteredBiens.length === 0 && (
-          <div className="bg-[#F7F3EC] border border-[#C8A96E]/30 rounded-xl p-6 flex items-start gap-4">
+          <div className="bg-[#F4F6FB] border border-[#D38918]/30 rounded-xl p-6 flex items-start gap-4">
             <AlertCircle size={20} className="text-[#8B6020] mt-0.5 shrink-0" />
             <div className="flex-1">
-              <p className="font-semibold text-[#8B1A1A]">
+              <p className="font-semibold text-[#1400FF]">
                 {categoryFilter === 'villa' ? 'Aucune villa dans le catalogue' : categoryFilter === 'parcelle' ? 'Aucune parcelle dans le catalogue' : 'Aucun bien dans le catalogue'}
               </p>
               <p className="text-sm text-gray-600 mt-1">
@@ -917,7 +917,7 @@ const AdminBiensPage = ({ readOnly = false, categoryFilter = null }) => {
               <div>
                 {loading ? (
                   <div className="flex items-center justify-center py-16">
-                    <Loader2 className="animate-spin text-[#8B1A1A]/40" size={28} />
+                    <Loader2 className="animate-spin text-[#1400FF]/40" size={28} />
                   </div>
                 ) : selectedIlotAdmin ? (
                   /* Détail d'un îlot */
@@ -979,7 +979,7 @@ const AdminBiensPage = ({ readOnly = false, categoryFilter = null }) => {
                         <button
                           key={ilot}
                           onClick={() => setSelectedIlotAdmin(ilot)}
-                          className="flex flex-col rounded-xl border p-3 text-left hover:border-[#8B1A1A]/40 hover:shadow-md transition-all group"
+                          className="flex flex-col rounded-xl border p-3 text-left hover:border-[#1400FF]/40 hover:shadow-md transition-all group"
                           style={{
                             borderColor: disponible > 0 ? '#bbf7d0' : reserve > 0 ? '#fde68a' : '#e5e7eb',
                             background: disponible > 0 ? '#f0fdf4' : reserve > 0 ? '#fefce8' : '#f9fafb',
@@ -987,7 +987,7 @@ const AdminBiensPage = ({ readOnly = false, categoryFilter = null }) => {
                         >
                           <div className="flex items-center justify-between mb-2">
                             <span className="text-xs font-bold text-gray-500 uppercase tracking-wide">Î.{ilot}</span>
-                            <ChevronRight size={12} className="text-gray-300 group-hover:text-[#8B1A1A] transition-colors" />
+                            <ChevronRight size={12} className="text-gray-300 group-hover:text-[#1400FF] transition-colors" />
                           </div>
                           <p className="text-xl font-black text-gray-800 leading-none mb-2">{total}</p>
                           <div className="w-full h-1.5 bg-gray-200 rounded-full overflow-hidden mb-2">
@@ -1035,7 +1035,7 @@ const AdminBiensPage = ({ readOnly = false, categoryFilter = null }) => {
                   {loading ? (
                     <TableRow>
                       <TableCell colSpan={readOnly ? 7 : 8} className="h-24 text-center">
-                        <Loader2 className="animate-spin mx-auto text-[#8B1A1A]/40" size={24} />
+                        <Loader2 className="animate-spin mx-auto text-[#1400FF]/40" size={24} />
                       </TableCell>
                     </TableRow>
                   ) : filteredBiens.length === 0 ? (
@@ -1102,13 +1102,13 @@ const AdminBiensPage = ({ readOnly = false, categoryFilter = null }) => {
         <Dialog open={isModalOpen} onOpenChange={setIsModalOpen}>
           <DialogContent className="sm:max-w-[700px] max-h-[92vh] overflow-y-auto p-0">
             <DialogHeader className="px-6 pt-6 pb-0">
-              <DialogTitle className="text-[#8B1A1A] text-lg">
+              <DialogTitle className="text-[#1400FF] text-lg">
                 {currentBien ? `Modifier — ${TYPO_MAP[formData.typologie]?.label || formData.typologie}` : 'Ajouter un bien au catalogue'}
               </DialogTitle>
               {currentBien && IS_VILLA(formData.typologie) && (
                 <a href={`/villas/${formData.typologie === 'F4_R1' ? 'f4-r1' : formData.typologie.toLowerCase()}`}
                    target="_blank" rel="noopener noreferrer"
-                   className="inline-flex items-center gap-1 text-xs text-[#8B1A1A] hover:underline mt-1">
+                   className="inline-flex items-center gap-1 text-xs text-[#1400FF] hover:underline mt-1">
                   <ExternalLink size={11} /> Voir la page villa publique
                 </a>
               )}
@@ -1133,7 +1133,7 @@ const AdminBiensPage = ({ readOnly = false, categoryFilter = null }) => {
                   onClick={() => setContentTab(tab.id)}
                   className={`flex items-center gap-1.5 px-4 py-2.5 text-sm font-medium border-b-2 transition-colors -mb-px ${
                     contentTab === tab.id
-                      ? 'border-[#8B1A1A] text-[#8B1A1A]'
+                      ? 'border-[#1400FF] text-[#1400FF]'
                       : 'border-transparent text-gray-500 hover:text-gray-700'
                   }`}>
                   <tab.icon size={14} /> {tab.label}
@@ -1174,7 +1174,7 @@ const AdminBiensPage = ({ readOnly = false, categoryFilter = null }) => {
                       <SelectContent>
                         {(categoryFilter === null || categoryFilter === 'villa') && (
                           <SelectGroup>
-                            <SelectLabel className="text-[#8B1A1A] font-bold">🏠 Villas</SelectLabel>
+                            <SelectLabel className="text-[#1400FF] font-bold">🏠 Villas</SelectLabel>
                             <SelectItem value="F3">Villa F3 — 85 m²</SelectItem>
                             <SelectItem value="F4">Villa F4 RDC — 110 m²</SelectItem>
                             <SelectItem value="F4_R1">Villa F4 R+1 — 130 m²</SelectItem>
@@ -1547,7 +1547,7 @@ const AdminBiensPage = ({ readOnly = false, categoryFilter = null }) => {
                 <Button type="button" variant="outline" onClick={() => setIsModalOpen(false)}>
                   Annuler
                 </Button>
-                <Button type="submit" disabled={isSubmitting} className="bg-[#8B1A1A] hover:bg-[#7A1515]">
+                <Button type="submit" disabled={isSubmitting} className="bg-[#1400FF] hover:bg-[#7A1515]">
                   {isSubmitting && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
                   {currentBien ? 'Enregistrer tout' : 'Publier sur le site'}
                 </Button>

@@ -138,7 +138,7 @@ const StatisticsSection = () => {
   const inscritText = inscritsCount > 1 ? 'inscrits' : 'inscrit';
 
   return (
-    <section className="bg-[#F7F3EC] py-24 px-4">
+    <section className="bg-[#F4F6FB] py-24 px-4">
       <div className="max-w-7xl mx-auto">
         
         {/* Counters Grid */}
@@ -150,9 +150,9 @@ const StatisticsSection = () => {
             whileInView={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5, delay: 0 }}
             viewport={{ once: true }}
-            className="bg-white border border-[#E8DDD0] p-8 rounded-2xl shadow-sm hover:shadow-md hover:-translate-y-1 transition-all duration-300 text-center flex flex-col items-center justify-center"
+            className="bg-white border border-[#E2E6F0] p-8 rounded-2xl shadow-sm hover:shadow-md hover:-translate-y-1 transition-all duration-300 text-center flex flex-col items-center justify-center"
           >
-            <div className="text-5xl font-bold text-[#8B1A1A] font-display leading-none tracking-tight mb-3">
+            <div className="text-5xl font-bold text-[#1400FF] font-display leading-none tracking-tight mb-3">
               <AnimatedCounter value={inscrits} />
             </div>
             <div className="text-sm text-gray-600 font-medium uppercase tracking-wider">
@@ -166,9 +166,9 @@ const StatisticsSection = () => {
             whileInView={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5, delay: 0.15 }}
             viewport={{ once: true }}
-            className="bg-white border border-[#E8DDD0] p-8 rounded-2xl shadow-sm hover:shadow-md hover:-translate-y-1 transition-all duration-300 text-center flex flex-col items-center justify-center"
+            className="bg-white border border-[#E2E6F0] p-8 rounded-2xl shadow-sm hover:shadow-md hover:-translate-y-1 transition-all duration-300 text-center flex flex-col items-center justify-center"
           >
-            <div className="text-5xl font-bold text-[#8B1A1A] font-display leading-none tracking-tight mb-3">
+            <div className="text-5xl font-bold text-[#1400FF] font-display leading-none tracking-tight mb-3">
               <AnimatedCounter value={lotsDispo} />
             </div>
             <div className="text-sm text-gray-600 font-medium uppercase tracking-wider">
@@ -182,9 +182,9 @@ const StatisticsSection = () => {
             whileInView={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5, delay: 0.3 }}
             viewport={{ once: true }}
-            className="bg-white border border-[#E8DDD0] p-8 rounded-2xl shadow-sm hover:shadow-md hover:-translate-y-1 transition-all duration-300 text-center flex flex-col items-center justify-center"
+            className="bg-white border border-[#E2E6F0] p-8 rounded-2xl shadow-sm hover:shadow-md hover:-translate-y-1 transition-all duration-300 text-center flex flex-col items-center justify-center"
           >
-            <div className="text-5xl font-bold text-[#8B1A1A] font-display leading-none tracking-tight mb-3">
+            <div className="text-5xl font-bold text-[#1400FF] font-display leading-none tracking-tight mb-3">
               <AnimatedCounter value={programmesActifs} />
             </div>
             <div className="text-sm text-gray-600 font-medium uppercase tracking-wider">
@@ -202,9 +202,9 @@ const StatisticsSection = () => {
           viewport={{ once: true }}
           className="mt-16 max-w-3xl mx-auto"
         >
-          <div className="h-2 bg-[#E8DDD0] rounded-full overflow-hidden relative">
+          <div className="h-2 bg-[#E2E6F0] rounded-full overflow-hidden relative">
             <div 
-              className="absolute top-0 left-0 h-full bg-[#8B1A1A] transition-all duration-1000 ease-out rounded-full"
+              className="absolute top-0 left-0 h-full bg-[#1400FF] transition-all duration-1000 ease-out rounded-full"
               style={{ width: `${progressPercent}%` }}
             />
           </div>

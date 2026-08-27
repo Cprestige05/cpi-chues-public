@@ -445,7 +445,7 @@ export default function ClientTimeline({ registration, registrationId, userId })
         {!loading && (
           <Badge
             className="text-xs font-bold text-white"
-            style={{ backgroundColor: '#8B1A1A' }}
+            style={{ backgroundColor: '#1400FF' }}
           >
             {filteredEvents.length}
           </Badge>

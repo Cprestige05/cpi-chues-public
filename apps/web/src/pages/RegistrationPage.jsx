@@ -59,22 +59,22 @@ const confettiStyles = `
   100% { margin-left: 0px; }
 }
 @keyframes input-glow-pulse {
-  0%, 100% { box-shadow: 0 0 0 2px rgba(139,26,26,0.3); }
-  50%       { box-shadow: 0 0 0 4px rgba(200,169,110,0.4); }
+  0%, 100% { box-shadow: 0 0 0 2px rgba(20,0,255,0.3); }
+  50%       { box-shadow: 0 0 0 4px rgba(211,137,24,0.4); }
 }
 .input-animated {
   transition: border-color 0.2s, box-shadow 0.2s;
 }
 .input-animated:focus {
-  border-color: #8B1A1A;
-  box-shadow: 0 0 0 3px rgba(139,26,26,0.18), 0 0 12px rgba(200,169,110,0.2);
+  border-color: #1400FF;
+  box-shadow: 0 0 0 3px rgba(20,0,255,0.18), 0 0 12px rgba(211,137,24,0.2);
   animation: input-glow-pulse 2s ease-in-out infinite;
   outline: none;
 }
 `;
 
 /* ── Confetti component (CSS-only, no external lib) ── */
-const CONFETTI_COLORS = ['#8B1A1A', '#C8A96E', '#e9c46a', '#2a9d8f', '#e76f51', '#264653', '#f4a261'];
+const CONFETTI_COLORS = ['#1400FF', '#D38918', '#e9c46a', '#2a9d8f', '#e76f51', '#264653', '#f4a261'];
 const Confetti = () => {
   const pieces = Array.from({ length: 60 }, (_, i) => i);
   return (
@@ -128,8 +128,8 @@ const StepperProgress = ({ currentStep }) => {
             <div key={number} className="flex flex-col items-center z-10">
               <motion.div
                 animate={{
-                  backgroundColor: isCompleted ? '#8B1A1A' : isActive ? '#8B1A1A' : 'transparent',
-                  borderColor: isActive || isCompleted ? '#8B1A1A' : '#e5e7eb',
+                  backgroundColor: isCompleted ? '#1400FF' : isActive ? '#1400FF' : 'transparent',
+                  borderColor: isActive || isCompleted ? '#1400FF' : '#e5e7eb',
                   scale: isActive ? 1.15 : 1,
                 }}
                 transition={{ duration: 0.3 }}
@@ -145,7 +145,7 @@ const StepperProgress = ({ currentStep }) => {
                 )}
               </motion.div>
               <motion.span
-                animate={{ color: isActive ? '#8B1A1A' : isCompleted ? '#8B1A1A' : '#9ca3af', fontWeight: isActive ? 700 : 400 }}
+                animate={{ color: isActive ? '#1400FF' : isCompleted ? '#1400FF' : '#9ca3af', fontWeight: isActive ? 700 : 400 }}
                 className="text-xs mt-1.5 hidden sm:block"
               >
                 {label}
@@ -394,7 +394,7 @@ const RegistrationPage = () => {
         message: `${formData.email} · ${formData.phone || 'N/A'} · ${formData.typologie_choisie || 'Type non défini'}`,
         type: 'info',
         isRead: false,
-        link: `/superadmin/inscriptions/${record.id}`,
+        link: `/admin/inscriptions/${record.id}`,
       }, { $autoCancel: false }).catch(() => {});
 
       // Résoudre le nom du programme (formData.program contient l'ID PocketBase)
@@ -427,8 +427,8 @@ const RegistrationPage = () => {
         }),
       }).catch(() => {});
 
-      // Send email notification to SuperAdmin
-      const adminLink = `${window.location.origin}/superadmin/inscriptions/${record.id}`;
+      // Send email notification to Admin
+      const adminLink = `${window.location.origin}/admin/inscriptions/${record.id}`;
       fetch('/hcgi/api/send-email', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
@@ -488,7 +488,7 @@ const RegistrationPage = () => {
         <style>{confettiStyles}</style>
         <Helmet><title>Vérification CHUES | CPI Immobilier</title></Helmet>
         <Header />
-        <main className="flex-grow flex items-center justify-center p-4 pt-24">
+        <main id="main-content" tabIndex={-1} className="flex-grow flex items-center justify-center p-4 pt-24">
           <motion.div initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5 }}>
             <Card className="max-w-lg w-full p-8 text-center shadow-xl border-border rounded-2xl">
               <motion.div

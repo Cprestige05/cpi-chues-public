@@ -184,7 +184,7 @@ const AdminDiasporaPage = () => {
       {/* Header */}
       <div>
         <h1 className="text-3xl font-display font-bold text-[#280500] flex items-center gap-3">
-          <Globe className="text-[#8B1A1A]" size={32} />
+          <Globe className="text-[#1400FF]" size={32} />
           Dossiers Diaspora
         </h1>
         <p className="text-muted-foreground mt-1">

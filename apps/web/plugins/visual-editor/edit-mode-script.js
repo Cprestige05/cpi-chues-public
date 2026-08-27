@@ -1,5 +1,8 @@
 // eslint-disable-next-line import/no-unresolved
-import { POPUP_STYLES } from "./plugins/visual-editor/visual-editor-config.js";
+// Chemin absolu : ce module est servi au navigateur, un chemin relatif se
+// résout depuis l'URL de la page et casse (404) sur les routes imbriquées
+// comme /programmes/:slug.
+import { POPUP_STYLES } from "/plugins/visual-editor/visual-editor-config.js";
 
 const PLUGIN_APPLY_EDIT_API_URL = "/api/apply-edit";
 

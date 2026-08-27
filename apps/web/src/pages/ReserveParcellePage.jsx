@@ -30,6 +30,8 @@ const ReserveParcellePage = () => {
   const [activeReservation, setActiveReservation] = useState(null);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [openFaq, setOpenFaq] = useState(null);
+  // Gâche : le client ne peut réserver qu'après validation des documents ET accord de financement
+  const [reserveGate, setReserveGate] = useState({ checked: false, canReserve: false, reason: '', dossier: null });
 
   const { timeLeft, isExpired } = useCountdown(activeReservation?.date_expiration);
 
@@ -75,6 +77,26 @@ const ReserveParcellePage = () => {
               await pb.collection('reservations_temporaires').update(activeRes.id, { status: 'expiree' }, { $autoCancel: false });
             }
           }
+
+          // ── Gâche : documents validés + financement accordé ──────────────
+          try {
+            const regs = await pb.collection('registrations').getFullList({
+              filter: `userId = "${currentUser.id}"`,
+              sort: '-created',
+              $autoCancel: false,
+            });
+            const reg = regs[0] || null;
+            const financingOk = reg?.eligibilite_cbao === 'eligible';
+            const missing = String(reg?.documents_manquants || '').trim().toLowerCase();
+            const docsOk = !!reg && (missing === '' || missing === '[]' || missing === '0' || missing === 'aucun');
+            let reason = '';
+            if (!reg)            reason = "Vous n'avez pas encore de dossier. Déposez d'abord votre demande d'inscription.";
+            else if (!docsOk)    reason = "Vos documents doivent d'abord être validés (pièces manquantes ou en cours de vérification).";
+            else if (!financingOk) reason = "Votre financement doit d'abord être accordé par la banque partenaire.";
+            setReserveGate({ checked: true, canReserve: financingOk && docsOk, reason, dossier: reg });
+          } catch (_) {
+            setReserveGate({ checked: true, canReserve: false, reason: 'Impossible de vérifier votre dossier pour le moment.', dossier: null });
+          }
         }
       } catch (err) {
         console.error("Erreur chargement bien:", err);
@@ -102,6 +124,11 @@ const ReserveParcellePage = () => {
     if (!currentUser) {
       toast.info("Veuillez vous connecter pour réserver.");
       navigate('/connexion', { state: { from: `/reserve-parcelle?bienId=${bienId}` } });
+      return;
+    }
+
+    if (!reserveGate.canReserve) {
+      toast.error(reserveGate.reason || "Réservation en ligne indisponible : documents et financement requis.");
       return;
     }
 
@@ -143,54 +170,72 @@ const ReserveParcellePage = () => {
       return;
     }
 
+    if (!reserveGate.canReserve) {
+      toast.error(reserveGate.reason || "Réservation en ligne indisponible : documents et financement requis.");
+      return;
+    }
+
     setIsSubmitting(true);
     try {
-      // 1. Create Registration Record
-      const registration = await pb.collection('registrations').create({
-        firstName: formData.prenom,
-        lastName: formData.nom,
-        phone: formData.telephone,
-        email: formData.email,
-        program: bien.expand?.programId?.titre || bien.expand?.programId?.title || 'Programme CPI',
-        propertyType: `Parcelle ${bien.typologie || bien.surface + 'm2'}`,
-        financingMode: formData.modeFinancement,
-        status: 'Nouveau',
-        userId: currentUser?.id || '',
-        acceptTerms: true,
-        birthDate: new Date().toISOString(), // Dummy for schema
-        ipn: formData.matricule || 'N/A',
-        academy: 'Dakar',
-        teachingLevel: 'Élémentaire',
-        seniority: 'Moins de 2 ans',
-        contractType: 'Titulaire fonctionnaire',
-        country: 'Sénégal',
-        monthlyBudget: 0
-      }, { $autoCancel: false });
+      // 1. Use the client's existing validated dossier (else create one from the form)
+      let registration = reserveGate.dossier;
+      if (!registration) {
+        registration = await pb.collection('registrations').create({
+          firstName: formData.prenom,
+          lastName: formData.nom,
+          phone: formData.telephone,
+          email: formData.email,
+          program: bien.expand?.programId?.titre || bien.expand?.programId?.title || 'Programme CPI',
+          propertyType: `Parcelle ${bien.typologie || bien.surface + 'm2'}`,
+          financingMode: formData.modeFinancement,
+          status: 'Nouveau',
+          userId: currentUser?.id || '',
+          acceptTerms: true,
+          birthDate: new Date().toISOString(), // Dummy for schema
+          ipn: formData.matricule || 'N/A',
+          academy: 'Dakar',
+          teachingLevel: 'Élémentaire',
+          seniority: 'Moins de 2 ans',
+          contractType: 'Titulaire fonctionnaire',
+          country: 'Sénégal',
+          monthlyBudget: 0
+        }, { $autoCancel: false });
+      }
 
       const orderGroupId = crypto.randomUUID();
 
-      // 2. Create Order
-      const parcelleOrder = await pb.collection('orders').create({
-        registrationId: registration.id,
-        clientName: `${formData.prenom} ${formData.nom}`,
-        programName: bien.expand?.programId?.titre || bien.expand?.programId?.title || 'Programme CPI',
-        lotReference: bien.numero_lot || 'TBD',
-        surface: bien.surface || 200,
-        totalPrice: bien.prix || 6500000,
-        status: 'EnCours',
-        client_id: currentUser.id,
-        type_bien: 'parcelle',
-        order_group_id: orderGroupId,
-        construction_mode: 'undecided',
-        crm_segment: wantsVilla ? 'hybrid' : 'parcelle_seule',
-        crm_priority: 3
-      }, { $autoCancel: false });
-
-      // 3. Update Temp Reservation to confirmed
+      // 2. Confirmer la réservation temporaire → un hook serveur passe le lot en "reserve"
+      //    (l'update direct de `biens` est réservé admin ; le hook le fait avec les
+      //    privilèges système). Synchro immédiate sur /parcelles via l'abonnement realtime.
       await pb.collection('reservations_temporaires').update(activeReservation.id, {
         status: 'confirmee',
-        order_id: parcelleOrder.id
       }, { $autoCancel: false });
+
+      // 4. Bookkeeping (commande) — best-effort : NE DOIT PAS bloquer la réservation.
+      //    Un hook post-création (sync CRM) peut renvoyer une erreur alors même que la
+      //    commande est bien enregistrée → on n'échoue donc pas la réservation pour autant.
+      try {
+        const parcelleOrder = await pb.collection('orders').create({
+          registrationId: registration.id,
+          clientName: `${formData.prenom} ${formData.nom}`,
+          programName: bien.expand?.programId?.titre || bien.expand?.programId?.title || 'Programme CPI',
+          lotReference: bien.numero_lot || 'TBD',
+          surface: bien.surface || 200,
+          totalPrice: bien.prix || 6500000,
+          status: 'EnCours',
+          client_id: currentUser.id,
+          type_bien: 'parcelle',
+          order_group_id: orderGroupId,
+          construction_mode: 'undecided',
+          crm_segment: wantsVilla ? 'hybrid' : 'parcelle_seule',
+          crm_priority: 3
+        }, { $autoCancel: false });
+        if (parcelleOrder?.id) {
+          await pb.collection('reservations_temporaires').update(activeReservation.id, { order_id: parcelleOrder.id }, { $autoCancel: false }).catch(() => {});
+        }
+      } catch (orderErr) {
+        console.warn('Commande (bookkeeping) non-bloquante:', orderErr?.message || orderErr);
+      }
 
       // 4. Notify admins
       pb.collection('notifications').create({
@@ -236,7 +281,7 @@ const ReserveParcellePage = () => {
 
       <Header />
 
-      <main className="flex-grow" style={{ paddingTop: '68px' }}>
+      <main id="main-content" tabIndex={-1} className="flex-grow" style={{ paddingTop: '68px' }}>
         
         {/* Dynamic Selection if no bienId */}
         {!bienId && !loadingBien && (
@@ -286,14 +331,35 @@ const ReserveParcellePage = () => {
                   {!activeReservation ? (
                     <div className="space-y-4">
                       <h2 className="text-2xl font-bold text-foreground">Étape 1 : Verrouiller le lot</h2>
+
+                      {/* Gâche : documents validés + financement accordé */}
+                      {currentUser && reserveGate.checked && !reserveGate.canReserve && (
+                        <div className="text-left flex items-start gap-3 p-4 rounded-xl bg-amber-50 border border-amber-200 max-w-xl mx-auto">
+                          <ShieldCheck className="w-5 h-5 text-amber-600 shrink-0 mt-0.5" />
+                          <div>
+                            <p className="font-bold text-amber-800 text-sm">Réservation en ligne pas encore disponible</p>
+                            <p className="text-amber-700/90 text-sm mt-0.5">{reserveGate.reason}</p>
+                            <p className="text-amber-700/70 text-xs mt-1.5">
+                              La réservation s'ouvre automatiquement une fois vos <strong>documents validés</strong> et votre <strong>financement accordé</strong> par la banque partenaire.
+                            </p>
+                          </div>
+                        </div>
+                      )}
+                      {currentUser && reserveGate.checked && reserveGate.canReserve && (
+                        <div className="text-left flex items-start gap-3 p-4 rounded-xl bg-emerald-50 border border-emerald-200 max-w-xl mx-auto">
+                          <ShieldCheck className="w-5 h-5 text-emerald-600 shrink-0 mt-0.5" />
+                          <p className="text-emerald-800 text-sm font-semibold mt-0.5">Dossier validé et financement accordé — vous pouvez réserver ce lot.</p>
+                        </div>
+                      )}
+
                       <p className="text-muted-foreground max-w-xl mx-auto">
                         Afin de garantir la disponibilité de ce lot pendant que vous remplissez le formulaire, veuillez d'abord le réserver temporairement.
                       </p>
-                      <Button 
-                        size="lg" 
+                      <Button
+                        size="lg"
                         className="bg-primary text-primary-foreground font-bold px-8 py-6 text-lg w-full md:w-auto"
                         onClick={handleTempReserve}
-                        disabled={isSubmitting || isOutOfStock}
+                        disabled={isSubmitting || isOutOfStock || (!!currentUser && reserveGate.checked && !reserveGate.canReserve)}
                       >
                         {isSubmitting ? <Loader2 className="animate-spin mr-2" /> : <ShieldCheck className="mr-2" />}
                         Réserver temporairement (15 min)
@@ -367,7 +433,7 @@ const ReserveParcellePage = () => {
                           <Select value={formData.modeFinancement} onValueChange={(v) => setFormData(p => ({...p, modeFinancement: v}))} required>
                             <SelectTrigger><SelectValue /></SelectTrigger>
                             <SelectContent>
-                              <SelectItem value="Credit bancaire CBAO">Crédit CBAO (financement bancaire)</SelectItem>
+                              <SelectItem value="Credit bancaire CBAO">Crédit bancaire partenaire</SelectItem>
                               <SelectItem value="Epargne personnelle">Paiement comptant / épargne</SelectItem>
                               <SelectItem value="Je ne sais pas encore">À définir avec un conseiller</SelectItem>
                             </SelectContent>

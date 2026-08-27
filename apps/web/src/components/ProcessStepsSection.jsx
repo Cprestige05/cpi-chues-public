@@ -8,10 +8,10 @@ import {
 
 /**
  * ProcessStepsSection — Les 8 vraies étapes du Programme Immobilier des Enseignants
- * Parcours réel : Client → CPI → CBAO Attijariwafa Bank → Décaissement → Livraison
+ * Parcours réel : Client → CPI → Banque partenaire → Décaissement → Livraison
  *
  * ⚠️ Ne pas modifier les étapes sans validation du responsable CPI.
- * CPI ne finance jamais directement — la CBAO est l'unique financeur.
+ * CPI ne finance jamais directement — les banques partenaires assurent le financement.
  */
 
 const steps = [
@@ -37,30 +37,30 @@ const steps = [
     title: "Vérification par CPI",
     description: "L'équipe CPI Immobilier vérifie la conformité et la complétude de votre dossier. Vous êtes notifié à chaque étape.",
     actor: "CPI Immobilier",
-    actorColor: "bg-red-100 text-[#8B1A1A]",
+    actorColor: "bg-red-100 text-[#1400FF]",
   },
   {
     number: 4,
     icon: Send,
-    title: "Dépôt à la CBAO",
-    description: "CPI Immobilier transmet officiellement votre dossier complet à la CBAO Groupe Attijariwafa Bank.",
-    actor: "CPI → CBAO",
+    title: "Dépôt à la banque partenaire",
+    description: "CPI Immobilier transmet officiellement votre dossier complet à l'une de nos banques partenaires.",
+    actor: "CPI → Banque",
     actorColor: "bg-orange-100 text-orange-800",
   },
   {
     number: 5,
     icon: Landmark,
     title: "Analyse bancaire",
-    description: "La CBAO Attijariwafa Bank évalue votre dossier de financement selon ses critères d'analyse de risque. Durée estimée : 2 à 4 semaines.",
-    actor: "CBAO Attijariwafa Bank",
+    description: "La banque partenaire évalue votre dossier de financement selon ses critères d'analyse de risque. Durée estimée : 2 à 4 semaines.",
+    actor: "Banque partenaire",
     actorColor: "bg-green-100 text-green-800",
   },
   {
     number: 6,
     icon: CheckCircle2,
     title: "Validation du financement",
-    description: "La CBAO valide votre crédit et vous informe des conditions définitives (taux, durée, mensualités). Signature du contrat de crédit.",
-    actor: "CBAO Attijariwafa Bank",
+    description: "La banque partenaire valide votre crédit et vous informe des conditions définitives (taux, durée, mensualités). Signature du contrat de crédit.",
+    actor: "Banque partenaire",
     actorColor: "bg-green-100 text-green-800",
   },
   {
@@ -68,7 +68,7 @@ const steps = [
     icon: Banknote,
     title: "Décaissement des fonds",
     description: "La banque vire les fonds directement à CPI Immobilier. Pour les villas : 35% au démarrage, 30% après élévation, 35% à la livraison.",
-    actor: "CBAO → CPI",
+    actor: "Banque → CPI",
     actorColor: "bg-green-100 text-green-800",
   },
   {
@@ -77,7 +77,7 @@ const steps = [
     title: "Attribution & Livraison",
     description: "Votre terrain est attribué ou la construction démarre. Vous suivez l'avancement en temps réel sur votre espace client.",
     actor: "CPI Immobilier",
-    actorColor: "bg-red-100 text-[#8B1A1A]",
+    actorColor: "bg-red-100 text-[#1400FF]",
   },
 ];
 
@@ -95,11 +95,11 @@ const StepCard = ({ step, index, isEven }) => {
       className={`relative flex flex-col md:flex-row items-center gap-6 md:gap-0 ${isEven ? 'md:flex-row-reverse' : ''}`}
     >
       {/* Content card */}
-      <div className={`md:w-5/12 w-full bg-white rounded-2xl p-6 md:p-8 shadow-sm border border-gray-100 hover:shadow-md hover:border-[#C8A96E]/40 transition-all duration-300 ${isEven ? 'md:ml-auto' : 'md:mr-auto'}`}>
+      <div className={`md:w-5/12 w-full bg-white rounded-2xl p-6 md:p-8 shadow-sm border border-gray-100 hover:shadow-md hover:border-[#D38918]/40 transition-all duration-300 ${isEven ? 'md:ml-auto' : 'md:mr-auto'}`}>
         <div className="flex items-start gap-4">
-          <div className="w-11 h-11 rounded-xl bg-[#8B1A1A]/8 flex items-center justify-center flex-shrink-0"
-            style={{ backgroundColor: 'rgba(139,26,26,0.08)' }}>
-            <Icon className="w-5 h-5 text-[#8B1A1A]" />
+          <div className="w-11 h-11 rounded-xl bg-[#1400FF]/8 flex items-center justify-center flex-shrink-0"
+            style={{ backgroundColor: 'rgba(20,0,255,0.08)' }}>
+            <Icon className="w-5 h-5 text-[#1400FF]" />
           </div>
           <div className="flex-1 min-w-0">
             <h3 className="text-lg font-bold text-gray-900 mb-2 leading-snug">{step.title}</h3>
@@ -117,7 +117,7 @@ const StepCard = ({ step, index, isEven }) => {
           initial={{ scale: 0 }}
           animate={inView ? { scale: 1 } : {}}
           transition={{ duration: 0.4, delay: 0.15, type: 'spring', stiffness: 300 }}
-          className="w-14 h-14 rounded-full bg-[#8B1A1A] border-4 border-[#F7F3EC] flex items-center justify-center text-white font-display font-bold text-xl shadow-lg"
+          className="w-14 h-14 rounded-full bg-[#1400FF] border-4 border-[#F4F6FB] flex items-center justify-center text-white font-display font-bold text-xl shadow-lg"
         >
           {step.number}
         </motion.div>
@@ -128,7 +128,7 @@ const StepCard = ({ step, index, isEven }) => {
 
       {/* Mobile: step number */}
       <div className="flex md:hidden items-center gap-3 self-start">
-        <div className="w-9 h-9 rounded-full bg-[#8B1A1A] flex items-center justify-center text-white font-bold text-sm flex-shrink-0">
+        <div className="w-9 h-9 rounded-full bg-[#1400FF] flex items-center justify-center text-white font-bold text-sm flex-shrink-0">
           {step.number}
         </div>
         <span className="text-xs text-gray-400 font-medium">Étape {step.number}</span>
@@ -142,7 +142,7 @@ const ProcessStepsSection = () => {
   const titleInView = useInView(titleRef, { once: true, margin: '-60px' });
 
   return (
-    <section className="py-24 bg-[#F7F3EC] overflow-hidden">
+    <section className="py-24 bg-[#F4F6FB] overflow-hidden">
       <div className="max-w-5xl mx-auto px-4">
 
         {/* Header */}
@@ -153,22 +153,22 @@ const ProcessStepsSection = () => {
           transition={{ duration: 0.6 }}
           className="text-center mb-20"
         >
-          <span className="inline-block px-4 py-1.5 rounded-full bg-[#8B1A1A]/10 text-[#8B1A1A] text-sm font-semibold mb-4 uppercase tracking-wider">
+          <span className="inline-block px-4 py-1.5 rounded-full bg-[#1400FF]/10 text-[#1400FF] text-sm font-semibold mb-4 uppercase tracking-wider">
             Votre parcours
           </span>
           <h2 className="text-3xl md:text-4xl font-display font-bold text-gray-900 mb-4">
             De la réservation à la remise des clés
           </h2>
           <p className="text-gray-600 text-lg max-w-2xl mx-auto leading-relaxed">
-            Un processus transparent en 8 étapes, piloté par CPI Immobilier et financé exclusivement
-            par la <strong>CBAO Groupe Attijariwafa Bank</strong>.
+            Un processus transparent en 8 étapes, piloté par CPI Immobilier et financé
+            par <strong>nos banques partenaires</strong>.
           </p>
         </motion.div>
 
         {/* Steps */}
         <div className="relative">
           {/* Vertical connector line — desktop */}
-          <div className="hidden md:block absolute left-1/2 top-7 bottom-7 w-0.5 bg-gradient-to-b from-[#C8A96E]/20 via-[#C8A96E]/60 to-[#C8A96E]/20 -translate-x-1/2 z-0" />
+          <div className="hidden md:block absolute left-1/2 top-7 bottom-7 w-0.5 bg-gradient-to-b from-[#D38918]/20 via-[#D38918]/60 to-[#D38918]/20 -translate-x-1/2 z-0" />
 
           <div className="space-y-10 md:space-y-8 relative z-10">
             {steps.map((step, index) => (
@@ -183,16 +183,16 @@ const ProcessStepsSection = () => {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: '-40px' }}
           transition={{ duration: 0.55 }}
-          className="mt-16 bg-[#8B1A1A]/5 border border-[#8B1A1A]/20 rounded-2xl p-6 flex items-start gap-4"
+          className="mt-16 bg-[#1400FF]/5 border border-[#1400FF]/20 rounded-2xl p-6 flex items-start gap-4"
         >
-          <div className="w-10 h-10 rounded-full bg-[#8B1A1A] flex items-center justify-center flex-shrink-0">
+          <div className="w-10 h-10 rounded-full bg-[#1400FF] flex items-center justify-center flex-shrink-0">
             <Landmark className="w-5 h-5 text-white" />
           </div>
           <div>
-            <p className="font-bold text-[#8B1A1A] mb-1">Financement exclusivement par la CBAO Attijariwafa Bank</p>
+            <p className="font-bold text-[#1400FF] mb-1">Financement par nos banques partenaires</p>
             <p className="text-gray-700 text-sm leading-relaxed">
               CPI Immobilier ne gère pas les remboursements ni les échéanciers de crédit. Une fois le financement accordé,
-              votre relation bancaire se fait directement avec la CBAO pour tous les remboursements.
+              votre relation bancaire se fait directement avec la banque partenaire pour tous les remboursements.
             </p>
           </div>
         </motion.div>
@@ -201,13 +201,13 @@ const ProcessStepsSection = () => {
         <div className="mt-12 text-center">
           <Link
             to="/financement"
-            className="inline-flex items-center gap-2 px-8 py-3 rounded-xl border-2 border-[#8B1A1A] text-[#8B1A1A] font-bold hover:bg-[#8B1A1A] hover:text-white transition-all duration-300 active:scale-[0.98] mr-4"
+            className="inline-flex items-center gap-2 px-8 py-3 rounded-xl border-2 border-[#1400FF] text-[#1400FF] font-bold hover:bg-[#1400FF] hover:text-white transition-all duration-300 active:scale-[0.98] mr-4"
           >
             En savoir plus sur le financement
           </Link>
           <Link
             to="/inscription"
-            className="inline-flex items-center gap-2 px-8 py-3 rounded-xl bg-[#8B1A1A] text-white font-bold hover:bg-[#7A1515] transition-all duration-300 active:scale-[0.98]"
+            className="inline-flex items-center gap-2 px-8 py-3 rounded-xl bg-[#1400FF] text-white font-bold hover:bg-[#7A1515] transition-all duration-300 active:scale-[0.98]"
           >
             Commencer mon dossier <ArrowRight size={18} />
           </Link>

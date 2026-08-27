@@ -42,8 +42,8 @@ const MentionsLegalesPage = () => {
       <Header />
 
       {/* Hero Header */}
-      <section className="bg-[#8B1A1A] text-white py-16 md:py-20 relative overflow-hidden">
-        <div className="absolute inset-0 opacity-10 bg-[radial-gradient(circle_at_bottom_left,_var(--tw-gradient-stops))] from-[#C8A96E] via-transparent to-transparent" />
+      <section className="bg-[#1400FF] text-white py-16 md:py-20 relative overflow-hidden">
+        <div className="absolute inset-0 opacity-10 bg-[radial-gradient(circle_at_bottom_left,_var(--tw-gradient-stops))] from-[#D38918] via-transparent to-transparent" />
         <div className="container-custom relative z-10 text-center max-w-3xl mx-auto">
           <h1 className="text-3xl md:text-5xl font-bold font-display mb-4">
             Mentions Légales
@@ -55,33 +55,33 @@ const MentionsLegalesPage = () => {
       </section>
 
       {/* Main Content */}
-      <main className="flex-grow container-custom max-w-4xl py-12 md:py-16 space-y-8">
+      <main id="main-content" tabIndex={-1} className="flex-grow container-custom max-w-4xl py-12 md:py-16 space-y-8">
         <Card className="border-border shadow-sm">
           <CardHeader className="pb-4">
-            <CardTitle className="text-xl text-[#8B1A1A] font-bold">1. Éditeur du site</CardTitle>
+            <CardTitle className="text-xl text-[#1400FF] font-bold">1. Éditeur du site</CardTitle>
           </CardHeader>
           <CardContent className="text-muted-foreground space-y-2 leading-relaxed">
             <p><strong>Raison sociale :</strong> Compagnie de Promotion Immobilière (CPI) SARL</p>
             <p><strong>Adresse :</strong> Ngor, Lot N°8 à côté de la station Shell, Dakar, Sénégal</p>
             <p><strong>Téléphone :</strong> +221 33 820 25 07 / +221 33 809 76 00</p>
-            <p><strong>Email :</strong> <a href="mailto:cpi@cpi-immobilier.com" className="text-[#C8A96E] hover:underline">cpi@cpi-immobilier.com</a></p>
+            <p><strong>Email :</strong> <a href="mailto:cpi@cpi-immobilier.com" className="text-[#D38918] hover:underline">cpi@cpi-immobilier.com</a></p>
           </CardContent>
         </Card>
 
         <Card className="border-border shadow-sm">
           <CardHeader className="pb-4">
-            <CardTitle className="text-xl text-[#8B1A1A] font-bold">2. Hébergeur</CardTitle>
+            <CardTitle className="text-xl text-[#1400FF] font-bold">2. Hébergeur</CardTitle>
           </CardHeader>
           <CardContent className="text-muted-foreground space-y-2 leading-relaxed">
             <p>Ce site est hébergé par <strong>Hostinger International Ltd.</strong></p>
             <p><strong>Adresse :</strong> 61 Lordou Vironos Street, 6023 Larnaca, Chypre</p>
-            <p><strong>Site web :</strong> <a href="https://www.hostinger.com" target="_blank" rel="noopener noreferrer" className="text-[#C8A96E] hover:underline">www.hostinger.com</a></p>
+            <p><strong>Site web :</strong> <a href="https://www.hostinger.com" target="_blank" rel="noopener noreferrer" className="text-[#D38918] hover:underline">www.hostinger.com</a></p>
           </CardContent>
         </Card>
 
         <Card className="border-border shadow-sm">
           <CardHeader className="pb-4">
-            <CardTitle className="text-xl text-[#8B1A1A] font-bold">3. Responsable de publication</CardTitle>
+            <CardTitle className="text-xl text-[#1400FF] font-bold">3. Responsable de publication</CardTitle>
           </CardHeader>
           <CardContent className="text-muted-foreground space-y-2 leading-relaxed">
             <p><strong>Directrice de la publication :</strong> Mme Aminata Sall SY, Directrice Générale de CPI SARL.</p>
@@ -91,7 +91,7 @@ const MentionsLegalesPage = () => {
 
         <Card className="border-border shadow-sm">
           <CardHeader className="pb-4">
-            <CardTitle className="text-xl text-[#8B1A1A] font-bold">4. Propriété intellectuelle</CardTitle>
+            <CardTitle className="text-xl text-[#1400FF] font-bold">4. Propriété intellectuelle</CardTitle>
           </CardHeader>
           <CardContent className="text-muted-foreground space-y-2 leading-relaxed">
             <p>
@@ -105,7 +105,7 @@ const MentionsLegalesPage = () => {
 
         <Card className="border-border shadow-sm">
           <CardHeader className="pb-4">
-            <CardTitle className="text-xl text-[#8B1A1A] font-bold">5. Limitation de responsabilité</CardTitle>
+            <CardTitle className="text-xl text-[#1400FF] font-bold">5. Limitation de responsabilité</CardTitle>
           </CardHeader>
           <CardContent className="text-muted-foreground space-y-2 leading-relaxed">
             <p>

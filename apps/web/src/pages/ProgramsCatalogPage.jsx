@@ -52,14 +52,14 @@ const SkeletonCard = ({ delay = 0 }) => (
     initial={{ opacity: 0 }}
     animate={{ opacity: [0.45, 0.85, 0.45] }}
     transition={{ duration: 1.6, repeat: Infinity, ease: 'easeInOut', delay }}
-    className="h-[480px] bg-white rounded-2xl border border-[#E8DDD0] shadow-sm overflow-hidden"
+    className="h-[480px] bg-white rounded-2xl border border-[#E2E6F0] shadow-sm overflow-hidden"
   >
-    <div className="h-56 bg-gradient-to-r from-[#F0EAE0] via-[#E8DDD0] to-[#F0EAE0] bg-[length:200%_100%] animate-[shimmer_1.8s_infinite]" />
+    <div className="h-56 bg-gradient-to-r from-[#EDF0F7] via-[#E2E6F0] to-[#EDF0F7] bg-[length:200%_100%] animate-[shimmer_1.8s_infinite]" />
     <div className="p-8 space-y-4">
-      <div className="h-6 rounded-lg bg-gradient-to-r from-[#F0EAE0] via-[#E8DDD0] to-[#F0EAE0] w-3/4" />
-      <div className="h-4 rounded-lg bg-gradient-to-r from-[#F0EAE0] via-[#E8DDD0] to-[#F0EAE0] w-1/2" />
-      <div className="h-4 rounded-lg bg-gradient-to-r from-[#F0EAE0] via-[#E8DDD0] to-[#F0EAE0] w-2/3" />
-      <div className="mt-8 h-12 rounded-xl bg-gradient-to-r from-[#F0EAE0] via-[#E8DDD0] to-[#F0EAE0]" />
+      <div className="h-6 rounded-lg bg-gradient-to-r from-[#EDF0F7] via-[#E2E6F0] to-[#EDF0F7] w-3/4" />
+      <div className="h-4 rounded-lg bg-gradient-to-r from-[#EDF0F7] via-[#E2E6F0] to-[#EDF0F7] w-1/2" />
+      <div className="h-4 rounded-lg bg-gradient-to-r from-[#EDF0F7] via-[#E2E6F0] to-[#EDF0F7] w-2/3" />
+      <div className="mt-8 h-12 rounded-xl bg-gradient-to-r from-[#EDF0F7] via-[#E2E6F0] to-[#EDF0F7]" />
     </div>
   </motion.div>
 );
@@ -68,7 +68,7 @@ const SkeletonCard = ({ delay = 0 }) => (
    ProgramsCatalogPage
 ───────────────────────────────────────────── */
 const ProgramsCatalogPage = () => {
-  const { isSuperAdmin } = useAuth();
+  const { isAdmin } = useAuth();
   const [searchParams] = useSearchParams();
 
   const [page, setPage] = useState(1);
@@ -175,7 +175,7 @@ const ProgramsCatalogPage = () => {
   }, [page]);
 
   const filteredPrograms = allPrograms.filter(p => {
-    if (!isSuperAdmin && p.status === 'Complet') return false;
+    if (!isAdmin && p.status === 'Complet') return false;
 
     const matchSearch = !debouncedSearch ||
       (p.titre || '').toLowerCase().includes(debouncedSearch.toLowerCase()) ||
@@ -200,18 +200,18 @@ const ProgramsCatalogPage = () => {
   const gridKey = `${debouncedSearch}-${typeFilter}-${regionFilter}`;
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#F7F3EC]">
+    <div className="min-h-screen flex flex-col bg-[#F4F6FB]">
       <Helmet>
         <title>Programmes immobiliers enseignants Sénégal | CPI</title>
-        <meta name="description" content="Catalogue CPI CHUES : villas F3, F4, F4 R+1 et terrains viabilisés à Thiès pour enseignants du Sénégal. Financement CBAO, titre foncier garanti." />
+        <meta name="description" content="Catalogue CPI CHUES : villas F3, F4, F4 R+1 et terrains viabilisés à Thiès pour enseignants du Sénégal. Financement bancaire, titre foncier garanti." />
         <link rel="canonical" href="https://cpi-chues.com/programmes" />
         <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
-        <meta name="keywords" content="programmes immobiliers enseignants Sénégal, catalogue immobilier CPI CHUES, villas enseignants Thiès, terrains enseignants Thiès, programme Ngolfagnick enseignants, villa F3 enseignant Sénégal, villa F4 enseignant Sénégal, parcelle viabilisée programme CHUES, financement CBAO programme immobilier, achat logement fonctionnaire Sénégal, titre foncier programme CPI, promoteur immobilier enseignants, logement enseignant Dakar, logement enseignant Saint-Louis, logement enseignant Ziguinchor" />
+        <meta name="keywords" content="programmes immobiliers enseignants Sénégal, catalogue immobilier CPI CHUES, villas enseignants Thiès, terrains enseignants Thiès, programme Ngolfagnick enseignants, villa F3 enseignant Sénégal, villa F4 enseignant Sénégal, parcelle viabilisée programme CHUES, financement bancaire programme immobilier, achat logement fonctionnaire Sénégal, titre foncier programme CPI, promoteur immobilier enseignants, logement enseignant Dakar, logement enseignant Saint-Louis, logement enseignant Ziguinchor" />
         <meta property="og:type" content="website" />
         <meta property="og:site_name" content="CPI Immobilier Sénégal" />
         <meta property="og:locale" content="fr_SN" />
         <meta property="og:title" content="Programmes immobiliers pour enseignants | CPI CHUES" />
-        <meta property="og:description" content="Villas et parcelles viabilisées à Thiès pour enseignants du Sénégal. Financement CBAO, titre foncier garanti." />
+        <meta property="og:description" content="Villas et parcelles viabilisées à Thiès pour enseignants du Sénégal. Financement bancaire, titre foncier garanti." />
         <meta property="og:url" content="https://cpi-chues.com/programmes" />
         <meta property="og:image" content="https://res.cloudinary.com/dhh5g4a2h/image/upload/f_auto,q_auto/v1776770076/Famille_africaine_devant_une_maison_moderne_mlbhdo.png" />
         <meta property="og:image:width" content="1200" />
@@ -219,7 +219,7 @@ const ProgramsCatalogPage = () => {
         <meta property="og:image:alt" content="Programmes immobiliers CPI CHUES — Villas et parcelles pour enseignants" />
         <meta name="twitter:card" content="summary_large_image" />
         <meta name="twitter:title" content="Programmes immobiliers pour enseignants | CPI CHUES" />
-        <meta name="twitter:description" content="Villas et parcelles viabilisées à Thiès pour enseignants du Sénégal. Financement CBAO, titre foncier garanti." />
+        <meta name="twitter:description" content="Villas et parcelles viabilisées à Thiès pour enseignants du Sénégal. Financement bancaire, titre foncier garanti." />
         <meta name="twitter:image" content="https://res.cloudinary.com/dhh5g4a2h/image/upload/f_auto,q_auto/v1776770076/Famille_africaine_devant_une_maison_moderne_mlbhdo.png" />
         <script type="application/ld+json">{JSON.stringify({
           '@context': 'https://schema.org',
@@ -272,29 +272,29 @@ const ProgramsCatalogPage = () => {
 
       <Header />
 
-      <main className="flex-1" style={{ paddingTop: '88px' }}>
+      <main id="main-content" tabIndex={-1} className="flex-1" style={{ paddingTop: '88px' }}>
 
         {/* ── Hero banner ── */}
-        <section ref={heroRef} className="text-white py-32 relative overflow-hidden" style={{ background: '#1C0A10' }}>
+        <section ref={heroRef} className="text-white min-h-[80vh] flex items-center py-32 relative overflow-hidden" style={{ background: '#150E3D' }}>
           {/* Parallax tint overlay */}
           <motion.div
-            style={{ background: 'radial-gradient(ellipse at 30% 50%, #8B1A1A 0%, transparent 60%)', y: heroBgY }}
+            style={{ background: 'radial-gradient(ellipse at 30% 50%, #1400FF 0%, transparent 60%)', y: heroBgY }}
             className="absolute inset-0 opacity-20 pointer-events-none"
           />
           <div className="absolute inset-0 opacity-[0.04] pointer-events-none"
-            style={{ backgroundImage: 'linear-gradient(#C8A96E 1px,transparent 1px),linear-gradient(90deg,#C8A96E 1px,transparent 1px)', backgroundSize: '60px 60px' }} />
+            style={{ backgroundImage: 'linear-gradient(#D38918 1px,transparent 1px),linear-gradient(90deg,#D38918 1px,transparent 1px)', backgroundSize: '60px 60px' }} />
           {/* Decorative gold ring */}
-          <div className="absolute -bottom-24 -right-24 w-80 h-80 rounded-full border-[40px] border-[#C8A96E]/10 pointer-events-none" />
-          <div className="absolute -top-16 -left-16 w-64 h-64 rounded-full border-[32px] border-[#C8A96E]/10 pointer-events-none" />
+          <div className="absolute -bottom-24 -right-24 w-80 h-80 rounded-full border-[40px] border-[#D38918]/10 pointer-events-none" />
+          <div className="absolute -top-16 -left-16 w-64 h-64 rounded-full border-[32px] border-[#D38918]/10 pointer-events-none" />
 
           <motion.div
-            className="container mx-auto px-4 text-center max-w-3xl relative z-10"
+            className="container w-full mx-auto px-4 text-center max-w-3xl relative z-10"
             variants={heroBannerVariants}
             initial="hidden"
             animate="visible"
           >
-            <motion.div variants={heroItem} className="inline-flex items-center gap-2 py-1.5 px-5 rounded-full bg-white/10 backdrop-blur-md border border-[#C8A96E]/50 text-white/90 text-sm font-medium mb-6 tracking-widest uppercase">
-              <span className="w-2 h-2 rounded-full bg-[#C8A96E] animate-pulse" />
+            <motion.div variants={heroItem} className="inline-flex items-center gap-2 py-1.5 px-5 rounded-full bg-white/10 backdrop-blur-md border border-[#D38918]/50 text-white/90 text-sm font-medium mb-6 tracking-widest uppercase">
+              <span className="w-2 h-2 rounded-full bg-[#D38918] animate-pulse" />
               Programme CHUES
             </motion.div>
 
@@ -318,7 +318,7 @@ const ProgramsCatalogPage = () => {
               variants={filterBarVariants}
               initial="hidden"
               animate={filterInView ? 'visible' : 'hidden'}
-              className="bg-white p-3 rounded-2xl shadow-2xl flex flex-col sm:flex-row gap-3 border border-[#C8A96E]/30"
+              className="bg-white p-3 rounded-2xl shadow-2xl flex flex-col sm:flex-row gap-3 border border-[#D38918]/30"
             >
               <div className="relative flex-1">
                 <Search className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-400" size={20} />
@@ -351,22 +351,22 @@ const ProgramsCatalogPage = () => {
               initial={{ opacity: 0, height: 0 }}
               animate={{ opacity: 1, height: 'auto' }}
               exit={{ opacity: 0, height: 0 }}
-              className="bg-[#8B1A1A]/5 border-b border-[#8B1A1A]/10 overflow-hidden"
+              className="bg-[#1400FF]/5 border-b border-[#1400FF]/10 overflow-hidden"
             >
               <div className="max-w-7xl mx-auto px-4 py-3 flex items-center gap-3 flex-wrap">
-                <SlidersHorizontal size={16} className="text-[#8B1A1A]" />
-                <span className="text-sm text-[#8B1A1A] font-medium">Filtres actifs :</span>
+                <SlidersHorizontal size={16} className="text-[#1400FF]" />
+                <span className="text-sm text-[#1400FF] font-medium">Filtres actifs :</span>
                 {typeFilter !== 'Tous' && (
-                  <span className="px-3 py-1 rounded-full bg-[#8B1A1A] text-white text-xs font-semibold">{typeFilter}</span>
+                  <span className="px-3 py-1 rounded-full bg-[#1400FF] text-white text-xs font-semibold">{typeFilter}</span>
                 )}
                 {regionFilter !== 'Toutes' && (
-                  <span className="px-3 py-1 rounded-full bg-[#C8A96E] text-white text-xs font-semibold">{regionFilter}</span>
+                  <span className="px-3 py-1 rounded-full bg-[#D38918] text-white text-xs font-semibold">{regionFilter}</span>
                 )}
                 {debouncedSearch && (
                   <span className="px-3 py-1 rounded-full bg-gray-700 text-white text-xs font-semibold">"{debouncedSearch}"</span>
                 )}
                 <button
-                  className="ml-auto text-xs text-[#8B1A1A] underline underline-offset-2 hover:no-underline font-medium"
+                  className="ml-auto text-xs text-[#1400FF] underline underline-offset-2 hover:no-underline font-medium"
                   onClick={() => { setSearchQuery(''); setTypeFilter('Tous'); setRegionFilter('Toutes'); }}
                 >
                   Tout effacer
@@ -411,7 +411,7 @@ const ProgramsCatalogPage = () => {
                 animate={{ opacity: 1, scale: 1 }}
                 exit={{ opacity: 0, scale: 0.92 }}
                 transition={{ duration: 0.4 }}
-                className="text-center py-20 bg-white rounded-3xl border border-[#E8DDD0] max-w-3xl mx-auto shadow-sm"
+                className="text-center py-20 bg-white rounded-3xl border border-[#E2E6F0] max-w-3xl mx-auto shadow-sm"
               >
                 <motion.div
                   animate={{ y: [0, -10, 0] }}
@@ -426,7 +426,7 @@ const ProgramsCatalogPage = () => {
                 <Button
                   variant="outline"
                   size="lg"
-                  className="border-[#8B1A1A] text-[#8B1A1A] hover:bg-[#8B1A1A] hover:text-white transition-all duration-300"
+                  className="border-[#1400FF] text-[#1400FF] hover:bg-[#1400FF] hover:text-white transition-all duration-300"
                   onClick={() => { setSearchQuery(''); setTypeFilter('Tous'); setRegionFilter('Toutes'); }}
                 >
                   Réinitialiser les filtres
@@ -458,7 +458,7 @@ const ProgramsCatalogPage = () => {
                     >
                       <Link
                         to={programUrl(program)}
-                        className="group flex flex-col bg-white rounded-2xl overflow-hidden border border-[#E8DDD0] hover:border-[#C8A96E]/50 shadow-sm hover:shadow-2xl transition-shadow duration-500 h-full"
+                        className="group flex flex-col bg-white rounded-2xl overflow-hidden border border-[#E2E6F0] hover:border-[#D38918]/50 shadow-sm hover:shadow-2xl transition-shadow duration-500 h-full"
                       >
                         <div className="relative h-56 bg-gray-100 overflow-hidden">
                           <motion.div
@@ -481,27 +481,27 @@ const ProgramsCatalogPage = () => {
                             </span>
                           </div>
                           {/* Gold gradient overlay on hover */}
-                          <div className="absolute inset-0 bg-gradient-to-t from-[#8B1A1A]/60 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-400" />
+                          <div className="absolute inset-0 bg-gradient-to-t from-[#1400FF]/60 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-400" />
                         </div>
 
                         <div className="p-8 flex flex-col flex-1">
-                          <h3 className="text-2xl font-display font-bold mb-4 text-gray-900 group-hover:text-[#8B1A1A] transition-colors line-clamp-2">
+                          <h3 className="text-2xl font-display font-bold mb-4 text-gray-900 group-hover:text-[#1400FF] transition-colors line-clamp-2">
                             {title}
                           </h3>
 
                           <div className="flex items-center gap-3 text-sm text-gray-600 mb-8">
-                            <MapPin size={18} className="text-[#C8A96E] flex-shrink-0" />
+                            <MapPin size={18} className="text-[#D38918] flex-shrink-0" />
                             <span>{location}{program.region ? `, ${program.region}` : ''}</span>
                           </div>
 
                           <div className="flex items-center justify-between mb-6 mt-auto">
                             <span className="text-sm text-gray-500 uppercase tracking-wider font-medium">À partir de</span>
-                            <span className="text-xl font-bold text-[#8B1A1A]">
+                            <span className="text-xl font-bold text-[#1400FF]">
                               {price ? `${price.toLocaleString('fr-FR')} XOF` : 'Sur devis'}
                             </span>
                           </div>
 
-                          <div className="w-full py-3.5 rounded-xl border-2 border-[#8B1A1A] text-[#8B1A1A] font-bold text-center group-hover:bg-[#8B1A1A] group-hover:text-white transition-all duration-300">
+                          <div className="w-full py-3.5 rounded-xl border-2 border-[#1400FF] text-[#1400FF] font-bold text-center group-hover:bg-[#1400FF] group-hover:text-white transition-all duration-300">
                             Découvrir ce programme
                           </div>
                         </div>
@@ -535,7 +535,7 @@ const ProgramsCatalogPage = () => {
                   onClick={() => setPage(p => p + 1)}
                   variant="outline"
                   size="lg"
-                  className="border-2 border-[#C8A96E] text-[#8B1A1A] hover:bg-[#F7F3EC] font-bold px-10 py-6 h-auto rounded-xl transition-all duration-300"
+                  className="border-2 border-[#D38918] text-[#1400FF] hover:bg-[#F4F6FB] font-bold px-10 py-6 h-auto rounded-xl transition-all duration-300"
                 >
                   Charger plus de programmes
                 </Button>

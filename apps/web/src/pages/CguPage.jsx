@@ -42,8 +42,8 @@ const CguPage = () => {
       <Header />
 
       {/* Hero Header */}
-      <section className="bg-[#8B1A1A] text-white py-16 md:py-20 relative overflow-hidden">
-        <div className="absolute inset-0 opacity-10 bg-[radial-gradient(circle_at_bottom_left,_var(--tw-gradient-stops))] from-[#C8A96E] via-transparent to-transparent" />
+      <section className="bg-[#1400FF] text-white py-16 md:py-20 relative overflow-hidden">
+        <div className="absolute inset-0 opacity-10 bg-[radial-gradient(circle_at_bottom_left,_var(--tw-gradient-stops))] from-[#D38918] via-transparent to-transparent" />
         <div className="container-custom relative z-10 text-center max-w-3xl mx-auto">
           <h1 className="text-3xl md:text-5xl font-bold font-display mb-4">
             Conditions Générales d'Utilisation
@@ -55,10 +55,10 @@ const CguPage = () => {
       </section>
 
       {/* Main Content */}
-      <main className="flex-grow container-custom max-w-4xl py-12 md:py-16 space-y-8">
+      <main id="main-content" tabIndex={-1} className="flex-grow container-custom max-w-4xl py-12 md:py-16 space-y-8">
         <Card className="border-border shadow-sm">
           <CardHeader className="pb-4">
-            <CardTitle className="text-xl text-[#8B1A1A] font-bold">1. Objet</CardTitle>
+            <CardTitle className="text-xl text-[#1400FF] font-bold">1. Objet</CardTitle>
           </CardHeader>
           <CardContent className="text-muted-foreground space-y-2 leading-relaxed">
             <p>
@@ -72,7 +72,7 @@ const CguPage = () => {
 
         <Card className="border-border shadow-sm">
           <CardHeader className="pb-4">
-            <CardTitle className="text-xl text-[#8B1A1A] font-bold">2. Accès au service</CardTitle>
+            <CardTitle className="text-xl text-[#1400FF] font-bold">2. Accès au service</CardTitle>
           </CardHeader>
           <CardContent className="text-muted-foreground space-y-2 leading-relaxed">
             <p>
@@ -86,7 +86,7 @@ const CguPage = () => {
 
         <Card className="border-border shadow-sm">
           <CardHeader className="pb-4">
-            <CardTitle className="text-xl text-[#8B1A1A] font-bold">3. Responsabilités de l'utilisateur</CardTitle>
+            <CardTitle className="text-xl text-[#1400FF] font-bold">3. Responsabilités de l'utilisateur</CardTitle>
           </CardHeader>
           <CardContent className="text-muted-foreground space-y-2 leading-relaxed">
             <p>L'utilisateur s'engage à :</p>
@@ -101,7 +101,7 @@ const CguPage = () => {
 
         <Card className="border-border shadow-sm">
           <CardHeader className="pb-4">
-            <CardTitle className="text-xl text-[#8B1A1A] font-bold">4. Propriété intellectuelle</CardTitle>
+            <CardTitle className="text-xl text-[#1400FF] font-bold">4. Propriété intellectuelle</CardTitle>
           </CardHeader>
           <CardContent className="text-muted-foreground space-y-2 leading-relaxed">
             <p>
@@ -115,7 +115,7 @@ const CguPage = () => {
 
         <Card className="border-border shadow-sm">
           <CardHeader className="pb-4">
-            <CardTitle className="text-xl text-[#8B1A1A] font-bold">5. Limitation de responsabilité</CardTitle>
+            <CardTitle className="text-xl text-[#1400FF] font-bold">5. Limitation de responsabilité</CardTitle>
           </CardHeader>
           <CardContent className="text-muted-foreground space-y-2 leading-relaxed">
             <p>
@@ -129,7 +129,7 @@ const CguPage = () => {
 
         <Card className="border-border shadow-sm">
           <CardHeader className="pb-4">
-            <CardTitle className="text-xl text-[#8B1A1A] font-bold">6. Modification des conditions</CardTitle>
+            <CardTitle className="text-xl text-[#1400FF] font-bold">6. Modification des conditions</CardTitle>
           </CardHeader>
           <CardContent className="text-muted-foreground space-y-2 leading-relaxed">
             <p>
@@ -140,7 +140,7 @@ const CguPage = () => {
 
         <Card className="border-border shadow-sm">
           <CardHeader className="pb-4">
-            <CardTitle className="text-xl text-[#8B1A1A] font-bold">7. Résiliation</CardTitle>
+            <CardTitle className="text-xl text-[#1400FF] font-bold">7. Résiliation</CardTitle>
           </CardHeader>
           <CardContent className="text-muted-foreground space-y-2 leading-relaxed">
             <p>
@@ -151,7 +151,7 @@ const CguPage = () => {
 
         <Card className="border-border shadow-sm">
           <CardHeader className="pb-4">
-            <CardTitle className="text-xl text-[#8B1A1A] font-bold">8. Droit applicable et juridiction</CardTitle>
+            <CardTitle className="text-xl text-[#1400FF] font-bold">8. Droit applicable et juridiction</CardTitle>
           </CardHeader>
           <CardContent className="text-muted-foreground space-y-2 leading-relaxed">
             <p>
@@ -165,12 +165,12 @@ const CguPage = () => {
 
         <Card className="border-border shadow-sm">
           <CardHeader className="pb-4">
-            <CardTitle className="text-xl text-[#8B1A1A] font-bold">9. Contact</CardTitle>
+            <CardTitle className="text-xl text-[#1400FF] font-bold">9. Contact</CardTitle>
           </CardHeader>
           <CardContent className="text-muted-foreground space-y-2 leading-relaxed">
             <p>Pour tout signalement de contenu ou d'activités illicites, ou pour toute question relative aux présentes CGU, l'utilisateur peut contacter l'éditeur à l'adresse :</p>
             <p>
-              <a href="mailto:cpi@cpi-immobilier.com" className="text-[#C8A96E] hover:underline font-medium">cpi@cpi-immobilier.com</a>
+              <a href="mailto:cpi@cpi-immobilier.com" className="text-[#D38918] hover:underline font-medium">cpi@cpi-immobilier.com</a>
             </p>
           </CardContent>
         </Card>

@@ -4,10 +4,11 @@ Uses a direct SSH channel pipe for the upload (more reliable than SFTP for large
 """
 import paramiko, os, subprocess, sys
 
-HOST     = '72.61.198.237'
+HOST     = os.environ.get('CPI_VPS_HOST', '72.61.198.237')
 PORT     = 22
-USER     = 'root'
-PASSWORD = 'CPIdeploy-2026ok'
+USER     = os.environ.get('CPI_VPS_USER', 'root')
+PASSWORD = os.environ.get('CPI_VPS_PASSWORD')
+if not PASSWORD: sys.exit('❌ Définir CPI_VPS_PASSWORD dans l\'environnement.')
 LOCAL_TAR  = '/tmp/cpi_dist.tar.gz'
 REMOTE_TAR = '/tmp/cpi_dist.tar.gz'
 REMOTE_DIR = '/var/www/cpi'

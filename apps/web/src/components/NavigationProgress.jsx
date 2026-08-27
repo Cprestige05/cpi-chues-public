@@ -29,7 +29,7 @@ const NavigationProgress = () => {
 
   return (
     <div
-      className="fixed top-0 left-0 z-[9999] h-[3px] bg-[#8B1A1A]"
+      className="fixed top-0 left-0 z-[9999] h-[3px] bg-[#1400FF]"
       style={{ width: `${width}%`, transition: 'width 0.3s ease-out' }}
     />
   );

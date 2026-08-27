@@ -1,0 +1,37 @@
+/* ─────────────────────────────────────────────────────────────────────────────
+   Tokens du Simulateur — SCOPÉS au composant (.sim-scope), pas au :root.
+
+   Pourquoi ce scope ?
+   Le projet cible définit ses couleurs en composantes HSL (« 0 100% 27% »),
+   consommées via hsl(var(--x)). Or ce composant, importé d'un autre projet,
+   consomme les variables en direct : var(--primary). Les deux conventions sont
+   incompatibles — d'où un rendu cassé si on héritait des tokens globaux.
+
+   On redéclare donc, UNIQUEMENT sous .sim-scope, des couleurs valides (le thème
+   bordeaux/or d'origine du simulateur). Le reste de l'application n'est pas touché.
+   ───────────────────────────────────────────────────────────────────────────── */
+.sim-scope {
+  /* Typographie */
+  --font-sans: 'Plus Jakarta Sans', system-ui, sans-serif;
+  --font-display: 'Bricolage Grotesque', system-ui, sans-serif;
+
+  /* Couleurs (identité bordeaux/or du simulateur) */
+  --background: #FAF7F7;
+  --foreground: #1C0810;
+  --card: #ffffff;
+  --primary: #630210;
+  --secondary: #F5ECEE;
+  --muted: #EDE4E6;
+  --muted-foreground: #6B4A52;
+  --accent: #C8921A;
+  --border: rgba(16,2,99, 0.12);
+  --input-background: #F5ECEE;
+  --success: #1A6B44;
+
+  /* Rayons */
+  --r-xs: 6px;
+  --r-sm: 8px;
+  --r-md: 12px;
+  --r-lg: 16px;
+  --r-full: 9999px;
+}

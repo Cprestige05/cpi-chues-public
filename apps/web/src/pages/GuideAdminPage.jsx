@@ -9,14 +9,14 @@ import {
   Shield, FolderOpen, Users, CreditCard, FileText, HardHat,
   BarChart2, Lightbulb, ArrowLeft, BookOpen, Printer,
   CheckCircle, XCircle, Clock, AlertTriangle, Info, Eye,
-  Lock, Star, ChevronRight, ListChecks, Settings
+  Star, ChevronRight, ListChecks, Settings
 } from 'lucide-react';
 
-const BRAND_RED = '#8B1A1A';
-const BRAND_GOLD = '#C8A96E';
+const BRAND_RED = '#1400FF';
+const BRAND_GOLD = '#D38918';
 
 const sections = [
-  { id: 'role', label: 'Rôle Admin vs SuperAdmin', icon: Shield },
+  { id: 'role', label: 'Rôle Administrateur', icon: Shield },
   { id: 'dossiers', label: 'Gestion des dossiers', icon: FolderOpen },
   { id: 'clients', label: 'Clients & Commandes', icon: Users },
   { id: 'paiements', label: 'Paiements', icon: CreditCard },
@@ -75,7 +75,7 @@ function SectionHeader({ icon: Icon, title }) {
   );
 }
 
-function PermRow({ label, admin, superAdmin }) {
+function PermRow({ label, admin }) {
   return (
     <tr className="border-b border-gray-100">
       <td className="py-2 pr-4 text-sm text-gray-700">{label}</td>
@@ -83,9 +83,6 @@ function PermRow({ label, admin, superAdmin }) {
         {admin
           ? <CheckCircle className="w-4 h-4 text-green-500 mx-auto" />
           : <XCircle className="w-4 h-4 text-red-400 mx-auto" />}
-      </td>
-      <td className="py-2 text-center">
-        <CheckCircle className="w-4 h-4 text-green-500 mx-auto" />
       </td>
     </tr>
   );
@@ -168,70 +165,55 @@ export default function GuideAdminPage() {
           </div>
         </aside>
 
-        <main className="flex-1 space-y-12 min-w-0">
+        <main id="main-content" tabIndex={-1} className="flex-1 space-y-12 min-w-0">
 
           {/* Section 1: Rôles */}
           <motion.section id="role" initial="hidden" whileInView="visible" viewport={{ once: true }} variants={fadeUp}>
             <Card className="overflow-hidden">
               <div className="h-2" style={{ backgroundColor: BRAND_RED }} />
               <CardHeader>
-                <SectionHeader icon={Shield} title="Rôle Admin vs SuperAdmin" />
+                <SectionHeader icon={Shield} title="Rôle Administrateur" />
               </CardHeader>
               <CardContent className="space-y-5">
                 <p className="text-gray-600">
-                  La plateforme CPI distingue deux niveaux d'accès privilégiés : <strong>Admin</strong> et <strong>SuperAdmin</strong>.
-                  En tant qu'administrateur, votre périmètre est défini ci-dessous.
+                  L'<strong>Administrateur</strong> est le seul rôle privilégié de la plateforme CPI.
+                  Il dispose d'un accès complet à l'ensemble des fonctionnalités, détaillées ci-dessous.
                 </p>
-
-                <WarnBox>
-                  <strong>Important :</strong> Les sections Terrain, Commercial, Paramètres système et Gestion des utilisateurs sont réservées exclusivement au SuperAdmin. Vous n'y avez pas accès et ne devez pas tenter d'y naviguer.
-                </WarnBox>
 
                 <div className="overflow-x-auto">
                   <table className="w-full text-sm">
                     <thead>
                       <tr className="border-b-2 border-gray-200">
                         <th className="text-left py-3 pr-4 font-semibold text-gray-700">Fonctionnalité</th>
-                        <th className="py-3 pr-4 font-semibold text-center text-blue-700">Admin</th>
-                        <th className="py-3 font-semibold text-center" style={{ color: BRAND_RED }}>SuperAdmin</th>
+                        <th className="py-3 pr-4 font-semibold text-center text-blue-700">Administrateur</th>
                       </tr>
                     </thead>
                     <tbody>
-                      <PermRow label="Voir les dossiers clients" admin={true} superAdmin={true} />
-                      <PermRow label="Valider / Rejeter dossiers" admin={true} superAdmin={true} />
-                      <PermRow label="Gérer les paiements" admin={true} superAdmin={true} />
-                      <PermRow label="Accéder aux documents clients" admin={true} superAdmin={true} />
-                      <PermRow label="Suivi chantier" admin={true} superAdmin={true} />
-                      <PermRow label="Rapports & exports" admin={true} superAdmin={true} />
-                      <PermRow label="Tableau de bord Terrain" admin={false} superAdmin={true} />
-                      <PermRow label="Tableau de bord Commercial" admin={false} superAdmin={true} />
-                      <PermRow label="Paramètres système" admin={false} superAdmin={true} />
-                      <PermRow label="Gestion des utilisateurs & rôles" admin={false} superAdmin={true} />
-                      <PermRow label="Journal d'audit" admin={false} superAdmin={true} />
-                      <PermRow label="CRM & Leads" admin={false} superAdmin={true} />
+                      <PermRow label="Voir les dossiers clients" admin={true} />
+                      <PermRow label="Valider / Rejeter dossiers" admin={true} />
+                      <PermRow label="Gérer les paiements" admin={true} />
+                      <PermRow label="Accéder aux documents clients" admin={true} />
+                      <PermRow label="Suivi chantier" admin={true} />
+                      <PermRow label="Rapports & exports" admin={true} />
+                      <PermRow label="Tableau de bord Terrain" admin={true} />
+                      <PermRow label="Tableau de bord Commercial" admin={true} />
+                      <PermRow label="Paramètres système" admin={true} />
+                      <PermRow label="Gestion des utilisateurs & rôles" admin={true} />
+                      <PermRow label="Journal d'audit" admin={true} />
+                      <PermRow label="CRM & Leads" admin={true} />
                     </tbody>
                   </table>
                 </div>
 
-                <div className="grid sm:grid-cols-2 gap-4 mt-4">
-                  <div className="p-4 rounded-lg bg-blue-50 border border-blue-100">
-                    <div className="flex items-center gap-2 mb-2">
-                      <Shield className="w-4 h-4 text-blue-600" />
-                      <p className="font-semibold text-blue-800 text-sm">Votre rôle : Admin</p>
-                    </div>
-                    <p className="text-xs text-blue-700">
-                      Vous gérez les dossiers clients, validez les paiements, suivez l'avancement du chantier et produisez des rapports opérationnels.
-                    </p>
+                <div className="p-4 rounded-lg bg-blue-50 border border-blue-100 mt-4">
+                  <div className="flex items-center gap-2 mb-2">
+                    <Shield className="w-4 h-4 text-blue-600" />
+                    <p className="font-semibold text-blue-800 text-sm">Votre rôle : Administrateur</p>
                   </div>
-                  <div className="p-4 rounded-lg border" style={{ backgroundColor: `${BRAND_RED}08`, borderColor: `${BRAND_RED}30` }}>
-                    <div className="flex items-center gap-2 mb-2">
-                      <Lock className="w-4 h-4" style={{ color: BRAND_RED }} />
-                      <p className="font-semibold text-sm" style={{ color: BRAND_RED }}>SuperAdmin</p>
-                    </div>
-                    <p className="text-xs text-gray-600">
-                      Contrôle total du système : configuration, utilisateurs, terrain, commercial, audit complet.
-                    </p>
-                  </div>
+                  <p className="text-xs text-blue-700">
+                    Contrôle total du système : dossiers clients, paiements, suivi du chantier, rapports,
+                    configuration, utilisateurs, terrain, commercial et audit complet.
+                  </p>
                 </div>
               </CardContent>
             </Card>
@@ -279,7 +261,7 @@ export default function GuideAdminPage() {
                 </TipBox>
 
                 <WarnBox>
-                  Ne jamais valider un dossier sans avoir vérifié l'authenticité de la pièce d'identité. En cas de doute, escaladez au SuperAdmin.
+                  Ne jamais valider un dossier sans avoir vérifié l'authenticité de la pièce d'identité. En cas de doute, escaladez à votre référent.
                 </WarnBox>
               </CardContent>
             </Card>
@@ -479,7 +461,7 @@ export default function GuideAdminPage() {
                     { title: 'Toujours commenter les actions', desc: "Chaque validation, rejet ou demande de complément doit être accompagnée d'un commentaire clair." },
                     { title: 'Vérifier quotidiennement les notifications', desc: "Consultez votre tableau de bord chaque matin pour traiter les nouvelles soumissions." },
                     { title: 'Ne jamais partager vos identifiants', desc: "Votre session est nominative. Chaque action est tracée à votre nom dans le système." },
-                    { title: 'Escalader les cas litigieux', desc: "En cas de doute sur un document ou une situation client, contactez le SuperAdmin plutôt que de décider seul." },
+                    { title: 'Escalader les cas litigieux', desc: "En cas de doute sur un document ou une situation client, contactez votre référent plutôt que de décider seul." },
                     { title: 'Mettre à jour le chantier régulièrement', desc: "Une mise à jour mensuelle minimum est attendue pour chaque programme en cours." },
                   ].map((tip, i) => (
                     <div key={tip.title} className="flex gap-4 p-4 rounded-lg border border-gray-100 bg-white shadow-sm">

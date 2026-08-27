@@ -1,5 +1,6 @@
 
 import React, { useState, useEffect, useCallback } from 'react';
+import useEscapeKey from '@/hooks/useEscapeKey.js';
 import { Link } from 'react-router-dom';
 import { Search, Download, Filter, X, FileDown, Eye, Loader2, AlertTriangle, RefreshCw, Building2, Home, Layers, CheckCircle2 } from 'lucide-react';
 import { useAuth } from '@/contexts/AuthContext.jsx';
@@ -20,7 +21,7 @@ import {
 } from "@/components/ui/table";
 
 const AdminDossiersPage = () => {
-  const { isSuperAdmin, currentUser } = useAuth();
+  const { isAdmin, currentUser } = useAuth();
   // Data State
   const [registrations, setRegistrations] = useState([]);
   const [filteredRegistrations, setFilteredRegistrations] = useState([]);
@@ -49,6 +50,9 @@ const AdminDossiersPage = () => {
   const [bulkMsg, setBulkMsg] = useState('');
   const [sendingBulk, setSendingBulk] = useState(false);
 
+  useEscapeKey(attrModalOpen, () => setAttrModalOpen(false));
+  useEscapeKey(bulkMsgOpen, () => setBulkMsgOpen(false));
+
   // Pagination
   const [currentPage, setCurrentPage] = useState(1);
   const PAGE_SIZE = 20;
@@ -70,7 +74,7 @@ const AdminDossiersPage = () => {
 
   // Core Data Fetching function — filtered by role
   const fetchRegistrations = useCallback(async () => {
-    logDebug('AdminDossiersPage', `Fetching registrations (superAdmin=${isSuperAdmin})`);
+    logDebug('AdminDossiersPage', `Fetching registrations (admin=${isAdmin})`);
     setLoading(true);
     setError(null);
     try {
@@ -80,8 +84,8 @@ const AdminDossiersPage = () => {
         pb.collection('users').getFullList({ filter: 'role = "commercial" || role = "agent_commercial"', $autoCancel: false })
       ]);
 
-      // SuperAdmin sees everything; regular Admin sees only dossiers assigned to them
-      const regs = isSuperAdmin
+      // Admin sees everything; other roles see only dossiers assigned to them
+      const regs = isAdmin
         ? regsAll
         : regsAll.filter(r =>
             r.agent_id === currentUser?.id ||
@@ -99,7 +103,7 @@ const AdminDossiersPage = () => {
     } finally {
       setLoading(false);
     }
-  }, [isSuperAdmin, currentUser?.id]);
+  }, [isAdmin, currentUser?.id]);
 
   // Load Data and setup Real-Time updates
   useEffect(() => {
@@ -713,7 +717,7 @@ const AdminDossiersPage = () => {
                       </TableCell>
                       <TableCell className="font-semibold text-foreground">
                         <div className="flex items-center gap-2 flex-wrap">
-                          <Link to={isSuperAdmin ? `/superadmin/inscriptions/${reg.id}` : `/admin/inscriptions/${reg.id}`} className="hover:text-primary hover:underline">
+                          <Link to={`/admin/inscriptions/${reg.id}`} className="hover:text-primary hover:underline">
                             {reg.firstName} {reg.lastName}
                           </Link>
                           {overdueMap[reg.id] > 0 && (
@@ -773,7 +777,7 @@ const AdminDossiersPage = () => {
                             className="text-muted-foreground hover:text-primary"
                             title="Voir le dossier"
                           >
-                            <Link to={isSuperAdmin ? `/superadmin/inscriptions/${reg.id}` : `/admin/inscriptions/${reg.id}`}>
+                            <Link to={`/admin/inscriptions/${reg.id}`}>
                               <Eye size={16} />
                             </Link>
                           </Button>
@@ -838,7 +842,7 @@ const AdminDossiersPage = () => {
           <span className="text-sm font-medium">{selectedIds.size} dossier(s) sélectionné(s)</span>
           <button
             onClick={() => setBulkMsgOpen(true)}
-            className="bg-[#C8A96E] text-[#3A0E14] px-4 py-1.5 rounded-lg text-sm font-bold hover:bg-[#d4b87a] transition-colors"
+            className="bg-[#D38918] text-[#3A0E14] px-4 py-1.5 rounded-lg text-sm font-bold hover:bg-[#d4b87a] transition-colors"
           >
             📨 Envoyer un message
           </button>
@@ -852,10 +856,10 @@ const AdminDossiersPage = () => {
       {attrModalOpen && attrReg && (
         <div className="fixed inset-0 z-[200] flex items-center justify-center bg-black/50 p-4"
              onClick={e => { if (e.target === e.currentTarget) setAttrModalOpen(false); }}>
-          <div className="bg-white rounded-2xl shadow-2xl w-full max-w-lg overflow-hidden">
+          <div role="dialog" aria-modal="true" aria-labelledby="attr-modal-title" className="bg-white rounded-2xl shadow-2xl w-full max-w-lg overflow-hidden">
             {/* Header */}
-            <div className="bg-gradient-to-r from-[#8B1A1A] to-[#a02020] px-6 py-5">
-              <h2 className="text-white font-bold text-lg">Attribuer Programme & Bien</h2>
+            <div className="bg-gradient-to-r from-[#1400FF] to-[#a02020] px-6 py-5">
+              <h2 id="attr-modal-title" className="text-white font-bold text-lg">Attribuer Programme & Bien</h2>
               <p className="text-white/70 text-sm mt-0.5">
                 Dossier de <strong className="text-white">{attrReg.firstName} {attrReg.lastName}</strong>
               </p>
@@ -865,10 +869,10 @@ const AdminDossiersPage = () => {
               {/* Programme */}
               <div>
                 <label className="text-sm font-semibold text-gray-700 flex items-center gap-1.5 mb-2">
-                  <Building2 size={14} className="text-[#8B1A1A]" /> Programme
+                  <Building2 size={14} className="text-[#1400FF]" /> Programme
                 </label>
                 <select
-                  className="w-full border border-gray-200 rounded-xl px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-[#8B1A1A]/30"
+                  className="w-full border border-gray-200 rounded-xl px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-[#1400FF]/30"
                   value={attrForm.programId}
                   onChange={e => handleAttrProgramChange(e.target.value)}
                 >
@@ -880,7 +884,7 @@ const AdminDossiersPage = () => {
               {/* Type de bien */}
               <div>
                 <label className="text-sm font-semibold text-gray-700 flex items-center gap-1.5 mb-2">
-                  <Home size={14} className="text-[#8B1A1A]" /> Type de bien
+                  <Home size={14} className="text-[#1400FF]" /> Type de bien
                 </label>
                 <div className="grid grid-cols-2 gap-2">
                   {[
@@ -894,7 +898,7 @@ const AdminDossiersPage = () => {
                     <label key={bt.value}
                       className={`flex items-center gap-2 border rounded-xl px-3 py-2.5 cursor-pointer text-sm transition-all ${
                         attrForm.typologie_choisie === bt.value
-                          ? 'border-[#8B1A1A] bg-[#8B1A1A]/5 text-[#8B1A1A] font-semibold'
+                          ? 'border-[#1400FF] bg-[#1400FF]/5 text-[#1400FF] font-semibold'
                           : 'border-gray-200 hover:border-gray-300'
                       }`}
                     >
@@ -903,7 +907,7 @@ const AdminDossiersPage = () => {
                         onChange={() => setAttrForm(f => ({ ...f, typologie_choisie: bt.value }))}
                         className="hidden"
                       />
-                      <span className={`w-3 h-3 rounded-full border-2 shrink-0 ${attrForm.typologie_choisie === bt.value ? 'bg-[#8B1A1A] border-[#8B1A1A]' : 'border-gray-300'}`} />
+                      <span className={`w-3 h-3 rounded-full border-2 shrink-0 ${attrForm.typologie_choisie === bt.value ? 'bg-[#1400FF] border-[#1400FF]' : 'border-gray-300'}`} />
                       {bt.label}
                     </label>
                   ))}
@@ -913,7 +917,7 @@ const AdminDossiersPage = () => {
               {/* Zone */}
               <div>
                 <label className="text-sm font-semibold text-gray-700 flex items-center gap-1.5 mb-2">
-                  <Layers size={14} className="text-[#8B1A1A]" /> Zone préférée
+                  <Layers size={14} className="text-[#1400FF]" /> Zone préférée
                 </label>
                 <div className="flex gap-2 flex-wrap">
                   {['A', 'B', 'C', 'D', 'E'].map(z => (
@@ -921,7 +925,7 @@ const AdminDossiersPage = () => {
                       onClick={() => setAttrForm(f => ({ ...f, zone_preference: f.zone_preference === z ? '' : z }))}
                       className={`w-10 h-10 rounded-full border text-sm font-bold transition-all ${
                         attrForm.zone_preference === z
-                          ? 'bg-[#8B1A1A] text-white border-[#8B1A1A]'
+                          ? 'bg-[#1400FF] text-white border-[#1400FF]'
                           : 'border-gray-200 text-gray-600 hover:border-gray-400'
                       }`}
                     >{z}</button>
@@ -938,7 +942,7 @@ const AdminDossiersPage = () => {
                   <div className="text-sm text-muted-foreground animate-pulse">Chargement des lots…</div>
                 ) : attrLots.length > 0 ? (
                   <select
-                    className="w-full border border-gray-200 rounded-xl px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-[#8B1A1A]/30"
+                    className="w-full border border-gray-200 rounded-xl px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-[#1400FF]/30"
                     value={attrForm.lotId}
                     onChange={e => setAttrForm(f => ({ ...f, lotId: e.target.value }))}
                   >
@@ -970,7 +974,7 @@ const AdminDossiersPage = () => {
                 Annuler
               </button>
               <button onClick={handleSaveAttr} disabled={attrSaving || (!attrForm.programId && !attrForm.typologie_choisie)}
-                className="flex-1 bg-[#8B1A1A] hover:bg-[#a02020] text-white rounded-xl py-2.5 text-sm font-bold disabled:opacity-50 transition-colors">
+                className="flex-1 bg-[#1400FF] hover:bg-[#a02020] text-white rounded-xl py-2.5 text-sm font-bold disabled:opacity-50 transition-colors">
                 {attrSaving ? 'Enregistrement…' : 'Confirmer l\'attribution'}
               </button>
             </div>
@@ -982,8 +986,8 @@ const AdminDossiersPage = () => {
       {bulkMsgOpen && (
         <div className="fixed inset-0 z-[200] flex items-center justify-center bg-black/50 p-4"
              onClick={e => { if (e.target === e.currentTarget) setBulkMsgOpen(false); }}>
-          <div className="bg-white rounded-2xl p-6 w-full max-w-md space-y-4 shadow-2xl">
-            <h3 className="font-bold text-lg">Message groupé — {selectedIds.size} client(s)</h3>
+          <div role="dialog" aria-modal="true" aria-labelledby="bulk-msg-title" className="bg-white rounded-2xl p-6 w-full max-w-md space-y-4 shadow-2xl">
+            <h3 id="bulk-msg-title" className="font-bold text-lg">Message groupé — {selectedIds.size} client(s)</h3>
             <textarea
               className="w-full border border-input rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-primary resize-none"
               rows={4}
@@ -996,7 +1000,7 @@ const AdminDossiersPage = () => {
               <button
                 onClick={handleSendBulkMsg}
                 disabled={sendingBulk || !bulkMsg.trim()}
-                className="flex-1 bg-[#8B1A1A] text-white py-2 rounded-lg text-sm font-bold disabled:opacity-50 hover:bg-[#a02020] transition-colors"
+                className="flex-1 bg-[#1400FF] text-white py-2 rounded-lg text-sm font-bold disabled:opacity-50 hover:bg-[#a02020] transition-colors"
               >
                 {sendingBulk ? 'Envoi...' : `Envoyer à ${selectedIds.size} client(s)`}
               </button>

@@ -143,7 +143,7 @@ function buildSections(results, navigate, onClose) {
         primary: `${r.firstName ?? ''} ${r.lastName ?? ''}`.trim() || r.email,
         secondary: r.email || r.status || '',
         onSelect: () => {
-          navigate(`/superadmin/inscriptions/${r.id}`);
+          navigate(`/admin/inscriptions/${r.id}`);
           onClose();
         },
       })),
@@ -160,7 +160,7 @@ function buildSections(results, navigate, onClose) {
         primary: u.name || u.email,
         secondary: u.email || u.role || '',
         onSelect: () => {
-          navigate('/superadmin/utilisateurs');
+          navigate('/admin/utilisateurs');
           onClose();
         },
       })),
@@ -177,7 +177,7 @@ function buildSections(results, navigate, onClose) {
         primary: o.clientName || o.lotReference || o.id,
         secondary: o.programName || o.lotReference || '',
         onSelect: () => {
-          navigate(`/superadmin/commandes/${o.id}`);
+          navigate(`/admin/commandes/${o.id}`);
           onClose();
         },
       })),
@@ -194,7 +194,7 @@ function buildSections(results, navigate, onClose) {
         primary: b.numero_lot || b.id,
         secondary: b.typologie || b.program || '',
         onSelect: () => {
-          navigate('/superadmin/biens');
+          navigate('/admin/biens');
           onClose();
         },
       })),
@@ -437,7 +437,7 @@ function GlobalSearchModal({ onClose }) {
                       className={cn(
                         'flex items-center gap-3 w-full px-4 py-2.5 text-left transition-colors',
                         isActive
-                          ? 'bg-[#8B1A1A]/8 dark:bg-[#8B1A1A]/20'
+                          ? 'bg-[#1400FF]/8 dark:bg-[#1400FF]/20'
                           : 'hover:bg-zinc-100 dark:hover:bg-zinc-800'
                       )}
                     >
@@ -445,7 +445,7 @@ function GlobalSearchModal({ onClose }) {
                         className={cn(
                           'flex items-center justify-center w-8 h-8 rounded-lg shrink-0',
                           isActive
-                            ? 'bg-[#8B1A1A] text-white'
+                            ? 'bg-[#1400FF] text-white'
                             : 'bg-zinc-100 dark:bg-zinc-800 text-zinc-500'
                         )}
                       >

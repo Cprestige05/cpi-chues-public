@@ -182,14 +182,14 @@ const ClientParrainagePage = () => {
           </CardContent>
         </Card>
 
-        <Card className="border-border shadow-sm bg-[#8B1A1A] text-white">
+        <Card className="border-border shadow-sm bg-[#1400FF] text-white">
           <CardContent className="p-5 flex items-center gap-4">
             <div className="w-12 h-12 rounded-xl bg-white/10 flex items-center justify-center shrink-0">
-              <Trophy size={22} className="text-[#C8A96E]" />
+              <Trophy size={22} className="text-[#D38918]" />
             </div>
             <div>
               <p className="text-sm text-white/80">Commissions acquises</p>
-              <p className="text-xl font-bold text-[#C8A96E]">{loading ? '—' : totalPrimes.toLocaleString('fr-SN')} XOF</p>
+              <p className="text-xl font-bold text-[#D38918]">{loading ? '—' : totalPrimes.toLocaleString('fr-SN')} XOF</p>
             </div>
           </CardContent>
         </Card>
@@ -208,7 +208,7 @@ const ClientParrainagePage = () => {
             <CardContent className="space-y-6 relative z-10">
               <p className="text-foreground">
                 Faites découvrir CPI Immobilier à votre entourage. Pour chaque filleul qui <strong>valide son dossier</strong>, vous recevrez une prime exceptionnelle de{' '}
-                <span className="font-bold text-[#8B1A1A]">{primeConfig.toLocaleString('fr-SN')} XOF</span>.
+                <span className="font-bold text-[#1400FF]">{primeConfig.toLocaleString('fr-SN')} XOF</span>.
               </p>
 
               <div className="bg-muted p-4 rounded-xl border border-border flex items-center gap-3">
@@ -228,7 +228,7 @@ const ClientParrainagePage = () => {
                   <Share2 size={16} /> Partager le lien
                 </Button>
                 <div className="flex items-center gap-2 bg-muted/50 px-4 py-2 rounded-lg text-sm">
-                  <Star size={16} className="text-[#C8A96E]" />
+                  <Star size={16} className="text-[#D38918]" />
                   <span>Code : <strong>{referralCode}</strong></span>
                 </div>
               </div>
@@ -314,9 +314,9 @@ const ClientParrainagePage = () => {
         <div className="space-y-6">
           <Card className="border-border shadow-sm bg-primary text-primary-foreground">
             <CardContent className="p-6 text-center space-y-4">
-              <Trophy className="w-12 h-12 mx-auto text-[#C8A96E]" />
+              <Trophy className="w-12 h-12 mx-auto text-[#D38918]" />
               <h3 className="text-xl font-bold">Vos Primes</h3>
-              <div className="text-3xl font-extrabold pb-2 text-[#C8A96E]">
+              <div className="text-3xl font-extrabold pb-2 text-[#D38918]">
                 {loading ? '—' : totalPrimes.toLocaleString('fr-SN')}
                 <span className="text-lg ml-1">XOF</span>
               </div>

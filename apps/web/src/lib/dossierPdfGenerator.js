@@ -17,8 +17,8 @@ export async function generateDossierPDF(registration, client, order, documents)
 
   // Colors
   const colors = {
-    red: [139, 26, 26],      // #8B1A1A
-    gold: [200, 169, 110],   // #C8A96E
+    red: [139, 26, 26],      // #1400FF
+    gold: [200, 169, 110],   // #D38918
     green: [29, 158, 117],   // #1D9E75
     darkRed: [163, 45, 45],  // #A32D2D
     gray: [128, 128, 128],
@@ -145,7 +145,7 @@ export async function generateDossierPDF(registration, client, order, documents)
   doc.setFontSize(9);
   doc.setTextColor(...colors.darkGray);
   doc.setFont("helvetica", "italic");
-  doc.text('Pièces requises pour la demande de financement CBAO — Offre AM SA KER', margin, startY);
+  doc.text('Pièces requises pour la demande de financement bancaire — Offre AM SA KER', margin, startY);
   startY += 6;
 
   const requiredDocs = [
@@ -205,8 +205,8 @@ export async function generateDossierPDF(registration, client, order, documents)
   });
   startY = doc.lastAutoTable.finalY + 12;
 
-  // --- SECTION 4: CONDITIONS DE FINANCEMENT CBAO ---
-  startY = drawSectionTitle('CONDITIONS DE FINANCEMENT CBAO', startY);
+  // --- SECTION 4: CONDITIONS DE FINANCEMENT BANCAIRE ---
+  startY = drawSectionTitle('CONDITIONS DE FINANCEMENT BANCAIRE', startY);
 
   doc.setFontSize(9);
   doc.setTextColor(...colors.text);
@@ -238,7 +238,7 @@ export async function generateDossierPDF(registration, client, order, documents)
   doc.setFontSize(8);
   doc.setTextColor(...colors.gray);
   doc.setFont("helvetica", "italic");
-  const noteText = "Les mensualités et l'échéancier de remboursement sont gérés exclusivement par la CBAO. CPI Immobilier ne perçoit pas les remboursements bancaires.";
+  const noteText = "Les mensualités et l'échéancier de remboursement sont gérés directement par la banque partenaire. CPI Immobilier ne perçoit pas les remboursements bancaires.";
   const splitNote = doc.splitTextToSize(noteText, contentWidth);
   doc.text(splitNote, margin, startY);
 

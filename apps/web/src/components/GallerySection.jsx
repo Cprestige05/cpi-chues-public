@@ -17,6 +17,18 @@ const GallerySection = ({ images = IMAGES }) => {
     return () => { document.body.style.overflow = ''; };
   }, [lightboxOpen]);
 
+  // Accessibilité lightbox : Échap ferme, flèches naviguent
+  useEffect(() => {
+    if (!lightboxOpen) return;
+    const onKey = (e) => {
+      if (e.key === 'Escape') setLightboxOpen(false);
+      else if (e.key === 'ArrowRight') setCurrentIndex((p) => (p + 1) % images.length);
+      else if (e.key === 'ArrowLeft') setCurrentIndex((p) => (p - 1 + images.length) % images.length);
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [lightboxOpen, images.length]);
+
   const openLightbox = (index) => {
     setCurrentIndex(index);
     setLightboxOpen(true);
@@ -53,24 +65,28 @@ const GallerySection = ({ images = IMAGES }) => {
         {/* Masonry Grid */}
         <div className="grid grid-cols-1 md:grid-cols-4 gap-4 h-[600px]">
           {/* Large Image */}
-          <div 
-            className="md:col-span-2 md:row-span-2 rounded-2xl overflow-hidden cursor-pointer group relative"
+          <button
+            type="button"
+            aria-label="Agrandir la vue principale du site"
+            className="md:col-span-2 md:row-span-2 rounded-2xl overflow-hidden cursor-pointer group relative focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
             onClick={() => openLightbox(0)}
           >
-            <img 
-              src={images[0]} 
-              alt="Vue principale du site" 
+            <img
+              src={images[0]}
+              alt="Vue principale du site"
               className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
               loading="lazy"
             />
             <div className="absolute inset-0 bg-black/20 opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
-          </div>
+          </button>
 
           {/* Small Images */}
           {images.slice(1, 5).map((img, idx) => (
-            <div 
-              key={idx} 
-              className="hidden md:block rounded-2xl overflow-hidden cursor-pointer group relative"
+            <button
+              type="button"
+              key={idx}
+              aria-label={`Agrandir la vue du site ${idx + 2}`}
+              className="hidden md:block rounded-2xl overflow-hidden cursor-pointer group relative focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
               onClick={() => openLightbox(idx + 1)}
             >
               <img 
@@ -80,22 +96,24 @@ const GallerySection = ({ images = IMAGES }) => {
                 loading="lazy"
               />
               <div className="absolute inset-0 bg-black/20 opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
-            </div>
+            </button>
           ))}
         </div>
       </div>
 
       {/* Lightbox */}
       {lightboxOpen && (
-        <div className="fixed inset-0 z-[100] bg-black/95 flex items-center justify-center backdrop-blur-sm" onClick={closeLightbox}>
-          <button 
+        <div role="dialog" aria-modal="true" aria-label="Galerie photo" className="fixed inset-0 z-[100] bg-black/95 flex items-center justify-center backdrop-blur-sm" onClick={closeLightbox}>
+          <button
+            type="button" aria-label="Fermer"
             className="absolute top-6 right-6 text-white/70 hover:text-white p-2 bg-black/50 rounded-full transition-colors"
             onClick={closeLightbox}
           >
             <X size={32} />
           </button>
-          
-          <button 
+
+          <button
+            type="button" aria-label="Image précédente"
             className="absolute left-6 top-1/2 -translate-y-1/2 text-white/70 hover:text-white p-4 bg-black/50 rounded-full transition-colors"
             onClick={prevImage}
           >
@@ -109,7 +127,8 @@ const GallerySection = ({ images = IMAGES }) => {
             onClick={(e) => e.stopPropagation()}
           />
 
-          <button 
+          <button
+            type="button" aria-label="Image suivante"
             className="absolute right-6 top-1/2 -translate-y-1/2 text-white/70 hover:text-white p-4 bg-black/50 rounded-full transition-colors"
             onClick={nextImage}
           >

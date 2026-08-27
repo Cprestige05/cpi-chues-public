@@ -17,8 +17,8 @@ import { TrendingUp, TrendingDown, Minus } from 'lucide-react';
  *  compact     – smaller variant
  */
 const PALETTES = {
-  red:     { bg: 'bg-[#8B1A1A]/8',    icon: 'bg-[#8B1A1A]/12 text-[#8B1A1A]',  ring: 'ring-[#8B1A1A]/15' },
-  gold:    { bg: 'bg-[#C8A96E]/10',   icon: 'bg-[#C8A96E]/18 text-[#7A5820]',  ring: 'ring-[#C8A96E]/20' },
+  red:     { bg: 'bg-primary/8',    icon: 'bg-primary/12 text-primary',  ring: 'ring-primary/15' },
+  gold:    { bg: 'bg-secondary/10',   icon: 'bg-secondary/18 text-[#7A5820]',  ring: 'ring-secondary/20' },
   green:   { bg: 'bg-emerald-50',     icon: 'bg-emerald-100 text-emerald-700',  ring: 'ring-emerald-100' },
   blue:    { bg: 'bg-blue-50',        icon: 'bg-blue-100 text-blue-700',        ring: 'ring-blue-100' },
   indigo:  { bg: 'bg-indigo-50',      icon: 'bg-indigo-100 text-indigo-700',    ring: 'ring-indigo-100' },

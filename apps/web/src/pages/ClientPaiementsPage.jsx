@@ -1,5 +1,6 @@
 
 import React, { useState, useEffect, useCallback } from 'react';
+import { formatXOF } from '@/lib/utils';
 import { Helmet } from 'react-helmet';
 import { Link } from 'react-router-dom';
 import {
@@ -14,8 +15,7 @@ import { useAuth } from '@/contexts/AuthContext.jsx';
 import jsPDF from 'jspdf';
 import 'jspdf-autotable';
 
-const formatCurrency = (amount) =>
-  new Intl.NumberFormat('fr-SN', { style: 'currency', currency: 'XOF', maximumFractionDigits: 0 }).format(amount || 0);
+const formatCurrency = formatXOF;
 
 const formatDate = (d) => d ? new Date(d).toLocaleDateString('fr-FR') : '-';
 
@@ -198,7 +198,7 @@ const ClientPaiementsPage = () => {
             <CreditCard className="text-muted-foreground opacity-30 mb-4" size={48} />
             <p className="font-semibold text-foreground mb-2">Aucune commande active</p>
             <p className="text-muted-foreground text-sm max-w-sm">
-              Vos informations de paiement s'afficheront ici une fois votre commande validée et votre crédit accordé par la CBAO.
+              Vos informations de paiement s'afficheront ici une fois votre commande validée et votre crédit accordé par votre banque partenaire.
             </p>
           </CardContent>
         </Card>
@@ -235,7 +235,7 @@ const ClientPaiementsPage = () => {
             </p>
             <p className="text-sm text-red-700 mt-0.5">
               Montant total en souffrance : <strong>{formatCurrency(overdueTotal)}</strong>
-              {' '}— Régularisez votre situation auprès de la CBAO dès que possible pour éviter des pénalités.
+              {' '}— Régularisez votre situation auprès de votre banque partenaire dès que possible pour éviter des pénalités.
             </p>
           </div>
         </div>
@@ -244,7 +244,7 @@ const ClientPaiementsPage = () => {
       <div className="flex items-center justify-between">
         <div>
           <h1 className="text-3xl font-bold tracking-tight text-foreground">Mes Paiements</h1>
-          <p className="text-muted-foreground mt-1">Suivi de vos remboursements CBAO</p>
+          <p className="text-muted-foreground mt-1">Suivi de vos remboursements</p>
         </div>
         <Button variant="ghost" size="icon" onClick={load}>
           <RefreshCw size={16} />

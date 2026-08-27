@@ -12,8 +12,8 @@ import {
   ArrowLeft, BookOpen, MessageSquare, Shield
 } from 'lucide-react';
 
-const BRAND_RED = '#8B1A1A';
-const BRAND_GOLD = '#C8A96E';
+const BRAND_RED = '#1400FF';
+const BRAND_GOLD = '#D38918';
 
 const sections = [
   { id: 'bienvenue', label: 'Bienvenue & Démarrage', icon: Home },
@@ -208,7 +208,7 @@ export default function GuideClientPage() {
         </aside>
 
         {/* Main Content */}
-        <main className="flex-1 space-y-12 min-w-0">
+        <main id="main-content" tabIndex={-1} className="flex-1 space-y-12 min-w-0">
 
           {/* Section 1: Bienvenue */}
           <motion.section id="bienvenue" initial="hidden" whileInView="visible" viewport={{ once: true }} variants={fadeUp}>

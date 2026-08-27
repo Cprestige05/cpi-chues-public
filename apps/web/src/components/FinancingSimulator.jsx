@@ -142,7 +142,7 @@ const FinancingSimulator = () => {
           <div className="p-3 bg-blue-50 rounded-xl text-blue-600">
             <Calculator size={24} />
           </div>
-          <h3 className="text-2xl font-bold text-slate-900">Simulateur CBAO</h3>
+          <h3 className="text-2xl font-bold text-slate-900">Simulateur de financement</h3>
         </div>
 
         <div className="space-y-4">
@@ -169,7 +169,7 @@ const FinancingSimulator = () => {
           <div className="space-y-2">
             <label className="text-sm font-bold text-slate-900">Taux d'intérêt</label>
             <div className="h-12 px-4 flex items-center bg-slate-100 rounded-xl text-slate-500 font-medium cursor-not-allowed opacity-70">
-              Taux préférentiel CBAO
+              Taux préférentiel partenaire
             </div>
           </div>
           <div className="space-y-2">
@@ -207,15 +207,15 @@ const FinancingSimulator = () => {
       </div>
 
       {/* Right: Results */}
-      <div className="bg-[#8B1A1A] text-white p-8 lg:p-10 lg:w-2/5 flex flex-col justify-between">
+      <div className="bg-[#1400FF] text-white p-8 lg:p-10 lg:w-2/5 flex flex-col justify-between">
         <div>
           <h3 className="text-xl font-bold mb-8 opacity-90">Résultats de la simulation</h3>
 
           <div className="space-y-8">
             <div className="p-6 bg-white/10 rounded-xl border border-white/20">
-              <p className="text-sm font-medium opacity-90 mb-2 uppercase tracking-wider">Mensualité indicative CBAO</p>
+              <p className="text-sm font-medium opacity-90 mb-2 uppercase tracking-wider">Mensualité indicative</p>
               <p className="text-4xl font-bold text-white">{formatCurrency(pricing[typologie].mensualite)}</p>
-              <p className="text-xs text-white/70 italic mt-2">Vos remboursements sont gérés directement par la banque CBAO — pas par CPI.</p>
+              <p className="text-xs text-white/70 italic mt-2">Vos remboursements sont gérés directement par la banque partenaire — pas par CPI.</p>
               <p className="text-sm opacity-80 mt-2 font-medium">Pour {pricing[typologie].label}</p>
             </div>
 
@@ -234,11 +234,11 @@ const FinancingSimulator = () => {
         <div className="mt-10 pt-8 border-t border-white/20">
           <p className="text-xs opacity-80 mb-6 leading-relaxed flex gap-2">
             <Info size={16} className="shrink-0" />
-            Simulation purement indicative. L'éligibilité réelle et les conditions définitives seront fixées par la CBAO.
+            Simulation purement indicative. L'éligibilité réelle et les conditions définitives seront fixées par la banque partenaire.
           </p>
           <Button
             onClick={handleStartRegistration}
-            className="w-full bg-[#C8A96E] text-white hover:bg-[#b0935d] h-12 text-base font-bold gap-2 shadow-lg transition-all"
+            className="w-full bg-[#D38918] text-white hover:bg-[#b0935d] h-12 text-base font-bold gap-2 shadow-lg transition-all"
           >
             Commencer mon inscription <ArrowRight size={18} />
           </Button>

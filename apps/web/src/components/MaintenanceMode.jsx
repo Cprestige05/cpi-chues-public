@@ -5,9 +5,9 @@ import pb from '@/lib/pocketbaseClient.js';
 
 const BYPASS_PATHS = ['/connexion', '/forgot-password', '/reset-password'];
 
-const BURGUNDY = '#8B1A1A';
-const GOLD     = '#C8A96E';
-const DARK     = '#1C0A10';
+const BURGUNDY = '#1400FF';
+const GOLD     = '#D38918';
+const DARK     = '#150E3D';
 
 // Mettre à false pour lancer le site officiellement
 const COMING_SOON = false;
@@ -69,10 +69,10 @@ export default function MaintenanceMode({ children }) {
   const { pathname } = useLocation();
   const isBypassPath = BYPASS_PATHS.some(p => pathname.startsWith(p));
 
-  const isSuperAdmin = () => {
+  const canBypassMaintenance = () => {
     try {
       const model = pb.authStore.model;
-      return model?.role === 'superadmin' || model?.isSuperAdmin === true;
+      return model?.role === 'admin';
     } catch {
       return false;
     }
@@ -100,12 +100,12 @@ export default function MaintenanceMode({ children }) {
   if (loading) {
     return (
       <div className="min-h-screen flex items-center justify-center bg-white">
-        <div className="w-8 h-8 rounded-full border-4 border-[#C8A96E] border-t-transparent animate-spin" />
+        <div className="w-8 h-8 rounded-full border-4 border-[#D38918] border-t-transparent animate-spin" />
       </div>
     );
   }
 
-  if ((COMING_SOON || isMaintenance) && !isSuperAdmin() && !isBypassPath) {
+  if ((COMING_SOON || isMaintenance) && !canBypassMaintenance() && !isBypassPath) {
     return <MaintenanceScreen />;
   }
 
@@ -133,7 +133,7 @@ function MaintenanceScreen() {
             <div style={{
               width: 56, height: 56, borderRadius: '50%',
               background: '#fff',
-              border: `2px solid rgba(200,169,110,0.4)`,
+              border: `2px solid rgba(211,137,24,0.4)`,
               display: 'flex', alignItems: 'center', justifyContent: 'center',
               overflow: 'hidden', flexShrink: 0,
             }}>
@@ -147,7 +147,7 @@ function MaintenanceScreen() {
               <p style={{ color: GOLD, fontFamily: "'Cormorant Garamond', Georgia, serif", fontSize: '1.6rem', fontWeight: 700, lineHeight: 1, letterSpacing: '0.04em' }}>
                 CPI - CHUES
               </p>
-              <p style={{ color: 'rgba(200,169,110,0.55)', fontSize: '0.65rem', letterSpacing: '0.22em', textTransform: 'uppercase', marginTop: 2 }}>
+              <p style={{ color: 'rgba(211,137,24,0.55)', fontSize: '0.65rem', letterSpacing: '0.22em', textTransform: 'uppercase', marginTop: 2 }}>
                 Pour les enseignants du Sénégal
               </p>
             </div>
@@ -157,7 +157,7 @@ function MaintenanceScreen() {
         {/* Badge */}
         <div
           className="flex items-center gap-2 px-4 py-1.5 rounded-full mb-8"
-          style={{ border: `1px solid rgba(200,169,110,0.35)`, background: 'rgba(200,169,110,0.08)' }}
+          style={{ border: `1px solid rgba(211,137,24,0.35)`, background: 'rgba(211,137,24,0.08)' }}
         >
           <Clock size={13} style={{ color: GOLD }} />
           <span style={{ color: GOLD, fontSize: '0.72rem', letterSpacing: '0.15em', textTransform: 'uppercase', fontWeight: 600 }}>
@@ -196,7 +196,7 @@ function MaintenanceScreen() {
             fontSize: '0.95rem',
             letterSpacing: '0.02em',
             textDecoration: 'none',
-            boxShadow: `0 4px 22px rgba(139,26,26,0.45)`,
+            boxShadow: `0 4px 22px rgba(20,0,255,0.45)`,
           }}
           onMouseEnter={e => { e.currentTarget.style.background = '#a31f1f'; e.currentTarget.style.transform = 'translateY(-2px)'; }}
           onMouseLeave={e => { e.currentTarget.style.background = BURGUNDY; e.currentTarget.style.transform = 'translateY(0)'; }}
@@ -208,7 +208,7 @@ function MaintenanceScreen() {
         {/* Contact section */}
         <div
           className="w-full max-w-xl rounded-2xl px-6 py-7"
-          style={{ border: `1px solid rgba(200,169,110,0.18)`, background: 'rgba(255,255,255,0.04)' }}
+          style={{ border: `1px solid rgba(211,137,24,0.18)`, background: 'rgba(255,255,255,0.04)' }}
         >
           <p
             className="text-center mb-5"

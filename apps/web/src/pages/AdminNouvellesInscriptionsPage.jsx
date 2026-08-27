@@ -4,7 +4,6 @@ import { Helmet } from 'react-helmet';
 import { Link, useNavigate } from 'react-router-dom';
 import { ArrowLeft, Users, Search } from 'lucide-react';
 import pb from '@/lib/pocketbaseClient.js';
-import { useAuth } from '@/contexts/AuthContext.jsx';
 import { format } from 'date-fns';
 import { fr } from 'date-fns/locale';
 
@@ -16,8 +15,6 @@ import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@
 
 const AdminNouvellesInscriptionsPage = () => {
   const navigate = useNavigate();
-  const { currentUser } = useAuth();
-  const isSuperAdmin = currentUser?.role === 'superadmin';
   const [dossiers, setDossiers] = useState([]);
   const [loading, setLoading] = useState(true);
   const [search, setSearch] = useState('');
@@ -113,7 +110,7 @@ const AdminNouvellesInscriptionsPage = () => {
                     <TableCell className="text-muted-foreground">{format(new Date(dossier.created), 'dd/MM/yyyy HH:mm', { locale: fr })}</TableCell>
                     <TableCell>
                       <Button asChild size="sm" variant="outline">
-                        <Link to={isSuperAdmin ? `/superadmin/inscriptions/${dossier.id}` : `/admin/inscriptions/${dossier.id}`}>Ouvrir</Link>
+                        <Link to={`/admin/inscriptions/${dossier.id}`}>Ouvrir</Link>
                       </Button>
                     </TableCell>
                   </TableRow>

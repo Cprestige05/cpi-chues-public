@@ -1,5 +1,6 @@
 
 import React, { useState, useEffect } from 'react';
+import { formatXOF } from '@/lib/utils';
 import { Helmet } from 'react-helmet';
 import { useOutletContext, Link } from 'react-router-dom';
 import pb from '@/lib/pocketbaseClient.js';
@@ -50,7 +51,7 @@ const ClientCommandePage = () => {
     fetchOrder();
   }, [registrationId]);
 
-  const formatCurrency = (val) => new Intl.NumberFormat('fr-FR', { style: 'currency', currency: 'XOF' }).format(val || 0);
+  const formatCurrency = formatXOF;
 
   if (error) {
     return (

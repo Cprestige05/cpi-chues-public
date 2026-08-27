@@ -6,9 +6,10 @@
  */
 import PocketBase from 'pocketbase';
 
-const PB_URL = 'https://cpi-chues.com/hcgi/platform';
-const EMAIL  = 'admin@cprestige-immobilier.com';
-const PASS   = 'CPI.Admin2026!';
+const PB_URL = process.env.PB_URL || 'https://cpi-chues.com/hcgi/platform';
+const EMAIL  = process.env.PB_EMAIL;
+const PASS   = process.env.PB_PASS;
+if (!EMAIL || !PASS) { console.error('❌ Définir PB_EMAIL et PB_PASS dans l\'environnement.'); process.exit(1); }
 
 // Sections dont le title était '' → on utilise un libellé descriptif
 // Le contenu visible sur le site est toujours dans description (lu par cmsd())

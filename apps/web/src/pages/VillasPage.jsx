@@ -11,7 +11,7 @@ import Header from '@/components/Header.jsx';
 import Footer from '@/components/Footer.jsx';
 import WhatsAppButton from '@/components/WhatsAppButton.jsx';
 import pb from '@/lib/pocketbaseClient.js';
-import { fadeUp, stagger, BURGUNDY, GOLD, DARK, CREAM, HERO_OVERLAY } from '@/lib/motion.js';
+import { fadeUp, stagger, BURGUNDY, GOLD, GOLD_DARK, DARK, CREAM, HERO_OVERLAY } from '@/lib/motion.js';
 
 /* ── Reveal ────────────────────────────────────────────────────────────── */
 const Reveal = ({ children, className = '', delay = 0 }) => {
@@ -33,7 +33,7 @@ const VILLAS = [
     pageKey: 'villa_F3',
     label: 'Villa F3',
     tag: 'Entrée de gamme',
-    tagColor: '#6366f1',
+    tagColor: BURGUNDY,
     rooms: '2 chambres',
     surface: '85 m²',
     level: 'Rez-de-chaussée',
@@ -62,7 +62,7 @@ const VILLAS = [
     pageKey: 'villa_F4_R1',
     label: 'Villa F4 R+1',
     tag: 'Premium',
-    tagColor: '#92400e',
+    tagColor: BURGUNDY,
     rooms: '3 ch. + bureau',
     surface: '130 m²',
     level: 'Duplex — 2 niveaux',
@@ -75,7 +75,7 @@ const VILLAS = [
 const INCLUDED = [
   { icon: ShieldCheck, label: 'Titre foncier',      desc: 'Propriété garantie par acte notarié' },
   { icon: Building2,   label: 'Clé en main',        desc: 'Livraison complète prête à habiter' },
-  { icon: Banknote,    label: 'Financement CBAO',   desc: 'Accompagnement bancaire personnalisé' },
+  { icon: Banknote,    label: 'Financement bancaire',   desc: 'Accompagnement bancaire personnalisé' },
   { icon: MapPin,      label: 'Sites balisés',      desc: 'Zones urbanisées avec voirie' },
   { icon: Layers,      label: 'Viabilisé',          desc: 'Eau, électricité, assainissement' },
   { icon: Star,        label: 'Garantie',           desc: 'Suivi construction par CPI' },
@@ -108,7 +108,7 @@ const VillaCard = ({ villa, prix, index, dyn = {} }) => {
           transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
           className="bg-white rounded-3xl overflow-hidden shadow-lg h-full flex flex-col"
           style={{
-            border: villa.featured ? `2px solid ${BURGUNDY}` : '1px solid #E8DDD0',
+            border: villa.featured ? `2px solid ${BURGUNDY}` : '1px solid #E2E6F0',
             boxShadow: villa.featured ? `0 8px 40px ${BURGUNDY}20` : undefined,
           }}>
 
@@ -132,7 +132,7 @@ const VillaCard = ({ villa, prix, index, dyn = {} }) => {
                 <Home size={48} style={{ color:`${villa.tagColor}40` }}/>
               </div>
             )}
-            <div className="absolute inset-0" style={{ background:'linear-gradient(to top,rgba(28,10,16,0.75) 0%,transparent 55%)' }}/>
+            <div className="absolute inset-0" style={{ background:'linear-gradient(to top,rgba(21,14,61,0.75) 0%,transparent 55%)' }}/>
             {/* Tag badge */}
             <div className="absolute top-4 left-4">
               <span className="px-3 py-1.5 rounded-xl text-xs font-bold text-white shadow-md"
@@ -198,9 +198,9 @@ const VillaCard = ({ villa, prix, index, dyn = {} }) => {
 /* ── Static décaissements fallback (4 tranches) ──────────────────────── */
 const DECAISSEMENTS_FALLBACK = [
   { pct: '35%', label: '1ᵉʳ versement', desc: "À la signature du contrat et au démarrage du chantier — avance de démarrage", color: BURGUNDY },
-  { pct: '30%', label: '2ᵉ versement',  desc: "Élévation des murs, poteaux, dalle et toiture — mise hors d'eau", color: GOLD },
-  { pct: '30%', label: '3ᵉ versement',  desc: "Seconde œuvre : menuiseries, plomberie, électricité et carrelage", color: '#1A3A5C' },
-  { pct: '5%',  label: '4ᵉ versement',  desc: "À la remise des clés et réception définitive du logement", color: '#166534' },
+  { pct: '30%', label: '2ᵉ versement',  desc: "Élévation des murs, poteaux, dalle et toiture — mise hors d'eau", color: BURGUNDY },
+  { pct: '30%', label: '3ᵉ versement',  desc: "Seconde œuvre : menuiseries, plomberie, électricité et carrelage", color: BURGUNDY },
+  { pct: '5%',  label: '4ᵉ versement',  desc: "À la remise des clés et réception définitive du logement", color: BURGUNDY },
 ];
 
 /* ════════════════════════════════════════════════════════════════════════ */
@@ -255,8 +255,8 @@ export default function VillasPage() {
     <>
       <Helmet>
         <title>Villas enseignants Thiès — F3, F4, F4 R+1 | CPI</title>
-        <meta name="description" content="Villas enseignants à Thiès — F3 dès 29,7M, F4 dès 35,4M, F4 R+1 dès 48,2M FCFA. Clé en main, titre foncier individuel, financement CBAO 25 ans." />
-        <meta name="keywords" content="villa à vendre Thiès, villa enseignant Sénégal, villa clé en main Ngolfagnick, villa F3 Thiès, villa F4 Thiès, villa F4 R+1 Thiès, maison enseignant Sénégal, logement enseignant Dakar, logement enseignant Saint-Louis, logement enseignant Ziguinchor, achat villa fonctionnaire Sénégal, programme CHUES villa, titre foncier villa Sénégal, financement CBAO villa, villa programme Ngolfagnick" />
+        <meta name="description" content="Villas enseignants à Thiès — F3 dès 29,7M, F4 dès 35,4M, F4 R+1 dès 48,2M FCFA. Clé en main, titre foncier individuel, financement bancaire 25 ans." />
+        <meta name="keywords" content="villa à vendre Thiès, villa enseignant Sénégal, villa clé en main Ngolfagnick, villa F3 Thiès, villa F4 Thiès, villa F4 R+1 Thiès, maison enseignant Sénégal, logement enseignant Dakar, logement enseignant Saint-Louis, logement enseignant Ziguinchor, achat villa fonctionnaire Sénégal, programme CHUES villa, titre foncier villa Sénégal, financement bancaire villa, villa programme Ngolfagnick" />
         <link rel="canonical" href="https://cpi-chues.com/villas" />
         <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
         <meta property="og:type" content="website" />
@@ -271,7 +271,7 @@ export default function VillasPage() {
         <meta property="og:locale" content="fr_SN" />
         <meta name="twitter:card" content="summary_large_image" />
         <meta name="twitter:title" content="Villas pour enseignants — CPI CHUES Thiès Sénégal" />
-        <meta name="twitter:description" content="F3 85m², F4 110m², F4 R+1 130m² clé en main à Thiès. Financement CBAO, titre foncier individuel." />
+        <meta name="twitter:description" content="F3 85m², F4 110m², F4 R+1 130m² clé en main à Thiès. Financement bancaire, titre foncier individuel." />
         <meta name="twitter:image" content="https://res.cloudinary.com/dhh5g4a2h/image/upload/f_auto,q_auto/v1776947849/Famille_africaine_devant_leur_maison_moderne_xobzb4.png" />
         <script type="application/ld+json">{JSON.stringify({
           '@context': 'https://schema.org',
@@ -335,8 +335,8 @@ export default function VillasPage() {
           mainEntity: [
             { '@type': 'Question', name: 'Quel est le prix des villas pour enseignants à Thiès ?',
               acceptedAnswer: { '@type': 'Answer', text: 'Les villas CPI CHUES démarrent à 29 700 000 FCFA pour la Villa F3 (85 m²), 35 400 000 FCFA pour la Villa F4 RDC (110 m²) et 48 200 000 FCFA pour la Villa F4 R+1 (130 m²). Chaque villa est livrée clé en main avec titre foncier individuel.' }},
-            { '@type': 'Question', name: 'Comment financer une villa enseignant avec la CBAO ?',
-              acceptedAnswer: { '@type': 'Answer', text: "La CBAO propose l'offre AM SA KER : crédit immobilier à taux préférentiel avec prélèvement direct sur salaire, jusqu'à 25 ans. Un apport de 500 000 FCFA suffit pour réserver. Les enseignants membres CHUES sont prioritaires." }},
+            { '@type': 'Question', name: 'Comment financer une villa enseignant avec la banque partenaire ?',
+              acceptedAnswer: { '@type': 'Answer', text: "La banque partenaire propose l'offre AM SA KER : crédit immobilier à taux préférentiel avec prélèvement direct sur salaire, jusqu'à 25 ans. Un apport de 500 000 FCFA suffit pour réserver. Les enseignants membres CHUES sont prioritaires." }},
             { '@type': 'Question', name: 'Les villas sont-elles prêtes à habiter à la livraison ?',
               acceptedAnswer: { '@type': 'Answer', text: "Oui, toutes les villas CPI sont livrées clé en main : carrelage, peinture, menuiseries, sanitaires, branchements eau et électricité, clôture et portail. Aucun travaux à prévoir." }},
           ],
@@ -355,7 +355,7 @@ export default function VillasPage() {
       <Header />
       <WhatsAppButton />
 
-      <main style={{ background: CREAM }}>
+      <main id="main-content" tabIndex={-1} style={{ background: CREAM }}>
 
         {/* ── Hero ──────────────────────────────────────────────────────── */}
         <section ref={heroRef} className="relative min-h-[80vh] flex items-center overflow-hidden" style={{ background: DARK }}>
@@ -371,7 +371,7 @@ export default function VillasPage() {
 
           {/* Gold dot grid */}
           <div className="absolute inset-0 opacity-[0.04]"
-            style={{ backgroundImage: 'radial-gradient(#C8A96E 1px, transparent 1px)', backgroundSize: '28px 28px' }} />
+            style={{ backgroundImage: 'radial-gradient(#D38918 1px, transparent 1px)', backgroundSize: '28px 28px' }} />
 
           <div className="relative max-w-7xl mx-auto px-5 sm:px-8 py-32 w-full">
             <motion.div variants={stagger} initial="hidden" animate="visible" className="max-w-3xl">
@@ -388,21 +388,21 @@ export default function VillasPage() {
               </motion.h1>
 
               <motion.p variants={fadeUp} className="text-white/60 text-lg max-w-xl leading-relaxed mb-10">
-                F3, F4 RDC ou F4 R+1 — choisissez la villa adaptée à votre famille avec un financement CBAO à taux préférentiel sur 25 ans.
+                F3, F4 RDC ou F4 R+1 — choisissez la villa adaptée à votre famille avec un financement bancaire à taux préférentiel sur 25 ans.
               </motion.p>
 
               {/* KPIs */}
               <motion.div variants={fadeUp} className="flex flex-wrap gap-3">
                 {[
                   { label: 'Types de villas', value: '3' },
-                  { label: 'Financement CBAO', value: 'Préférentiel' },
+                  { label: 'Financement bancaire', value: 'Préférentiel' },
                   { label: 'Durée max', value: '25 ans' },
                   { label: 'Clé en main', value: '100%' },
                 ].map(({ label, value }) => (
                   <div key={label} className="px-5 py-3 rounded-xl text-center"
                     style={{ background: 'rgba(255,255,255,0.06)', border: '1px solid rgba(255,255,255,0.1)' }}>
                     <p className="text-xl font-bold text-white">{value}</p>
-                    <p className="text-[10px] text-white/40 uppercase tracking-wider mt-0.5">{label}</p>
+                    <p className="text-[10px] text-white/70 uppercase tracking-wider mt-0.5">{label}</p>
                   </div>
                 ))}
               </motion.div>
@@ -412,8 +412,8 @@ export default function VillasPage() {
           {/* Scroll cue */}
           <motion.div animate={{ y: [0, 8, 0] }} transition={{ repeat: Infinity, duration: 2 }}
             className="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-1">
-            <span className="text-white/30 text-xs">Choisir ma villa</span>
-            <ChevronDown size={16} className="text-white/30" />
+            <span className="text-white/60 text-xs">Choisir ma villa</span>
+            <ChevronDown size={16} className="text-white/60" />
           </motion.div>
         </section>
 
@@ -472,7 +472,7 @@ export default function VillasPage() {
           <div className="max-w-6xl mx-auto">
             <Reveal className="text-center mb-12">
               <span className="inline-block px-4 py-1.5 rounded-full text-xs font-bold uppercase tracking-widest mb-4"
-                style={{ background: `${GOLD}20`, color: '#7A5C20' }}>
+                style={{ background: `${GOLD}20`, color: GOLD_DARK }}>
                 Inclus dans chaque villa
               </span>
               <h2 className="text-2xl sm:text-3xl font-bold" style={{ color: DARK }}>
@@ -504,13 +504,13 @@ export default function VillasPage() {
             <Reveal className="text-center mb-12">
               <span className="inline-block px-4 py-1.5 rounded-full text-xs font-bold uppercase tracking-widest mb-4"
                 style={{ background: `${GOLD}20`, color: GOLD }}>
-                Financement CBAO
+                Financement bancaire
               </span>
               <h2 className="text-2xl sm:text-3xl font-bold text-white mb-3">
                 Plan de décaissements
               </h2>
               <p className="text-white/50 text-sm max-w-lg mx-auto">
-                Pour les villas, la CBAO vire les fonds en 4 tranches directement à CPI Immobilier selon l'avancement du chantier.
+                Pour les villas, la banque partenaire vire les fonds en 4 tranches directement à CPI Immobilier selon l'avancement du chantier.
               </p>
             </Reveal>
 
@@ -547,10 +547,10 @@ export default function VillasPage() {
                   style={{ background: '#E2231A' }}>CBAO</div>
                 <div>
                   <p className="font-bold mb-2 text-lg" style={{ color: DARK }}>
-                    Financement exclusif CBAO Attijariwafa Bank
+                    Financement par nos banques partenaires
                   </p>
                   <p className="text-sm text-gray-600 leading-relaxed mb-3">
-                    Programme réservé aux membres CHUES et au personnel de l'Éducation. Taux préférentiel négocié, durée jusqu'à <strong>25 ans</strong>, sans apport obligatoire. La CBAO libère les fonds en 4 tranches selon l'avancement certifié du chantier.
+                    Programme réservé aux membres CHUES et au personnel de l'Éducation. Taux préférentiel négocié, durée jusqu'à <strong>25 ans</strong>, sans apport obligatoire. La banque partenaire libère les fonds en 4 tranches selon l'avancement certifié du chantier.
                   </p>
                   <Link to="/financement" className="inline-flex items-center gap-1.5 text-sm font-bold hover:underline" style={{ color: BURGUNDY }}>
                     En savoir plus sur le financement <ArrowRight size={14} />

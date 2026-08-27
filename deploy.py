@@ -3,10 +3,11 @@
 import os, sys, paramiko, stat
 from pathlib import Path
 
-HOST = '72.61.198.237'
+HOST = os.environ.get('CPI_VPS_HOST', '72.61.198.237')
 PORT = 22
-USER = 'root'
-PASSWORD = 'CPIdeploy2026-ok'
+USER = os.environ.get('CPI_VPS_USER', 'root')
+PASSWORD = os.environ.get('CPI_VPS_PASSWORD')
+if not PASSWORD: sys.exit('❌ Définir CPI_VPS_PASSWORD dans l\'environnement.')
 LOCAL_DIR = Path(__file__).parent / 'dist' / 'apps' / 'web'
 REMOTE_DIR = '/var/www/cpi'
 

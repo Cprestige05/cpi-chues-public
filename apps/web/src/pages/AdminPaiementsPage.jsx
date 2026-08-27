@@ -1,6 +1,7 @@
 
 import React, { useState, useEffect, useCallback } from 'react';
 import { Helmet } from 'react-helmet';
+import { formatXOF } from '@/lib/utils';
 import {
   CreditCard, Search, Plus, Download, Loader2, Edit2, Trash2,
   CheckCircle2, Clock, XCircle, TrendingUp, RefreshCw, FileSpreadsheet
@@ -43,8 +44,7 @@ const emptyForm = {
   notes: '',
 };
 
-const formatCurrency = (amount) =>
-  new Intl.NumberFormat('fr-SN', { style: 'currency', currency: 'XOF', maximumFractionDigits: 0 }).format(amount || 0);
+const formatCurrency = formatXOF;
 
 const formatDate = (dateStr) => {
   if (!dateStr) return '-';

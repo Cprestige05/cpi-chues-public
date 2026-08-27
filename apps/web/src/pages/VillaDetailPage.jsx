@@ -4,6 +4,7 @@
  * avancement chantier, témoignages, documents, visite virtuelle + full dynamic.
  */
 import React, { useEffect, useState, useRef } from 'react';
+import { formatXOF } from '@/lib/utils';
 import { Helmet } from 'react-helmet';
 import { useParams, Link, useNavigate } from 'react-router-dom';
 import { motion, AnimatePresence, useInView } from 'framer-motion';
@@ -22,7 +23,7 @@ import Footer from '@/components/Footer.jsx';
 import WhatsAppButton from '@/components/WhatsAppButton.jsx';
 import pb from '@/lib/pocketbaseClient.js';
 import { trackEvent } from '@/lib/analytics.js';
-import { fadeUp, stagger, BURGUNDY, GOLD, DARK, CREAM } from '@/lib/motion.js';
+import { fadeUp, stagger, BURGUNDY, GOLD, GOLD_DARK, DARK, CREAM } from '@/lib/motion.js';
 
 /* ── Slug mapping ──────────────────────────────────────────────────────── */
 const SLUG_TO_TYPO = { f3: 'F3', f4: 'F4', 'f4-r1': 'F4_R1' };
@@ -77,7 +78,7 @@ const SHARED_TEMOIGNAGES = [
   {
     nom:      'Aminata Sow',
     fonction: 'Professeure — École primaire de Thiès',
-    texte:    "La CBAO a traité mon dossier rapidement. La villa correspond exactement à la maquette présentée. Très satisfaite du programme CPI.",
+    texte:    "La banque partenaire a traité mon dossier rapidement. La villa correspond exactement à la maquette présentée. Très satisfaite du programme CPI.",
     photo:    '',
   },
 ];
@@ -88,7 +89,7 @@ const STATIC = {
     label:     'Villa F3',
     subtitle:  'Rez-de-chaussée · 85 m² · 2 chambres',
     tag:       'Entrée de gamme',
-    tagColor:  '#6366f1',
+    tagColor:  '#1400FF',
     heroImage: '',
     gallery: [
       '',
@@ -249,7 +250,7 @@ const STATIC = {
     label:     'Villa F4 R+1',
     subtitle:  'Duplex · 130 m² · 3 chambres sur 2 niveaux',
     tag:       'Premium',
-    tagColor:  '#92400e',
+    tagColor:  '#5D1615',
     heroImage: '',
     gallery: [
       '',
@@ -327,7 +328,7 @@ const STATIC = {
       { q: 'Le dressing est-il inclus dans le prix ?',       a: "Oui, la suite parentale de la Villa F4 R+1 est livrée avec un dressing aménagé (penderie, tiroirs) inclus dans le prix." },
       { q: 'Le double vitrage est-il standard ?',            a: "Oui, la menuiserie aluminium double vitrage est incluse dans la dotation standard de la F4 R+1, conformément aux spécifications premium." },
       { q: 'Peut-on voir un appartement témoin ?',           a: "Une visite de site est organisable sur rendez-vous. Contactez-nous pour planifier une visite à Ngolfagnick, Thiès." },
-      { q: 'Quel est le délai de livraison de la F4 R+1 ?', a: "La Villa F4 R+1 requiert généralement 18 à 24 mois de construction après signature du contrat et déblocage des fonds CBAO." },
+      { q: 'Quel est le délai de livraison de la F4 R+1 ?', a: "La Villa F4 R+1 requiert généralement 18 à 24 mois de construction après signature du contrat et déblocage des fonds." },
     ],
     nextSlug: 'f3', nextLabel: 'Villa F3',
     prevSlug: 'f4', prevLabel: 'Villa F4 RDC',
@@ -413,7 +414,7 @@ const Lightbox = ({ images, index, onClose, onPrev, onNext }) => {
         className="absolute right-4 w-12 h-12 rounded-full bg-white/10 flex items-center justify-center text-white hover:bg-white/20 transition-colors">
         <ChevronRight size={24} />
       </button>
-      <p className="absolute bottom-6 text-white/40 text-sm">{index + 1} / {images.length}</p>
+      <p className="absolute bottom-6 text-white/70 text-sm">{index + 1} / {images.length}</p>
     </motion.div>
   );
 };
@@ -793,20 +794,20 @@ export default function VillaDetailPage() {
         )}
       </AnimatePresence>
 
-      <main>
+      <main id="main-content" tabIndex={-1}>
 
         {/* ══════════════════════════════════════════════════════════════
             HERO
         ══════════════════════════════════════════════════════════════ */}
-        <section className="relative min-h-[75vh] flex items-end overflow-hidden">
+        <section className="relative min-h-[80vh] flex items-end overflow-hidden">
           <div className="absolute inset-0">
             {heroImg ? (
-              <img src={heroImg} alt={heroTitle} className="w-full h-full object-cover" loading="eager" fetchPriority="high"
+              <img src={heroImg} alt={heroTitle} className="w-full h-full object-cover" loading="eager" fetchpriority="high"
                 onError={e => { e.currentTarget.style.display = 'none'; }} />
             ) : (
               <div className="w-full h-full" style={{ background: `linear-gradient(135deg, ${DARK} 0%, ${BURGUNDY} 100%)` }} />
             )}
-            <div className="absolute inset-0" style={{ background: 'linear-gradient(to top, rgba(28,10,16,0.95) 0%, rgba(28,10,16,0.5) 45%, rgba(0,0,0,0.1) 100%)' }} />
+            <div className="absolute inset-0" style={{ background: 'linear-gradient(to top, rgba(21,14,61,0.95) 0%, rgba(21,14,61,0.5) 45%, rgba(0,0,0,0.1) 100%)' }} />
           </div>
 
           <div className="absolute top-24 left-5 sm:left-8 z-10 flex items-center gap-1.5 text-white/60 text-sm">
@@ -876,7 +877,7 @@ export default function VillaDetailPage() {
               {specsData.map(({ label, value, icon: Icon }) => (
                 <div key={label} className="flex flex-col items-center text-center py-3">
                   {Icon && <Icon size={16} className="mb-1.5" style={{ color: GOLD }} />}
-                  <p className="text-white/40 text-[10px] uppercase tracking-widest mb-0.5">{label}</p>
+                  <p className="text-white/70 text-[10px] uppercase tracking-widest mb-0.5">{label}</p>
                   <p className="font-bold text-white text-sm">{value}</p>
                 </div>
               ))}
@@ -890,11 +891,11 @@ export default function VillaDetailPage() {
         <section className="py-20 px-5 sm:px-8" style={{ background: CREAM }}>
           <div className="max-w-5xl mx-auto">
             <Reveal className="mb-10">
-              <span className="inline-block text-xs font-bold uppercase tracking-widest mb-2" style={{ color: GOLD }}>Fiche technique</span>
+              <span className="inline-block text-xs font-bold uppercase tracking-widest mb-2" style={{ color: GOLD_DARK }}>Fiche technique</span>
               <h2 className="text-3xl font-bold" style={{ color: DARK }}>Caractéristiques détaillées</h2>
             </Reveal>
             <Reveal>
-              <div className="bg-white rounded-3xl overflow-hidden shadow-sm" style={{ border: `1px solid rgba(200,169,110,0.2)` }}>
+              <div className="bg-white rounded-3xl overflow-hidden shadow-sm" style={{ border: `1px solid rgba(211,137,24,0.2)` }}>
                 {/* Header bar */}
                 <div className="px-8 py-5 flex items-center gap-3" style={{ background: DARK }}>
                   <div className="w-8 h-8 rounded-lg flex items-center justify-center" style={{ background: `${GOLD}25` }}>
@@ -904,15 +905,15 @@ export default function VillaDetailPage() {
                   {bien?.reference && <span className="ml-auto text-xs font-mono px-2 py-1 rounded" style={{ background: 'rgba(255,255,255,0.1)', color: 'rgba(255,255,255,0.5)' }}>Réf. {bien.reference}</span>}
                 </div>
                 {/* Rows */}
-                <div className="divide-y" style={{ borderColor: 'rgba(200,169,110,0.12)' }}>
+                <div className="divide-y" style={{ borderColor: 'rgba(211,137,24,0.12)' }}>
                   {ficheRows.reduce((acc, row, i) => {
                     if (i % 2 === 0) acc.push([row]);
                     else acc[acc.length - 1].push(row);
                     return acc;
                   }, []).map((pair, ri) => (
-                    <div key={ri} className="grid grid-cols-1 sm:grid-cols-2 divide-y sm:divide-y-0 sm:divide-x" style={{ borderColor: 'rgba(200,169,110,0.12)' }}>
+                    <div key={ri} className="grid grid-cols-1 sm:grid-cols-2 divide-y sm:divide-y-0 sm:divide-x" style={{ borderColor: 'rgba(211,137,24,0.12)' }}>
                       {pair.map(({ label, value }) => (
-                        <div key={label} className="flex items-center justify-between px-8 py-4 hover:bg-[#F7F3EC]/50 transition-colors">
+                        <div key={label} className="flex items-center justify-between px-8 py-4 hover:bg-[#F4F6FB]/50 transition-colors">
                           <span className="text-sm font-medium text-gray-500">{label}</span>
                           <span className="text-sm font-bold ml-4 text-right" style={{ color: DARK }}>{value}</span>
                         </div>
@@ -932,13 +933,13 @@ export default function VillaDetailPage() {
           <div className="max-w-6xl mx-auto px-5 sm:px-8">
             <div className="grid md:grid-cols-2 gap-14 items-start">
               <Reveal>
-                <span className="inline-block text-xs font-bold uppercase tracking-widest mb-3" style={{ color: GOLD }}>Description</span>
+                <span className="inline-block text-xs font-bold uppercase tracking-widest mb-3" style={{ color: GOLD_DARK }}>Description</span>
                 <h2 className="text-3xl font-bold mb-5" style={{ color: DARK }}>Une villa pensée pour votre famille</h2>
                 <p className="text-gray-600 text-base leading-relaxed mb-8">{descText}</p>
                 <div className="space-y-3">
                   {[
                     { icon: ShieldCheck, text: content['garantie_1']?.title || 'Titre foncier individuel garanti par acte notarié' },
-                    { icon: Landmark,    text: content['garantie_2']?.title || 'Financement CBAO Attijariwafa Bank — taux préférentiel' },
+                    { icon: Landmark,    text: content['garantie_2']?.title || 'Financement bancaire partenaire — taux préférentiel' },
                     { icon: MapPin,      text: content['garantie_3']?.title || 'Programme Ngolfagnick, Thiès — sites balisés' },
                     { icon: Building2,   text: content['garantie_4']?.title || 'Construction supervisée par CPI Immobilier' },
                     { icon: Banknote,    text: content['garantie_5']?.title || 'Réservation possible dès 500 000 FCFA de dépôt' },
@@ -954,7 +955,7 @@ export default function VillaDetailPage() {
               </Reveal>
 
               <Reveal delay={0.1}>
-                <span className="inline-block text-xs font-bold uppercase tracking-widest mb-3" style={{ color: GOLD }}>Équipements inclus</span>
+                <span className="inline-block text-xs font-bold uppercase tracking-widest mb-3" style={{ color: GOLD_DARK }}>Équipements inclus</span>
                 <h2 className="text-3xl font-bold mb-5" style={{ color: DARK }}>Ce qui est compris</h2>
                 <ul className="space-y-2.5">
                   {features.map((f, i) => (
@@ -977,7 +978,7 @@ export default function VillaDetailPage() {
         <section className="py-20 px-5 sm:px-8" style={{ background: CREAM }}>
           <div className="max-w-5xl mx-auto">
             <Reveal className="text-center mb-12">
-              <span className="inline-block text-xs font-bold uppercase tracking-widest mb-2" style={{ color: GOLD }}>Transparence</span>
+              <span className="inline-block text-xs font-bold uppercase tracking-widest mb-2" style={{ color: GOLD_DARK }}>Transparence</span>
               <h2 className="text-3xl font-bold mb-2" style={{ color: DARK }}>Ce qui est inclus dans le prix</h2>
               <p className="text-gray-500 text-sm">Aucune surprise — voilà exactement ce que comprend votre villa</p>
             </Reveal>
@@ -985,7 +986,7 @@ export default function VillaDetailPage() {
             <div className="grid md:grid-cols-2 gap-8">
               {/* Inclus */}
               <Reveal>
-                <div className="bg-white rounded-3xl p-8 h-full shadow-sm" style={{ border: `1px solid rgba(200,169,110,0.2)` }}>
+                <div className="bg-white rounded-3xl p-8 h-full shadow-sm" style={{ border: `1px solid rgba(211,137,24,0.2)` }}>
                   <div className="flex items-center gap-3 mb-6">
                     <div className="w-9 h-9 rounded-xl flex items-center justify-center" style={{ background: '#16653420' }}>
                       <CheckCircle2 size={17} style={{ color: '#166534' }} />
@@ -1037,14 +1038,14 @@ export default function VillaDetailPage() {
         <section className="py-20 px-5 sm:px-8" style={{ background: 'white' }}>
           <div className="max-w-5xl mx-auto">
             <Reveal className="text-center mb-12">
-              <span className="inline-block text-xs font-bold uppercase tracking-widest mb-3" style={{ color: GOLD }}>Atouts</span>
+              <span className="inline-block text-xs font-bold uppercase tracking-widest mb-3" style={{ color: GOLD_DARK }}>Atouts</span>
               <h2 className="text-3xl font-bold" style={{ color: DARK }}>Les points forts de ce modèle</h2>
             </Reveal>
             <motion.div variants={stagger} initial="hidden" whileInView="visible" viewport={{ once: true, margin: '-60px' }}
               className="grid grid-cols-1 sm:grid-cols-2 gap-5">
               {advantagesData.map(({ title, desc }, i) => (
                 <motion.div key={i} variants={fadeUp} custom={i}
-                  className="bg-[#F7F3EC] p-6 rounded-2xl border border-gray-100 shadow-sm"
+                  className="bg-[#F4F6FB] p-6 rounded-2xl border border-gray-100 shadow-sm"
                   whileHover={{ y: -3, boxShadow: '0 8px 24px rgba(0,0,0,0.08)' }}>
                   <div className="flex items-start gap-4">
                     <div className="w-9 h-9 rounded-xl flex items-center justify-center flex-shrink-0" style={{ background: `${st.tagColor}15` }}>
@@ -1074,7 +1075,7 @@ export default function VillaDetailPage() {
               <h2 className="text-3xl font-bold text-white mb-2">
                 {content['pourquoi_villa']?.title || `Pourquoi choisir la ${st.label} ?`}
               </h2>
-              <p className="text-white/40 text-sm max-w-lg mx-auto">
+              <p className="text-white/70 text-sm max-w-lg mx-auto">
                 {content['pourquoi_villa_sub']?.title || 'Ce modèle a été conçu pour un profil précis — et voici pourquoi il vous correspond.'}
               </p>
             </Reveal>
@@ -1101,7 +1102,7 @@ export default function VillaDetailPage() {
         <section className="py-20" style={{ background: 'white' }}>
           <div className="max-w-6xl mx-auto px-5 sm:px-8">
             <Reveal className="mb-10">
-              <span className="inline-block text-xs font-bold uppercase tracking-widest mb-2" style={{ color: GOLD }}>Galerie</span>
+              <span className="inline-block text-xs font-bold uppercase tracking-widest mb-2" style={{ color: GOLD_DARK }}>Galerie</span>
               <h2 className="text-3xl font-bold" style={{ color: DARK }}>Photos de la villa</h2>
             </Reveal>
             <div className="grid grid-cols-2 md:grid-cols-3 gap-3">
@@ -1118,7 +1119,7 @@ export default function VillaDetailPage() {
                     className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" loading="lazy"
                     onError={e => { e.currentTarget.style.display = 'none'; }} />
                   <div className="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity"
-                    style={{ background: 'rgba(28,10,16,0.35)' }}>
+                    style={{ background: 'rgba(21,14,61,0.35)' }}>
                     <span className="bg-white text-gray-900 text-xs font-bold px-3 py-1.5 rounded-full flex items-center gap-1">
                       <ArrowUpRight size={12} /> Agrandir
                     </span>
@@ -1137,7 +1138,7 @@ export default function VillaDetailPage() {
           <section className="py-20 px-5 sm:px-8" style={{ background: CREAM }}>
             <div className="max-w-5xl mx-auto">
               <Reveal className="mb-10">
-                <span className="inline-block text-xs font-bold uppercase tracking-widest mb-2" style={{ color: GOLD }}>Vidéos</span>
+                <span className="inline-block text-xs font-bold uppercase tracking-widest mb-2" style={{ color: GOLD_DARK }}>Vidéos</span>
                 <h2 className="text-3xl font-bold" style={{ color: DARK }}>
                   {videosData.length === 1 ? videosData[0].title : 'Vidéos de la villa'}
                 </h2>
@@ -1182,7 +1183,7 @@ export default function VillaDetailPage() {
         <section className="py-20 px-5 sm:px-8" style={{ background: CREAM }}>
           <div className="max-w-5xl mx-auto">
             <Reveal className="text-center mb-10">
-              <span className="inline-block text-xs font-bold uppercase tracking-widest mb-2" style={{ color: GOLD }}>Architecture</span>
+              <span className="inline-block text-xs font-bold uppercase tracking-widest mb-2" style={{ color: GOLD_DARK }}>Architecture</span>
               <h2 className="text-3xl font-bold mb-2" style={{ color: DARK }}>Plan architectural de la villa</h2>
               <p className="text-gray-500 text-sm">
                 {content['plan_rdc']?.title || (typo === 'F4_R1' ? 'Plans RDC et étage avec distribution des pièces' : 'Plan RDC avec distribution des pièces')}
@@ -1192,8 +1193,8 @@ export default function VillaDetailPage() {
             <div className={`grid gap-6 ${typo === 'F4_R1' ? 'md:grid-cols-2' : 'grid-cols-1 max-w-3xl mx-auto'}`}>
               {/* Plan RDC */}
               <Reveal>
-                <div className="bg-white rounded-3xl overflow-hidden shadow-sm" style={{ border: `1px solid rgba(200,169,110,0.2)` }}>
-                  <div className="px-6 py-4 flex items-center justify-between border-b" style={{ borderColor: `rgba(200,169,110,0.15)` }}>
+                <div className="bg-white rounded-3xl overflow-hidden shadow-sm" style={{ border: `1px solid rgba(211,137,24,0.2)` }}>
+                  <div className="px-6 py-4 flex items-center justify-between border-b" style={{ borderColor: `rgba(211,137,24,0.15)` }}>
                     <div className="flex items-center gap-2">
                       <div className="w-7 h-7 rounded-lg flex items-center justify-center" style={{ background: `${BURGUNDY}15` }}>
                         <Building2 size={13} style={{ color: BURGUNDY }} />
@@ -1211,11 +1212,14 @@ export default function VillaDetailPage() {
                     )}
                   </div>
                   {planRdcUrl ? (
-                    <div className="relative group cursor-pointer" onClick={() => setPlanLb('rdc')}>
+                    <div role="button" tabIndex={0} aria-label="Agrandir le plan RDC"
+                      className="relative group cursor-pointer rounded-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+                      onClick={() => setPlanLb('rdc')}
+                      onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); setPlanLb('rdc'); } }}>
                       <img src={planRdcUrl} alt="Plan RDC"
                         className="w-full object-contain max-h-[420px] transition-transform duration-300 group-hover:scale-[1.02]" />
                       <div className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center"
-                        style={{ background: 'rgba(28,10,16,0.2)' }}>
+                        style={{ background: 'rgba(21,14,61,0.2)' }}>
                         <span className="bg-white text-gray-900 text-xs font-bold px-3 py-1.5 rounded-full flex items-center gap-1.5">
                           <ZoomIn size={12} /> Agrandir
                         </span>
@@ -1231,7 +1235,7 @@ export default function VillaDetailPage() {
                     </div>
                   )}
                   {content['plan_rdc']?.description && !planRdcDl && (
-                    <div className="px-6 py-4 border-t text-xs text-gray-400" style={{ borderColor: `rgba(200,169,110,0.12)` }}>
+                    <div className="px-6 py-4 border-t text-xs text-gray-400" style={{ borderColor: `rgba(211,137,24,0.12)` }}>
                       {content['plan_rdc'].description}
                     </div>
                   )}
@@ -1241,8 +1245,8 @@ export default function VillaDetailPage() {
               {/* Plan Étage — F4_R1 uniquement */}
               {typo === 'F4_R1' && (
                 <Reveal delay={0.1}>
-                  <div className="bg-white rounded-3xl overflow-hidden shadow-sm" style={{ border: `1px solid rgba(200,169,110,0.2)` }}>
-                    <div className="px-6 py-4 flex items-center justify-between border-b" style={{ borderColor: `rgba(200,169,110,0.15)` }}>
+                  <div className="bg-white rounded-3xl overflow-hidden shadow-sm" style={{ border: `1px solid rgba(211,137,24,0.2)` }}>
+                    <div className="px-6 py-4 flex items-center justify-between border-b" style={{ borderColor: `rgba(211,137,24,0.15)` }}>
                       <div className="flex items-center gap-2">
                         <div className="w-7 h-7 rounded-lg flex items-center justify-center" style={{ background: `${GOLD}15` }}>
                           <Layers size={13} style={{ color: GOLD }} />
@@ -1258,11 +1262,14 @@ export default function VillaDetailPage() {
                       )}
                     </div>
                     {planEtageUrl ? (
-                      <div className="relative group cursor-pointer" onClick={() => setPlanLb('etage')}>
+                      <div role="button" tabIndex={0} aria-label="Agrandir le plan étage"
+                        className="relative group cursor-pointer rounded-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+                        onClick={() => setPlanLb('etage')}
+                        onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); setPlanLb('etage'); } }}>
                         <img src={planEtageUrl} alt="Plan étage"
                           className="w-full object-contain max-h-[420px] transition-transform duration-300 group-hover:scale-[1.02]" />
                         <div className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center"
-                          style={{ background: 'rgba(28,10,16,0.2)' }}>
+                          style={{ background: 'rgba(21,14,61,0.2)' }}>
                           <span className="bg-white text-gray-900 text-xs font-bold px-3 py-1.5 rounded-full flex items-center gap-1.5">
                             <ZoomIn size={12} /> Agrandir
                           </span>
@@ -1290,7 +1297,7 @@ export default function VillaDetailPage() {
         <section className="py-20" style={{ background: 'white' }}>
           <div className="max-w-6xl mx-auto px-5 sm:px-8">
             <Reveal className="mb-10">
-              <span className="inline-block text-xs font-bold uppercase tracking-widest mb-2" style={{ color: GOLD }}>Localisation</span>
+              <span className="inline-block text-xs font-bold uppercase tracking-widest mb-2" style={{ color: GOLD_DARK }}>Localisation</span>
               <h2 className="text-3xl font-bold" style={{ color: DARK }}>Situation et environnement</h2>
             </Reveal>
 
@@ -1300,7 +1307,7 @@ export default function VillaDetailPage() {
                 <div className="relative rounded-3xl overflow-hidden shadow-lg h-80 md:h-full min-h-[300px] group">
                   <img src={locImg} alt={locZone}
                     className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" loading="lazy" />
-                  <div className="absolute inset-0" style={{ background: 'linear-gradient(to top, rgba(28,10,16,0.8) 0%, transparent 50%)' }} />
+                  <div className="absolute inset-0" style={{ background: 'linear-gradient(to top, rgba(21,14,61,0.8) 0%, transparent 50%)' }} />
                   <div className="absolute bottom-5 left-5 right-5">
                     <div className="flex items-center gap-2 mb-1">
                       <MapPin size={14} style={{ color: GOLD }} />
@@ -1326,7 +1333,7 @@ export default function VillaDetailPage() {
                   {locPoints.map(({ label, value }, i) => (
                     <motion.div key={i}
                       className="flex items-center justify-between p-4 rounded-2xl border"
-                      style={{ background: CREAM, borderColor: 'rgba(200,169,110,0.2)' }}
+                      style={{ background: CREAM, borderColor: 'rgba(211,137,24,0.2)' }}
                       initial={{ opacity: 0, x: 20 }}
                       whileInView={{ opacity: 1, x: 0 }}
                       viewport={{ once: true }}
@@ -1357,7 +1364,7 @@ export default function VillaDetailPage() {
           <div className="max-w-5xl mx-auto">
             <Reveal className="text-center mb-12">
               <span className="inline-block text-xs font-bold uppercase tracking-widest mb-3" style={{ color: GOLD }}>
-                {content['fin_badge']?.title || 'Financement CBAO'}
+                {content['fin_badge']?.title || 'Financement bancaire'}
               </span>
               <h2 className="text-3xl font-bold text-white mb-2">
                 {content['fin_titre']?.title || 'Accompagnement au financement'}
@@ -1412,7 +1419,7 @@ export default function VillaDetailPage() {
                       </div>
                       <div>
                         <p className="font-bold text-white text-sm">{label}</p>
-                        <p className="text-white/40 text-xs">{desc}</p>
+                        <p className="text-white/70 text-xs">{desc}</p>
                       </div>
                     </a>
                   ))}
@@ -1433,14 +1440,14 @@ export default function VillaDetailPage() {
         <section className="py-16 px-5 sm:px-8" style={{ background: CREAM }}>
           <div className="max-w-5xl mx-auto">
             <Reveal className="text-center mb-10">
-              <h2 className="text-2xl font-bold mb-2" style={{ color: DARK }}>Plan de décaissements CBAO</h2>
+              <h2 className="text-2xl font-bold mb-2" style={{ color: DARK }}>Plan de décaissements</h2>
               <p className="text-gray-500 text-sm">Les fonds sont libérés en 4 tranches selon l'avancement certifié du chantier</p>
             </Reveal>
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
               {[
                 { fallbackPct: '35%', fallbackLabel: '1ᵉʳ versement', fallbackDesc: 'Avance de démarrage — signature du contrat',             icon: Building2,   color: BURGUNDY,  key: 'decaissement_1' },
                 { fallbackPct: '30%', fallbackLabel: '2ᵉ versement',  fallbackDesc: "Élévation des murs, poteaux, dalle et toiture",           icon: Layers,      color: GOLD,      key: 'decaissement_2' },
-                { fallbackPct: '30%', fallbackLabel: '3ᵉ versement',  fallbackDesc: "Seconde œuvre : menuiseries, plomberie, électricité",      icon: Home,        color: '#1A3A5C', key: 'decaissement_3' },
+                { fallbackPct: '30%', fallbackLabel: '3ᵉ versement',  fallbackDesc: "Seconde œuvre : menuiseries, plomberie, électricité",      icon: Home,        color: '#150E3D', key: 'decaissement_3' },
                 { fallbackPct: '5%',  fallbackLabel: '4ᵉ versement',  fallbackDesc: 'Remise des clés et réception définitive du logement',      icon: ShieldCheck, color: '#166534', key: 'decaissement_4' },
               ].map(({ fallbackPct, fallbackLabel, fallbackDesc, icon: Icon, color, key }, i) => {
                 const dyn      = content[key];
@@ -1476,7 +1483,7 @@ export default function VillaDetailPage() {
                 Chantier
               </span>
               <h2 className="text-3xl font-bold text-white mb-2">Avancement du programme</h2>
-              <p className="text-white/40 text-sm">Mis à jour régulièrement par l'équipe CPI Immobilier</p>
+              <p className="text-white/70 text-sm">Mis à jour régulièrement par l'équipe CPI Immobilier</p>
             </Reveal>
 
             <div className="grid md:grid-cols-2 gap-10 items-center">
@@ -1501,7 +1508,7 @@ export default function VillaDetailPage() {
                       </div>
                     </div>
                     <div>
-                      <p className="text-white/40 text-xs uppercase tracking-widest mb-1">Étape actuelle</p>
+                      <p className="text-white/70 text-xs uppercase tracking-widest mb-1">Étape actuelle</p>
                       <p className="text-white font-bold text-lg leading-tight">{chantierEtape}</p>
                     </div>
                   </div>
@@ -1511,7 +1518,7 @@ export default function VillaDetailPage() {
                   <div className="flex items-center gap-3 p-4 rounded-2xl" style={{ background: 'rgba(255,255,255,0.05)', border: '1px solid rgba(255,255,255,0.08)' }}>
                     <CalendarCheck size={16} style={{ color: GOLD }} className="flex-shrink-0" />
                     <div>
-                      <p className="text-white/40 text-xs uppercase tracking-widest">Livraison estimée</p>
+                      <p className="text-white/70 text-xs uppercase tracking-widest">Livraison estimée</p>
                       <p className="text-white font-bold text-sm">{livraisonDate}</p>
                     </div>
                   </div>
@@ -1524,7 +1531,7 @@ export default function VillaDetailPage() {
                   <div className="relative rounded-3xl overflow-hidden shadow-xl h-80">
                     <img src={chantierPhoto} alt="Avancement chantier"
                       className="w-full h-full object-cover" loading="lazy" />
-                    <div className="absolute inset-0" style={{ background: 'linear-gradient(to top, rgba(28,10,16,0.6) 0%, transparent 60%)' }} />
+                    <div className="absolute inset-0" style={{ background: 'linear-gradient(to top, rgba(21,14,61,0.6) 0%, transparent 60%)' }} />
                     <div className="absolute bottom-5 left-5">
                       <span className="text-xs font-bold px-3 py-1.5 rounded-full text-white" style={{ background: BURGUNDY }}>
                         📷 Photo chantier récente
@@ -1541,7 +1548,7 @@ export default function VillaDetailPage() {
                       { phase: 'Réception & remise des clés', done: chantierPct >= 100 },
                     ].map(({ phase, done }, i) => (
                       <div key={i} className="flex items-center gap-4 p-4 rounded-2xl"
-                        style={{ background: done ? 'rgba(200,169,110,0.1)' : 'rgba(255,255,255,0.04)', border: done ? `1px solid ${GOLD}30` : '1px solid rgba(255,255,255,0.06)' }}>
+                        style={{ background: done ? 'rgba(211,137,24,0.1)' : 'rgba(255,255,255,0.04)', border: done ? `1px solid ${GOLD}30` : '1px solid rgba(255,255,255,0.06)' }}>
                         <div className={`w-7 h-7 rounded-full flex items-center justify-center flex-shrink-0 ${done ? '' : ''}`}
                           style={{ background: done ? `${GOLD}25` : 'rgba(255,255,255,0.08)' }}>
                           {done
@@ -1549,7 +1556,7 @@ export default function VillaDetailPage() {
                             : <div className="w-2.5 h-2.5 rounded-full bg-white/20" />
                           }
                         </div>
-                        <span className={`text-sm font-medium ${done ? 'text-white' : 'text-white/30'}`}>{phase}</span>
+                        <span className={`text-sm font-medium ${done ? 'text-white' : 'text-white/55'}`}>{phase}</span>
                       </div>
                     ))}
                   </div>
@@ -1565,17 +1572,17 @@ export default function VillaDetailPage() {
         <section className="py-20 px-5 sm:px-8" style={{ background: CREAM }}>
           <div className="max-w-5xl mx-auto">
             <Reveal className="text-center mb-12">
-              <span className="inline-block text-xs font-bold uppercase tracking-widest mb-2" style={{ color: GOLD }}>Ils nous font confiance</span>
+              <span className="inline-block text-xs font-bold uppercase tracking-widest mb-2" style={{ color: GOLD_DARK }}>Ils nous font confiance</span>
               <h2 className="text-3xl font-bold" style={{ color: DARK }}>Témoignages</h2>
             </Reveal>
 
             <div className={`grid gap-6 ${temoignageData.length === 1 ? 'max-w-lg mx-auto' : temoignageData.length === 2 ? 'md:grid-cols-2' : 'md:grid-cols-3'}`}>
               {temoignageData.map(({ nom, fonction, texte, photo }, i) => (
                 <Reveal key={i} delay={i * 0.1}>
-                  <div className="bg-white rounded-3xl p-8 shadow-sm h-full flex flex-col" style={{ border: `1px solid rgba(200,169,110,0.15)` }}>
+                  <div className="bg-white rounded-3xl p-8 shadow-sm h-full flex flex-col" style={{ border: `1px solid rgba(211,137,24,0.15)` }}>
                     <Quote size={28} className="mb-4 flex-shrink-0" style={{ color: `${GOLD}50` }} />
                     <p className="text-gray-600 text-sm leading-relaxed flex-1 mb-6">"{texte}"</p>
-                    <div className="flex items-center gap-3 pt-4 border-t" style={{ borderColor: 'rgba(200,169,110,0.15)' }}>
+                    <div className="flex items-center gap-3 pt-4 border-t" style={{ borderColor: 'rgba(211,137,24,0.15)' }}>
                       {photo ? (
                         <img src={photo} alt={nom} className="w-10 h-10 rounded-full object-cover flex-shrink-0" />
                       ) : (
@@ -1603,7 +1610,7 @@ export default function VillaDetailPage() {
           <section className="py-20 px-5 sm:px-8" style={{ background: 'white' }}>
             <div className="max-w-5xl mx-auto">
               <Reveal className="text-center mb-10">
-                <span className="inline-block text-xs font-bold uppercase tracking-widest mb-2" style={{ color: GOLD }}>Ressources</span>
+                <span className="inline-block text-xs font-bold uppercase tracking-widest mb-2" style={{ color: GOLD_DARK }}>Ressources</span>
                 <h2 className="text-3xl font-bold mb-2" style={{ color: DARK }}>Documents téléchargeables</h2>
                 <p className="text-gray-500 text-sm">Tous les documents nécessaires à votre démarche</p>
               </Reveal>
@@ -1612,7 +1619,7 @@ export default function VillaDetailPage() {
                   {documentData.map(({ titre, url, desc }, i) => (
                     <a key={i} href={url} download target="_blank" rel="noopener noreferrer"
                       className="group flex items-center gap-4 p-5 rounded-2xl border transition-all hover:-translate-y-0.5 hover:shadow-md"
-                      style={{ borderColor: 'rgba(200,169,110,0.2)', background: CREAM }}>
+                      style={{ borderColor: 'rgba(211,137,24,0.2)', background: CREAM }}>
                       <div className="w-11 h-11 rounded-xl flex items-center justify-center flex-shrink-0 transition-colors group-hover:scale-105"
                         style={{ background: `${BURGUNDY}12` }}>
                         <FileDown size={18} style={{ color: BURGUNDY }} />
@@ -1637,12 +1644,12 @@ export default function VillaDetailPage() {
           <div className="max-w-3xl mx-auto">
             <Reveal className="text-center mb-12">
               <h2 className="text-3xl font-bold text-white mb-2">Questions fréquentes</h2>
-              <p className="text-white/40 text-sm">Spécifique à la {st.label}</p>
+              <p className="text-white/70 text-sm">Spécifique à la {st.label}</p>
             </Reveal>
             <Reveal>
               <div className="rounded-2xl px-6 py-2" style={{ background: 'rgba(255,255,255,0.04)', border: '1px solid rgba(255,255,255,0.08)' }}>
                 {faqsData.map((item, i) => (
-                  <div key={i} className="border-b last:border-0" style={{ borderColor: 'rgba(200,169,110,0.12)' }}>
+                  <div key={i} className="border-b last:border-0" style={{ borderColor: 'rgba(211,137,24,0.12)' }}>
                     <button onClick={() => setFaqOpen(faqOpen === i ? null : i)}
                       className="w-full flex items-center justify-between py-5 text-left gap-4 text-white/80 hover:text-white transition-colors font-medium">
                       <span className="text-sm">{item.q}</span>
@@ -1707,7 +1714,7 @@ export default function VillaDetailPage() {
         <section className="py-16 px-5 sm:px-8 border-t border-gray-100" style={{ background: 'white' }}>
           <div className="max-w-6xl mx-auto">
             <Reveal className="text-center mb-8">
-              <span className="inline-block text-xs font-bold uppercase tracking-widest mb-2" style={{ color: GOLD }}>
+              <span className="inline-block text-xs font-bold uppercase tracking-widest mb-2" style={{ color: GOLD_DARK }}>
                 {content['comparer_titre']?.title || 'Comparer les modèles'}
               </span>
               <h2 className="text-2xl font-bold" style={{ color: DARK }}>
@@ -1763,8 +1770,8 @@ export default function VillaDetailPage() {
                       <p className="font-bold text-sm" style={{ color: DARK }}>{cardTitle}</p>
                       <p className="text-xs text-gray-400 mt-0.5">{cardSub}</p>
                       {bienCard?.prix && !isActive && (
-                        <p className="text-xs font-semibold mt-1" style={{ color: GOLD }}>
-                          À partir de {bienCard.prix.toLocaleString('fr-FR')} FCFA
+                        <p className="text-xs font-semibold mt-1" style={{ color: GOLD_DARK }}>
+                          À partir de {formatXOF(bienCard.prix)}
                         </p>
                       )}
                       {!isActive && (

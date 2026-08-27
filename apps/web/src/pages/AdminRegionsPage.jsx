@@ -66,10 +66,10 @@ const AdminRegionsPage = () => {
 
       <div className="bg-white border-b border-border px-8 py-6 flex items-center justify-between sticky top-0 z-10">
         <div>
-          <h1 className="text-2xl font-bold text-[#8B1A1A]">Régions & Sites</h1>
+          <h1 className="text-2xl font-bold text-[#1400FF]">Régions & Sites</h1>
           <p className="text-muted-foreground text-sm mt-1">Gérez la présence de CPI Immobilier à travers le Sénégal</p>
         </div>
-        <Button asChild className="bg-[#8B1A1A] hover:bg-[#6B1414] text-white gap-2">
+        <Button asChild className="bg-[#1400FF] hover:bg-[#6B1414] text-white gap-2">
           <Link to="/admin/programmes">
             <Building2 size={16} />
             Voir tous les programmes
@@ -77,10 +77,10 @@ const AdminRegionsPage = () => {
         </Button>
       </div>
 
-      <div className="p-8 bg-[#F7F3EC] min-h-[calc(100vh-89px)]">
+      <div className="p-8 bg-[#F4F6FB] min-h-[calc(100vh-89px)]">
         {loading ? (
           <div className="flex items-center justify-center h-64">
-            <Loader2 className="animate-spin text-[#8B1A1A]" size={48} />
+            <Loader2 className="animate-spin text-[#1400FF]" size={48} />
           </div>
         ) : (
           <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
@@ -89,13 +89,13 @@ const AdminRegionsPage = () => {
               const hasPrograms = regionPrograms.length > 0;
 
               return (
-                <Card key={region} className={`overflow-hidden transition-all duration-300 ${hasPrograms ? 'border-[#C8A96E] shadow-md hover:shadow-lg' : 'border-border/50 shadow-sm opacity-80'}`}>
-                  <CardHeader className={`pb-4 ${hasPrograms ? 'bg-[#8B1A1A]/5' : 'bg-muted/30'}`}>
+                <Card key={region} className={`overflow-hidden transition-all duration-300 ${hasPrograms ? 'border-[#D38918] shadow-md hover:shadow-lg' : 'border-border/50 shadow-sm opacity-80'}`}>
+                  <CardHeader className={`pb-4 ${hasPrograms ? 'bg-[#1400FF]/5' : 'bg-muted/30'}`}>
                     <div className="flex items-start justify-between">
-                      <div className={`w-10 h-10 rounded-full flex items-center justify-center ${hasPrograms ? 'bg-[#8B1A1A] text-white' : 'bg-muted text-muted-foreground'}`}>
+                      <div className={`w-10 h-10 rounded-full flex items-center justify-center ${hasPrograms ? 'bg-[#1400FF] text-white' : 'bg-muted text-muted-foreground'}`}>
                         <MapPin size={20} />
                       </div>
-                      <Badge variant={hasPrograms ? 'default' : 'secondary'} className={hasPrograms ? 'bg-[#C8A96E] hover:bg-[#b59863] text-white' : ''}>
+                      <Badge variant={hasPrograms ? 'default' : 'secondary'} className={hasPrograms ? 'bg-[#D38918] hover:bg-[#b59863] text-white' : ''}>
                         {regionPrograms.length} programme{regionPrograms.length !== 1 ? 's' : ''}
                       </Badge>
                     </div>
@@ -106,7 +106,7 @@ const AdminRegionsPage = () => {
                       <div className="space-y-3">
                         {regionPrograms.slice(0, 3).map(prog => (
                           <div key={prog.id} className="flex items-center gap-2 text-sm">
-                            <Building2 size={14} className="text-[#C8A96E] shrink-0" />
+                            <Building2 size={14} className="text-[#D38918] shrink-0" />
                             <span className="truncate font-medium text-foreground/80">{prog.titre}</span>
                           </div>
                         ))}

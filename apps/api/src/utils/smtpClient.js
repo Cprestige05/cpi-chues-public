@@ -31,9 +31,11 @@ const initializeTransporter = () => {
       user: process.env.MAIL_SMTP_USERNAME,
       pass: process.env.MAIL_SMTP_PASSWORD,
     },
-    // Hostinger-specific: disable STARTTLS when using SSL port 465
+    // Vérifier le certificat TLS du serveur SMTP (anti-MITM sur les identifiants).
+    // Hostinger présente un certificat valide ; ne désactiver qu'en dernier recours
+    // via MAIL_SMTP_INSECURE_TLS=true (déconseillé).
     tls: {
-      rejectUnauthorized: false,
+      rejectUnauthorized: process.env.MAIL_SMTP_INSECURE_TLS !== 'true',
     },
   };
 

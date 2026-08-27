@@ -42,3 +42,36 @@ export function programUrl(program) {
 	const slug = slugifyProgram(program?.titre || program?.title || '');
 	return slug ? `/programmes/${slug}` : `/programmes/${program?.id}`;
 }
+
+/* ── Couche de formatage canonique ──────────────────────────────────────────
+ * Source unique pour montants, nombres et dates. Locale fr-SN (Sénégal).
+ * Remplace les helpers formatCurrency/fmt/toLocale(...) dupliqués par fichier.
+ */
+
+/** Nombre simple avec séparateurs de milliers : « 2 500 ». */
+export function formatNumber(n) {
+	return new Intl.NumberFormat('fr-FR').format(Number(n) || 0);
+}
+
+/** Montant en francs CFA : « 6 500 000 FCFA » (convention dominante du site). */
+export function formatXOF(amount) {
+	return `${formatNumber(amount)} FCFA`;
+}
+
+/** Date longue : « 14 août 2026 ». Renvoie '—' si invalide. */
+export function formatDate(date) {
+	if (!date) return '—';
+	const d = new Date(date);
+	if (Number.isNaN(d.getTime())) return '—';
+	return d.toLocaleDateString('fr-FR', { day: '2-digit', month: 'long', year: 'numeric' });
+}
+
+/** Date + heure : « 14 août 2026 à 09:30 ». Renvoie '—' si invalide. */
+export function formatDateTime(date) {
+	if (!date) return '—';
+	const d = new Date(date);
+	if (Number.isNaN(d.getTime())) return '—';
+	return d.toLocaleString('fr-FR', {
+		day: '2-digit', month: 'long', year: 'numeric', hour: '2-digit', minute: '2-digit',
+	});
+}

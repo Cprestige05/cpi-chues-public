@@ -40,9 +40,13 @@ const PropertyGallery = ({ photos = [], title = "Propriété" }) => {
   return (
     <div className="space-y-4">
       {/* Main Image */}
-      <div 
-        className="relative w-full h-[300px] md:h-[450px] rounded-2xl overflow-hidden bg-black cursor-pointer group"
+      <div
+        role="button"
+        tabIndex={0}
+        aria-label="Agrandir la photo"
+        className="relative w-full h-[300px] md:h-[450px] rounded-2xl overflow-hidden bg-black cursor-pointer group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
         onClick={() => setLightboxOpen(true)}
+        onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); setLightboxOpen(true); } }}
       >
         <AnimatePresence mode="wait">
           <motion.img
@@ -85,13 +89,16 @@ const PropertyGallery = ({ photos = [], title = "Propriété" }) => {
       {photos.length > 1 && (
         <div className="flex gap-3 overflow-x-auto pb-2 snap-x">
           {photos.map((photo, idx) => (
-            <div 
+            <button
+              type="button"
               key={idx}
               onClick={() => setCurrentIndex(idx)}
-              className={`gallery-thumbnail shrink-0 w-24 h-20 snap-start ${idx === currentIndex ? 'active' : ''}`}
+              aria-label={`Voir la photo ${idx + 1}`}
+              aria-current={idx === currentIndex}
+              className={`gallery-thumbnail shrink-0 w-24 h-20 snap-start focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary ${idx === currentIndex ? 'active' : ''}`}
             >
               <img src={photo} alt={`Miniature ${idx + 1}`} className="w-full h-full object-cover" />
-            </div>
+            </button>
           ))}
         </div>
       )}

@@ -1,5 +1,6 @@
 
 import React, { useState, useEffect, useCallback } from 'react';
+import { formatXOF } from '@/lib/utils';
 import { Helmet } from 'react-helmet';
 import {
   Plus, Search, Edit, Trash2, Eye, Image as ImageIcon,
@@ -49,8 +50,7 @@ const BIEN_STATUTS = [
   { value: 'vendu', label: 'Vendu' },
 ];
 
-const formatCurrency = (amount) =>
-  new Intl.NumberFormat('fr-SN', { style: 'currency', currency: 'XOF', maximumFractionDigits: 0 }).format(amount || 0);
+const formatCurrency = formatXOF;
 
 const AdminProgrammesPage = ({ readOnly = false }) => {
   const [programs, setPrograms] = useState([]);

@@ -78,7 +78,7 @@ const NotificationCenter = () => {
   return (
     <Popover>
       <PopoverTrigger asChild>
-        <button className="relative p-2.5 rounded-xl text-gray-700 hover:bg-muted hover:text-primary transition-colors focus:outline-none">
+        <button type="button" aria-label={unreadCount > 0 ? `Notifications (${unreadCount} non lues)` : 'Notifications'} className="relative p-2.5 rounded-xl text-gray-700 hover:bg-muted hover:text-primary transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
           <Bell size={20} />
           {unreadCount > 0 && (
             <span className="absolute top-1 right-1 flex h-4 w-4 items-center justify-center rounded-full bg-destructive text-[10px] font-bold text-destructive-foreground ring-2 ring-background">

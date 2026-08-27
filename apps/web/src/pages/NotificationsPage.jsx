@@ -186,7 +186,7 @@ const NotificationsPage = () => {
           >
             {tab.label}
             {tab.key === 'unread' && unreadCount > 0 && (
-              <span className="ml-1.5 bg-[#8B1A1A] text-white text-[10px] px-1.5 py-0.5 rounded-full">
+              <span className="ml-1.5 bg-[#1400FF] text-white text-[10px] px-1.5 py-0.5 rounded-full">
                 {unreadCount}
               </span>
             )}
@@ -215,8 +215,11 @@ const NotificationsPage = () => {
               return (
                 <div
                   key={notif.id}
+                  role="button"
+                  tabIndex={0}
                   onClick={() => handleClick(notif)}
-                  className={`relative p-5 flex gap-4 cursor-pointer transition-colors group ${
+                  onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); handleClick(notif); } }}
+                  className={`relative p-5 flex gap-4 cursor-pointer transition-colors group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary ${
                     !notif.isRead
                       ? 'bg-blue-50/40 border-l-4 border-l-blue-500'
                       : 'hover:bg-muted/30 border-l-4 border-l-transparent'
@@ -247,7 +250,7 @@ const NotificationsPage = () => {
                       })()}
                     </p>
                     {notif.action_url && (
-                      <span className="inline-block mt-2 text-xs font-medium text-[#8B1A1A] underline underline-offset-2">
+                      <span className="inline-block mt-2 text-xs font-medium text-[#1400FF] underline underline-offset-2">
                         {notif.action_label || 'Voir les détails'}
                       </span>
                     )}

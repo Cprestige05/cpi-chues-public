@@ -187,12 +187,12 @@ const PushNotificationManager = () => {
           disabled={loading || !vapidKey}
           variant="outline"
           size="sm"
-          className="gap-2 border-[#C8A96E]/50 text-[#8B1A1A] hover:bg-[#C8A96E]/10 hover:border-[#C8A96E] w-fit"
+          className="gap-2 border-[#D38918]/50 text-[#1400FF] hover:bg-[#D38918]/10 hover:border-[#D38918] w-fit"
         >
           {loading ? (
             <Loader2 size={15} className="animate-spin" />
           ) : (
-            <Bell size={15} className="text-[#C8A96E]" />
+            <Bell size={15} className="text-[#D38918]" />
           )}
           {loading ? 'Activation…' : 'Activer les notifications'}
         </Button>

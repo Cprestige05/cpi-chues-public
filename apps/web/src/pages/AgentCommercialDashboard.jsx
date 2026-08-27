@@ -124,7 +124,7 @@ function useAnimatedCounter(target, duration = 1200, inView = true) {
 
 // ── Animated progress bar ─────────────────────────────────────────────────────
 
-const AnimatedProgressBar = ({ value, color = '#8B1A1A', label, showPercent = true }) => {
+const AnimatedProgressBar = ({ value, color = '#1400FF', label, showPercent = true }) => {
   const ref = useRef(null);
   const inView = useInView(ref, { once: true, margin: '-30px' });
   const [width, setWidth] = useState(0);
@@ -327,19 +327,23 @@ const AgentCommercialDashboard = () => {
     setSubmitting(true);
     try {
       const selectedBien = biens.find(b => b.id === newForm.bien_id);
+      // La création de la réservation par un agent déclenche un hook serveur qui passe le
+      // lot en "reserve" (l'update direct de `biens` est réservé admin). Synchro /parcelles
+      // immédiate via l'abonnement realtime.
       await pb.collection('reservations_temporaires').create({
         agent_commercial_id: currentUser.id,
         bien_id: newForm.bien_id,
         prix_total: selectedBien?.prix || 0,
         status: 'en_attente',
         date_reservation: new Date().toISOString(),
+        date_expiration: new Date(Date.now() + 30 * 24 * 3600 * 1000).toISOString(),
         notes: newForm.notes,
         client_nom: newForm.client_nom,
         client_prenom: newForm.client_prenom,
         client_email: newForm.client_email,
         client_phone: newForm.client_phone,
       }, { $autoCancel: false });
-      toast.success("Réservation créée avec succès !");
+      toast.success("Réservation créée — le lot est passé en « réservé ».");
       setShowNewForm(false);
       fetchData();
     } catch (err) {
@@ -477,6 +481,7 @@ const AgentCommercialDashboard = () => {
   }, [reservations]);
 
   const handleUpdateStatus = async (id, newStatus) => {
+    if (newStatus === 'annulee' && !window.confirm('Annuler cette réservation ? Le lot redeviendra disponible. Cette action est irréversible.')) return;
     try {
       await pb.collection('reservations_temporaires').update(id, { status: newStatus }, { $autoCancel: false });
       toast.success(`Statut mis à jour : ${newStatus}`);
@@ -531,7 +536,7 @@ const AgentCommercialDashboard = () => {
 
       <Header />
 
-      <main className="flex-grow pt-24 pb-12 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto w-full">
+      <main id="main-content" tabIndex={-1} className="flex-grow pt-24 pb-12 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto w-full">
         {/* ── Animated header ── */}
         <motion.div
           initial={{ opacity: 0, y: -20 }}
@@ -541,7 +546,7 @@ const AgentCommercialDashboard = () => {
         >
           <div>
             <h1 className="text-3xl font-display font-bold text-[#280500] mb-2 flex items-center gap-3">
-              <LayoutDashboard className="text-[#8B1A1A]" size={32} />
+              <LayoutDashboard className="text-[#1400FF]" size={32} />
               Espace Agent Commercial
             </h1>
             <p className="text-muted-foreground">
@@ -555,12 +560,12 @@ const AgentCommercialDashboard = () => {
             className="flex items-center gap-3"
           >
             <div className="flex items-center gap-2 bg-white px-4 py-2 rounded-xl shadow-sm border border-black/5">
-              <CalendarIcon size={18} className="text-[#C8A96E]" />
+              <CalendarIcon size={18} className="text-[#D38918]" />
               <span className="font-medium text-sm text-foreground capitalize">
                 {format(new Date(), 'MMMM yyyy', { locale: fr })}
               </span>
             </div>
-            <Button onClick={handleOpenNewForm} className="bg-[#8B1A1A] hover:bg-[#8B1A1A]/90 text-white gap-2">
+            <Button onClick={handleOpenNewForm} className="bg-[#1400FF] hover:bg-[#1400FF]/90 text-white gap-2">
               <Plus size={16} /> Nouvelle réservation
             </Button>
           </motion.div>
@@ -572,20 +577,20 @@ const AgentCommercialDashboard = () => {
           animate={{ opacity: 1, scale: 1 }}
           transition={{ delay: 0.1, duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
           className="rounded-2xl mb-8 overflow-hidden"
-          style={{ background: 'linear-gradient(135deg, #8B1A1A 0%, #5a1010 55%, #3A0E14 100%)' }}
+          style={{ background: 'linear-gradient(135deg, #1400FF 0%, #0C00A8 55%, #3A0E14 100%)' }}
         >
           <div className="px-8 py-6 flex flex-col sm:flex-row items-center justify-between gap-6">
             <div>
               <p className="text-white/70 text-sm mb-1 uppercase tracking-widest font-medium">
                 Total Commissions
               </p>
-              <div className="text-4xl sm:text-5xl font-bold text-[#C8A96E] font-display">
+              <div className="text-4xl sm:text-5xl font-bold text-[#D38918] font-display">
                 {loadingCommissions ? (
                   <span className="text-3xl opacity-50">—</span>
                 ) : (
                   <BigAnimatedNumber value={commissionStats.totalAllTime} />
                 )}
-                <span className="text-xl font-normal text-[#C8A96E]/80 ml-2">XOF</span>
+                <span className="text-xl font-normal text-[#D38918]/80 ml-2">XOF</span>
               </div>
             </div>
             <div className="flex items-center gap-6 bg-white/10 rounded-xl px-6 py-4 backdrop-blur-sm">
@@ -599,13 +604,13 @@ const AgentCommercialDashboard = () => {
               <div className="w-px h-10 bg-white/20" />
               <div className="text-center">
                 <p className="text-white/60 text-xs mb-1">Conversion</p>
-                <p className="text-xl font-bold text-[#C8A96E]">{stats.conversionRate}%</p>
+                <p className="text-xl font-bold text-[#D38918]">{stats.conversionRate}%</p>
               </div>
             </div>
           </div>
           {/* animated progress bar showing conversion */}
           <div className="px-8 pb-5">
-            <AnimatedProgressBar value={stats.conversionRate} color="#C8A96E" showPercent={false} />
+            <AnimatedProgressBar value={stats.conversionRate} color="#D38918" showPercent={false} />
           </div>
         </motion.div>
 
@@ -679,30 +684,30 @@ const AgentCommercialDashboard = () => {
                 <div className="flex justify-between items-start mb-4">
                   <div>
                     <p className="text-sm font-medium text-muted-foreground mb-1">Taux de conversion</p>
-                    <h3 className="text-3xl font-bold text-[#8B1A1A]">{stats.conversionRate}%</h3>
+                    <h3 className="text-3xl font-bold text-[#1400FF]">{stats.conversionRate}%</h3>
                   </div>
-                  <div className="w-12 h-12 rounded-xl bg-[#8B1A1A]/10 flex items-center justify-center text-[#8B1A1A]">
+                  <div className="w-12 h-12 rounded-xl bg-[#1400FF]/10 flex items-center justify-center text-[#1400FF]">
                     <TrendingUp size={24} />
                   </div>
                 </div>
                 <div className="text-sm text-muted-foreground mb-3">Sur les réservations de ce mois</div>
-                <AnimatedProgressBar value={stats.conversionRate} color="#8B1A1A" showPercent={false} />
+                <AnimatedProgressBar value={stats.conversionRate} color="#1400FF" showPercent={false} />
               </CardContent>
             </Card>
           </motion.div>
 
           {/* CA mensuel */}
           <motion.div variants={fadeUp} custom={3}>
-            <Card className="border-none shadow-sm bg-[#8B1A1A] text-white h-full">
+            <Card className="border-none shadow-sm bg-[#1400FF] text-white h-full">
               <CardContent className="p-6">
                 <div className="flex justify-between items-start mb-4">
                   <div>
                     <p className="text-sm font-medium text-white/80 mb-1">Chiffre d'affaires (Mois)</p>
-                    <h3 className="text-2xl lg:text-3xl font-bold font-display tracking-tight text-[#C8A96E]">
+                    <h3 className="text-2xl lg:text-3xl font-bold font-display tracking-tight text-[#D38918]">
                       {stats.monthlyRevenue.toLocaleString('fr-SN')} <span className="text-lg">XOF</span>
                     </h3>
                   </div>
-                  <div className="w-12 h-12 rounded-xl bg-white/10 flex items-center justify-center text-[#C8A96E]">
+                  <div className="w-12 h-12 rounded-xl bg-white/10 flex items-center justify-center text-[#D38918]">
                     <Wallet size={24} />
                   </div>
                 </div>
@@ -715,13 +720,13 @@ const AgentCommercialDashboard = () => {
         {/* ── Tabs with AnimatePresence ── */}
         <Tabs value={activeTab} onValueChange={setActiveTab} className="space-y-6">
           <TabsList className="bg-white border border-border/50 p-1 w-full max-w-lg grid grid-cols-3">
-            <TabsTrigger value="list" className="rounded-lg data-[state=active]:bg-[#F8F7F5] data-[state=active]:text-[#8B1A1A] data-[state=active]:shadow-sm">
+            <TabsTrigger value="list" className="rounded-lg data-[state=active]:bg-[#F8F7F5] data-[state=active]:text-[#1400FF] data-[state=active]:shadow-sm">
               Liste des Réservations
             </TabsTrigger>
-            <TabsTrigger value="stats" className="rounded-lg data-[state=active]:bg-[#F8F7F5] data-[state=active]:text-[#8B1A1A] data-[state=active]:shadow-sm">
+            <TabsTrigger value="stats" className="rounded-lg data-[state=active]:bg-[#F8F7F5] data-[state=active]:text-[#1400FF] data-[state=active]:shadow-sm">
               Statistiques
             </TabsTrigger>
-            <TabsTrigger value="commissions" className="rounded-lg data-[state=active]:bg-[#F8F7F5] data-[state=active]:text-[#8B1A1A] data-[state=active]:shadow-sm">
+            <TabsTrigger value="commissions" className="rounded-lg data-[state=active]:bg-[#F8F7F5] data-[state=active]:text-[#1400FF] data-[state=active]:shadow-sm">
               Commissions
             </TabsTrigger>
           </TabsList>
@@ -863,7 +868,7 @@ const AgentCommercialDashboard = () => {
                                       )}
                                       <Button
                                         variant="ghost" size="sm"
-                                        className="h-8 w-8 p-0 text-muted-foreground hover:text-[#8B1A1A]"
+                                        className="h-8 w-8 p-0 text-muted-foreground hover:text-[#1400FF]"
                                         onClick={() => handleViewDetail(res)}
                                         title="Voir le détail"
                                       >
@@ -898,10 +903,10 @@ const AgentCommercialDashboard = () => {
                             <BarChart data={chartData} margin={{ top: 20, right: 30, left: 20, bottom: 5 }}>
                               <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="#e5e7eb" />
                               <XAxis dataKey="name" axisLine={false} tickLine={false} tick={{ fill: '#6b7280', fontSize: 12 }} dy={10} />
-                              <YAxis yAxisId="left" orientation="left" stroke="#8B1A1A" axisLine={false} tickLine={false} tick={{ fontSize: 12 }} />
+                              <YAxis yAxisId="left" orientation="left" stroke="#1400FF" axisLine={false} tickLine={false} tick={{ fontSize: 12 }} />
                               <Tooltip cursor={{ fill: '#f3f4f6' }} contentStyle={{ borderRadius: '12px', border: 'none', boxShadow: '0 4px 6px -1px rgb(0 0 0 / 0.1)' }} />
                               <Legend wrapperStyle={{ paddingTop: '20px' }} />
-                              <Bar yAxisId="left" dataKey="ventes" name="Nombre de ventes" fill="#8B1A1A" radius={[4, 4, 0, 0]} maxBarSize={50} />
+                              <Bar yAxisId="left" dataKey="ventes" name="Nombre de ventes" fill="#1400FF" radius={[4, 4, 0, 0]} maxBarSize={50} />
                             </BarChart>
                           </ResponsiveContainer>
                         ) : (
@@ -930,12 +935,12 @@ const AgentCommercialDashboard = () => {
                     <motion.div variants={fadeUp} custom={0}>
                       <Card className="border-none shadow-sm bg-white">
                         <CardContent className="p-6 flex items-center gap-4">
-                          <div className="w-12 h-12 rounded-xl bg-[#8B1A1A]/10 flex items-center justify-center text-[#8B1A1A]">
+                          <div className="w-12 h-12 rounded-xl bg-[#1400FF]/10 flex items-center justify-center text-[#1400FF]">
                             <BadgeDollarSign size={24} />
                           </div>
                           <div>
                             <p className="text-sm text-muted-foreground">Ce mois-ci</p>
-                            <p className="text-2xl font-bold text-[#8B1A1A]">
+                            <p className="text-2xl font-bold text-[#1400FF]">
                               {loadingCommissions ? '—' : commissionStats.totalThisMonth.toLocaleString('fr-SN')} <span className="text-sm font-normal">XOF</span>
                             </p>
                           </div>
@@ -943,14 +948,14 @@ const AgentCommercialDashboard = () => {
                       </Card>
                     </motion.div>
                     <motion.div variants={fadeUp} custom={1}>
-                      <Card className="border-none shadow-sm bg-[#8B1A1A] text-white">
+                      <Card className="border-none shadow-sm bg-[#1400FF] text-white">
                         <CardContent className="p-6 flex items-center gap-4">
-                          <div className="w-12 h-12 rounded-xl bg-white/10 flex items-center justify-center text-[#C8A96E]">
+                          <div className="w-12 h-12 rounded-xl bg-white/10 flex items-center justify-center text-[#D38918]">
                             <History size={24} />
                           </div>
                           <div>
                             <p className="text-sm text-white/80">Total cumulé</p>
-                            <p className="text-2xl font-bold text-[#C8A96E]">
+                            <p className="text-2xl font-bold text-[#D38918]">
                               {loadingCommissions ? '—' : commissionStats.totalAllTime.toLocaleString('fr-SN')} <span className="text-sm font-normal">XOF</span>
                             </p>
                           </div>
@@ -978,7 +983,7 @@ const AgentCommercialDashboard = () => {
                                 formatter={(v) => [`${Number(v).toLocaleString('fr-SN')} XOF`, 'Commission']}
                                 contentStyle={{ borderRadius: '12px', border: 'none', boxShadow: '0 4px 6px -1px rgb(0 0 0/0.1)' }}
                               />
-                              <Bar dataKey="montant" name="Commission (XOF)" fill="#C8A96E" radius={[4, 4, 0, 0]} maxBarSize={50} />
+                              <Bar dataKey="montant" name="Commission (XOF)" fill="#D38918" radius={[4, 4, 0, 0]} maxBarSize={50} />
                             </BarChart>
                           </ResponsiveContainer>
                         ) : (
@@ -1042,7 +1047,7 @@ const AgentCommercialDashboard = () => {
                                 >
                                   <TableCell className="font-medium text-sm">{label}</TableCell>
                                   <TableCell className="text-muted-foreground text-sm">{dateStr}</TableCell>
-                                  <TableCell className="font-bold text-[#8B1A1A]">{amount.toLocaleString('fr-SN')} XOF</TableCell>
+                                  <TableCell className="font-bold text-[#1400FF]">{amount.toLocaleString('fr-SN')} XOF</TableCell>
                                   <TableCell>{getCommissionStatusBadge(c.status)}</TableCell>
                                 </motion.tr>
                               );
@@ -1099,7 +1104,7 @@ const AgentCommercialDashboard = () => {
                 </div>
                 <div>
                   <p className="text-xs text-muted-foreground mb-1 flex items-center gap-1"><Wallet size={12}/> Prix Total</p>
-                  <p className="font-bold text-[#8B1A1A]">{(selectedReservation.prix_total || 0).toLocaleString('fr-SN')} XOF</p>
+                  <p className="font-bold text-[#1400FF]">{(selectedReservation.prix_total || 0).toLocaleString('fr-SN')} XOF</p>
                 </div>
               </div>
               <div>
@@ -1141,7 +1146,7 @@ const AgentCommercialDashboard = () => {
         <DialogContent className="max-w-lg">
           <DialogHeader>
             <DialogTitle className="text-[#280500] font-display text-xl flex items-center gap-2">
-              <Plus size={20} className="text-[#8B1A1A]" /> Nouvelle Réservation
+              <Plus size={20} className="text-[#1400FF]" /> Nouvelle Réservation
             </DialogTitle>
           </DialogHeader>
           <form onSubmit={handleSubmitReservation} className="space-y-4">
@@ -1213,7 +1218,7 @@ const AgentCommercialDashboard = () => {
             </div>
             <DialogFooter className="pt-2">
               <Button type="button" variant="outline" onClick={() => setShowNewForm(false)}>Annuler</Button>
-              <Button type="submit" className="bg-[#8B1A1A] hover:bg-[#8B1A1A]/90 text-white" disabled={submitting}>
+              <Button type="submit" className="bg-[#1400FF] hover:bg-[#1400FF]/90 text-white" disabled={submitting}>
                 {submitting ? <><Loader2 size={16} className="animate-spin mr-2" /> Création...</> : 'Créer la réservation'}
               </Button>
             </DialogFooter>

@@ -2,7 +2,7 @@ import { useState, useEffect, useCallback } from 'react';
 import { FileSignature, FileText, ExternalLink, CheckCircle, AlertCircle, Loader2 } from 'lucide-react';
 import { toast } from 'sonner';
 import pb from '@/lib/pocketbaseClient.js';
-import { SignatureCanvas } from './SuperAdminSignaturePage.jsx';
+import { SignatureCanvas } from '@/components/SignatureCanvas.jsx';
 
 // ---------------------------------------------------------------------------
 // Helpers
@@ -115,7 +115,7 @@ export default function ClientSignaturePage() {
   if (state === STATE.LOADING) {
     return (
       <div className="min-h-screen flex items-center justify-center bg-gray-50">
-        <Loader2 className="w-8 h-8 text-[#8B1A1A] animate-spin" />
+        <Loader2 className="w-8 h-8 text-[#1400FF] animate-spin" />
       </div>
     );
   }
@@ -129,7 +129,7 @@ export default function ClientSignaturePage() {
           <p className="text-gray-500 text-sm">{errorMsg}</p>
           <button
             onClick={fetchRequest}
-            className="mt-4 px-5 py-2 bg-[#8B1A1A] text-white rounded-lg text-sm hover:bg-[#a02020] transition-colors"
+            className="mt-4 px-5 py-2 bg-[#1400FF] text-white rounded-lg text-sm hover:bg-[#a02020] transition-colors"
           >
             Réessayer
           </button>
@@ -151,7 +151,7 @@ export default function ClientSignaturePage() {
           </p>
           <p className="mt-4 text-xs text-gray-400">
             Besoin d&apos;aide ?{' '}
-            <a href="mailto:contact@cpi-immobilier.com" className="text-[#8B1A1A] hover:underline">
+            <a href="mailto:contact@cpi-immobilier.com" className="text-[#1400FF] hover:underline">
               contact@cpi-immobilier.com
             </a>
           </p>
@@ -176,7 +176,7 @@ export default function ClientSignaturePage() {
           <p className="text-gray-400 text-sm">
             Signé le {new Date().toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' })}
           </p>
-          <div className="mt-6 p-4 bg-[#fdf6ec] border border-[#C8A96E]/30 rounded-xl text-sm text-gray-600">
+          <div className="mt-6 p-4 bg-[#F6F8FD] border border-[#D38918]/30 rounded-xl text-sm text-gray-600">
             Notre équipe a été notifiée. Vous pouvez retrouver l&apos;avancement de votre dossier dans votre tableau de bord.
           </div>
         </div>
@@ -191,7 +191,7 @@ export default function ClientSignaturePage() {
 
         {/* Header */}
         <div className="flex items-center gap-3 mb-8">
-          <div className="w-10 h-10 rounded-xl bg-[#8B1A1A] flex items-center justify-center">
+          <div className="w-10 h-10 rounded-xl bg-[#1400FF] flex items-center justify-center">
             <FileSignature className="w-5 h-5 text-white" />
           </div>
           <div>
@@ -204,7 +204,7 @@ export default function ClientSignaturePage() {
         <div className="bg-white rounded-2xl shadow-sm border border-gray-100 p-6 mb-6">
           <div className="flex items-start gap-4">
             <div className="w-12 h-12 rounded-xl bg-red-50 flex items-center justify-center shrink-0">
-              <FileText className="w-6 h-6 text-[#8B1A1A]" />
+              <FileText className="w-6 h-6 text-[#1400FF]" />
             </div>
             <div className="flex-1 min-w-0">
               <h2 className="font-semibold text-gray-800 mb-0.5 truncate">
@@ -222,7 +222,7 @@ export default function ClientSignaturePage() {
               href={documentUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="mt-4 flex items-center gap-2 text-sm text-[#8B1A1A] hover:underline font-medium"
+              className="mt-4 flex items-center gap-2 text-sm text-[#1400FF] hover:underline font-medium"
             >
               <ExternalLink className="w-4 h-4" />
               Consulter le document PDF
@@ -239,7 +239,7 @@ export default function ClientSignaturePage() {
 
           {saving ? (
             <div className="flex items-center justify-center py-12">
-              <Loader2 className="w-8 h-8 text-[#8B1A1A] animate-spin" />
+              <Loader2 className="w-8 h-8 text-[#1400FF] animate-spin" />
               <span className="ml-3 text-gray-500 text-sm">Enregistrement en cours...</span>
             </div>
           ) : (

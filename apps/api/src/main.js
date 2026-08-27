@@ -37,8 +37,22 @@ process.on('SIGTERM', async () => {
 });
 
 app.use(helmet());
+
+// CORS : « * » combiné à credentials:true est interdit par la spec et dangereux.
+// On construit une allowlist explicite depuis CORS_ORIGIN (séparé par des virgules),
+// en ignorant tout « * ». À défaut, on retombe sur les domaines de production connus.
+const allowedOrigins = (process.env.CORS_ORIGIN || '')
+	.split(',').map((o) => o.trim()).filter((o) => o && o !== '*');
+if (allowedOrigins.length === 0) {
+	allowedOrigins.push('https://cpi-chues.com', 'https://cpi-immobilier.com');
+}
 app.use(cors({
-	origin: process.env.CORS_ORIGIN,
+	origin(origin, cb) {
+		// Requêtes same-origin / server-to-server (sans en-tête Origin) autorisées.
+		if (!origin || allowedOrigins.includes(origin)) return cb(null, true);
+		logger.warn(`[cors] Origine refusée : ${origin}`);
+		return cb(new Error('Origine non autorisée par CORS'));
+	},
 	credentials: true,
 }));
 app.use(morgan('combined'));

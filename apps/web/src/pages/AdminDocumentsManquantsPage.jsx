@@ -4,7 +4,6 @@ import { Helmet } from 'react-helmet';
 import { Link, useNavigate } from 'react-router-dom';
 import { ArrowLeft, FileWarning, Search, Mail } from 'lucide-react';
 import pb from '@/lib/pocketbaseClient.js';
-import { useAuth } from '@/contexts/AuthContext.jsx';
 import { format } from 'date-fns';
 import { fr } from 'date-fns/locale';
 
@@ -17,8 +16,6 @@ import { toast } from 'sonner';
 
 const AdminDocumentsManquantsPage = () => {
   const navigate = useNavigate();
-  const { currentUser } = useAuth();
-  const isSuperAdmin = currentUser?.role === 'superadmin';
   const [dossiers, setDossiers] = useState([]);
   const [loading, setLoading] = useState(true);
   const [search, setSearch] = useState('');
@@ -135,7 +132,7 @@ const AdminDocumentsManquantsPage = () => {
                           <Mail size={14} className="mr-2" /> Relancer
                         </Button>
                         <Button asChild size="sm" variant="outline">
-                          <Link to={isSuperAdmin ? `/superadmin/inscriptions/${dossier.id}` : `/admin/inscriptions/${dossier.id}`}>Détails</Link>
+                          <Link to={`/admin/inscriptions/${dossier.id}`}>Détails</Link>
                         </Button>
                       </div>
                     </TableCell>

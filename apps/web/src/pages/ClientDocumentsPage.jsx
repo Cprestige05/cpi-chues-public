@@ -165,7 +165,7 @@ const DocSlot = ({ docType, existing, registrationId, userId, onUploaded, onSign
         <div className="flex items-start justify-between gap-3 flex-wrap">
           <div className="flex items-center gap-3 min-w-0">
             <div className="p-2 bg-white rounded-lg shadow-sm shrink-0">
-              <FileText size={20} className="text-[#8B1A1A]" />
+              <FileText size={20} className="text-[#1400FF]" />
             </div>
             <div className="min-w-0">
               <p className="font-semibold text-sm text-foreground">{docType.label}</p>
@@ -190,7 +190,7 @@ const DocSlot = ({ docType, existing, registrationId, userId, onUploaded, onSign
             {needsSignature && (
               <Button
                 size="sm"
-                className="h-8 text-xs bg-[#8B1A1A] hover:bg-[#a02020] gap-1"
+                className="h-8 text-xs bg-[#1400FF] hover:bg-[#a02020] gap-1"
                 onClick={() => onSign(existing)}
               >
                 <PenLine size={12} /> Signer
@@ -209,7 +209,7 @@ const DocSlot = ({ docType, existing, registrationId, userId, onUploaded, onSign
 
   // Upload zone
   return (
-    <div className="rounded-xl border-2 border-dashed border-border bg-muted/20 p-4 hover:border-[#8B1A1A]/40 hover:bg-muted/30 transition-all">
+    <div className="rounded-xl border-2 border-dashed border-border bg-muted/20 p-4 hover:border-[#1400FF]/40 hover:bg-muted/30 transition-all">
       <div className="flex items-center gap-2 mb-3 flex-wrap">
         <span className="font-semibold text-sm text-foreground">{docType.label}</span>
         <span className="text-xs text-muted-foreground">— {docType.description}</span>
@@ -220,8 +220,8 @@ const DocSlot = ({ docType, existing, registrationId, userId, onUploaded, onSign
 
       {pendingFile ? (
         <div className="space-y-3">
-          <div className="flex items-center gap-3 p-3 bg-white rounded-lg border border-[#8B1A1A]/20">
-            <FileText size={20} className="text-[#8B1A1A] shrink-0" />
+          <div className="flex items-center gap-3 p-3 bg-white rounded-lg border border-[#1400FF]/20">
+            <FileText size={20} className="text-[#1400FF] shrink-0" />
             <div className="flex-1 min-w-0">
               <p className="text-sm font-medium truncate">{pendingFile.name}</p>
               <p className="text-xs text-muted-foreground">{(pendingFile.size / 1024 / 1024).toFixed(2)} Mo</p>
@@ -234,7 +234,7 @@ const DocSlot = ({ docType, existing, registrationId, userId, onUploaded, onSign
             <Button
               onClick={handleUpload}
               disabled={uploading || !registrationId}
-              className="flex-1 gap-2 bg-[#8B1A1A] hover:bg-[#a02020] h-9 text-sm"
+              className="flex-1 gap-2 bg-[#1400FF] hover:bg-[#a02020] h-9 text-sm"
             >
               {uploading
                 ? <><Loader2 size={14} className="animate-spin" /> Envoi en cours...</>
@@ -252,14 +252,18 @@ const DocSlot = ({ docType, existing, registrationId, userId, onUploaded, onSign
         </div>
       ) : (
         <div
-          className="flex flex-col items-center justify-center gap-2 py-6 cursor-pointer"
+          role="button"
+          tabIndex={0}
+          aria-label={`Téléverser : ${docType.description || docType.label || 'document'}`}
+          className="flex flex-col items-center justify-center gap-2 py-6 cursor-pointer rounded-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
           onClick={() => inputRef.current?.click()}
+          onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); inputRef.current?.click(); } }}
           onDragOver={e => e.preventDefault()}
           onDrop={handleDrop}
         >
           <CloudUpload size={32} className="text-muted-foreground/50" />
           <p className="text-sm text-muted-foreground text-center">
-            <span className="text-[#8B1A1A] font-semibold">Cliquez</span> ou glissez votre fichier ici
+            <span className="text-[#1400FF] font-semibold">Cliquez</span> ou glissez votre fichier ici
           </p>
           <p className="text-xs text-muted-foreground/70">{docType.description}</p>
         </div>
@@ -284,7 +288,7 @@ const DocumentChecklist = ({ docTypes, getDocByType }) => {
     <Card className="border-border shadow-sm">
       <CardHeader className="pb-3">
         <CardTitle className="flex items-center gap-2 text-base">
-          <CheckCircle size={18} className="text-[#8B1A1A]" />
+          <CheckCircle size={18} className="text-[#1400FF]" />
           État de votre dossier
         </CardTitle>
         <CardDescription>
@@ -636,8 +640,8 @@ const ClientDocumentsPage = () => {
           <div className="flex items-start justify-between gap-4 flex-wrap">
             <div>
               <CardTitle className="flex items-center gap-2">
-                <Upload size={20} className="text-[#8B1A1A]" />
-                Documents CBAO requis
+                <Upload size={20} className="text-[#1400FF]" />
+                Documents bancaires requis
               </CardTitle>
               <CardDescription className="mt-1">
                 Cliquez dans chaque case pour uploader le document correspondant. L&apos;envoi est immédiat.
@@ -651,7 +655,7 @@ const ClientDocumentsPage = () => {
           {/* Progress bar */}
           <div className="mt-3 h-2 bg-muted rounded-full overflow-hidden">
             <div
-              className="h-full bg-[#8B1A1A] rounded-full transition-all duration-700"
+              className="h-full bg-[#1400FF] rounded-full transition-all duration-700"
               style={{ width: `${progressPct}%` }}
             />
           </div>
@@ -691,8 +695,8 @@ const ClientDocumentsPage = () => {
                 {registration.idDocument && (
                   <div className="flex items-center justify-between p-4 bg-muted/30 rounded-xl border border-border">
                     <div className="flex items-center gap-3">
-                      <div className="p-2 bg-[#8B1A1A]/10 rounded-lg">
-                        <FileText size={18} className="text-[#8B1A1A]" />
+                      <div className="p-2 bg-[#1400FF]/10 rounded-lg">
+                        <FileText size={18} className="text-[#1400FF]" />
                       </div>
                       <span className="font-medium text-sm">Pièce d&apos;identité</span>
                     </div>
@@ -706,8 +710,8 @@ const ClientDocumentsPage = () => {
                 {registration.salarySlip && (
                   <div className="flex items-center justify-between p-4 bg-muted/30 rounded-xl border border-border">
                     <div className="flex items-center gap-3">
-                      <div className="p-2 bg-[#8B1A1A]/10 rounded-lg">
-                        <FileText size={18} className="text-[#8B1A1A]" />
+                      <div className="p-2 bg-[#1400FF]/10 rounded-lg">
+                        <FileText size={18} className="text-[#1400FF]" />
                       </div>
                       <span className="font-medium text-sm">Bulletin de salaire</span>
                     </div>
@@ -744,8 +748,8 @@ const ClientDocumentsPage = () => {
                   return (
                     <div key={doc.id} className="flex items-center justify-between p-4 bg-muted/30 rounded-xl border border-border gap-3 flex-wrap">
                       <div className="flex items-center gap-3 min-w-0">
-                        <div className="p-2 bg-[#C8A96E]/15 rounded-lg shrink-0">
-                          <FileText size={18} className="text-[#C8A96E]" />
+                        <div className="p-2 bg-[#D38918]/15 rounded-lg shrink-0">
+                          <FileText size={18} className="text-[#D38918]" />
                         </div>
                         <div className="min-w-0">
                           <p className="font-medium text-sm truncate">{doc.nom || doc.fileName}</p>
@@ -766,7 +770,7 @@ const ClientDocumentsPage = () => {
                         {needsSig && (
                           <Button
                             size="sm"
-                            className="h-8 text-xs bg-[#8B1A1A] hover:bg-[#a02020] gap-1"
+                            className="h-8 text-xs bg-[#1400FF] hover:bg-[#a02020] gap-1"
                             onClick={() => handleOpenSign(doc)}
                           >
                             <PenLine size={12} /> Signer

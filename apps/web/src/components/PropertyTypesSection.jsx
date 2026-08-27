@@ -63,7 +63,7 @@ const PropertyTypesSection = () => {
                 </table>
               </div>
               
-              <p className="text-sm text-muted-foreground italic mb-8">* Estimation sur 7 ans via financement CBAO, soumise à conditions.</p>
+              <p className="text-sm text-muted-foreground italic mb-8">* Estimation sur 7 ans via financement bancaire partenaire, soumise à conditions.</p>
               
               <div className="text-center">
                 <a href="#registration" className="btn-primary text-lg px-10">

@@ -77,7 +77,7 @@ const ClientOnboarding = () => {
               key={i}
               onClick={() => setStep(i)}
               className={`w-2.5 h-2.5 rounded-full transition-all ${
-                i === step ? 'bg-[#8B1A1A] w-6' : 'bg-border'
+                i === step ? 'bg-[#1400FF] w-6' : 'bg-border'
               }`}
             />
           ))}
@@ -99,7 +99,7 @@ const ClientOnboarding = () => {
             <Button
               size="sm"
               onClick={finish}
-              className="bg-[#8B1A1A] hover:bg-[#6e1515] text-white gap-1"
+              className="bg-[#1400FF] hover:bg-[#6e1515] text-white gap-1"
             >
               Commencer
             </Button>
@@ -107,7 +107,7 @@ const ClientOnboarding = () => {
             <Button
               size="sm"
               onClick={() => setStep(s => s + 1)}
-              className="bg-[#8B1A1A] hover:bg-[#6e1515] text-white gap-1"
+              className="bg-[#1400FF] hover:bg-[#6e1515] text-white gap-1"
             >
               Suivant <ChevronRight size={16} />
             </Button>

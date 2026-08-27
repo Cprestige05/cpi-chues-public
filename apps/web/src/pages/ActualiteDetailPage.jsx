@@ -11,9 +11,7 @@ import pb from '@/lib/pocketbaseClient.js';
 import Header from '@/components/Header.jsx';
 import Footer from '@/components/Footer.jsx';
 import { slugify } from '@/pages/ActualitesPage.jsx';
-
-const BURGUNDY = '#8B1A1A';
-const GOLD     = '#C8A96E';
+import { BURGUNDY, GOLD } from '@/lib/motion.js';
 
 const CAT_COLORS = {
   'Annonce':      { bg: '#FFF3E0', color: '#E65100' },
@@ -260,7 +258,7 @@ export default function ActualiteDetailPage() {
         <Header />
         <div className="min-h-screen flex items-center justify-center bg-gray-50 pt-20">
           <div className="text-center">
-            <div className="w-10 h-10 rounded-full border-4 border-gray-200 border-t-[#8B1A1A] animate-spin mx-auto mb-4" />
+            <div className="w-10 h-10 rounded-full border-4 border-gray-200 border-t-[#1400FF] animate-spin mx-auto mb-4" />
             <p className="text-gray-500 text-sm">Chargement de l'article…</p>
           </div>
         </div>
@@ -366,7 +364,7 @@ export default function ActualiteDetailPage() {
       <Header />
 
       {/* ── Hero / Cover ────────────────────────────────────────────────────── */}
-      <div className="relative pt-16" style={{ background: `linear-gradient(135deg, #1C0A10, #25101A)` }}>
+      <div className="relative pt-16" style={{ background: `linear-gradient(135deg, #150E3D, #1E0A4A)` }}>
         <div
           className="absolute top-0 left-0 right-0 h-[2px]"
           style={{ background: `linear-gradient(90deg, transparent, ${GOLD}, transparent)`, opacity: 0.6 }}
@@ -382,7 +380,7 @@ export default function ActualiteDetailPage() {
               className="w-full h-full object-cover"
               style={{ opacity: 0.55 }}
             />
-            <div className="absolute inset-0 bg-gradient-to-t from-[#1C0A10] via-[#1C0A10]/40 to-transparent" />
+            <div className="absolute inset-0 bg-gradient-to-t from-[#150E3D] via-[#150E3D]/40 to-transparent" />
             {/* Hint overlay */}
             <div className="absolute top-4 right-4 flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-medium text-white/80" style={{ background: 'rgba(0,0,0,0.4)' }}>
               <ImageIcon size={12} /> Cliquer pour agrandir
@@ -445,7 +443,7 @@ export default function ActualiteDetailPage() {
       </div>
 
       {/* ── Main content ─────────────────────────────────────────────────────── */}
-      <main className="max-w-3xl mx-auto px-5 py-10">
+      <main id="main-content" tabIndex={-1} className="max-w-3xl mx-auto px-5 py-10">
 
         {/* ── Meta bar ──────────────────────────────────────────────────────── */}
         <div className="flex flex-wrap items-center gap-4 text-sm text-gray-500 mb-8 pb-6 border-b border-gray-100">
@@ -459,7 +457,7 @@ export default function ActualiteDetailPage() {
           )}
           <button
             onClick={() => handleShare(article.titre)}
-            className="ml-auto flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-gray-200 hover:border-[#8B1A1A] hover:text-[#8B1A1A] transition-all text-xs font-medium"
+            className="ml-auto flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-gray-200 hover:border-[#1400FF] hover:text-[#1400FF] transition-all text-xs font-medium"
           >
             <Share2 size={13} /> Partager
           </button>
@@ -608,7 +606,7 @@ export default function ActualiteDetailPage() {
           />
           <p className="font-bold text-gray-900 text-lg mb-2">Intéressé par nos programmes ?</p>
           <p className="text-sm text-gray-600 mb-5 max-w-sm mx-auto leading-relaxed">
-            Rejoignez les enseignants du Sénégal qui accèdent à la propriété grâce au programme CPI–CHUES–CBAO.
+            Rejoignez les enseignants du Sénégal qui accèdent à la propriété grâce au programme CPI, CHUES et nos banques partenaires.
           </p>
           <div className="flex flex-col sm:flex-row items-center justify-center gap-3">
             <Link
@@ -655,7 +653,7 @@ export default function ActualiteDetailPage() {
                       <span className="text-xs font-medium px-2 py-0.5 rounded-full" style={{ background: relCatSty.bg, color: relCatSty.color }}>
                         {rel.categorie}
                       </span>
-                      <p className="text-sm font-semibold text-gray-800 mt-1 line-clamp-2 group-hover:text-[#8B1A1A] transition-colors">
+                      <p className="text-sm font-semibold text-gray-800 mt-1 line-clamp-2 group-hover:text-[#1400FF] transition-colors">
                         {rel.titre}
                       </p>
                     </div>
@@ -670,7 +668,7 @@ export default function ActualiteDetailPage() {
         <div className="pt-6 border-t border-gray-100">
           <Link
             to="/actualites"
-            className="inline-flex items-center gap-2 text-gray-500 hover:text-[#8B1A1A] font-medium text-sm transition-colors"
+            className="inline-flex items-center gap-2 text-gray-500 hover:text-[#1400FF] font-medium text-sm transition-colors"
           >
             <ArrowLeft size={15} /> Retour à toutes les actualités
           </Link>

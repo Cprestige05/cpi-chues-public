@@ -15,7 +15,7 @@ const TestimonialsSection = () => {
       name: "Moussa Sarr",
       role: "Instituteur — Académie de Thiès",
       initials: "MS",
-      text: "Le processus est d'une transparence totale. L'accompagnement pour le financement avec la CBAO a été grandement facilité par l'équipe CPI. Je recommande vivement."
+      text: "Le processus est d'une transparence totale. L'accompagnement pour le financement avec la banque partenaire a été grandement facilité par l'équipe CPI. Je recommande vivement."
     },
     {
       name: "Aminata Ndiaye",

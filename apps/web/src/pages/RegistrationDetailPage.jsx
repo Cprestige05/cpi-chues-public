@@ -1,5 +1,6 @@
 
 import React, { useState, useEffect } from 'react';
+import { formatXOF } from '@/lib/utils';
 import { useParams, useNavigate, Link } from 'react-router-dom';
 import { Helmet } from 'react-helmet';
 import { useAuth } from '@/contexts/AuthContext.jsx';
@@ -8,7 +9,7 @@ import {
   CheckCircle, Loader2, Save, FileSignature, Ban, ThumbsUp, AlertTriangle, RefreshCw, XCircle,
   ShoppingBag, Clock, ShieldCheck, ShieldX, UserCog, HardHat, Info,
   Phone, Mail, Building2, Briefcase, GraduationCap, Calendar, Hash,
-  Wallet, TrendingUp, Globe, Home, Star, Gift, ChevronRight, Upload, Lock
+  Wallet, TrendingUp, Globe, Home, Star, Gift, ChevronRight, Upload, Lock, Landmark
 } from 'lucide-react';
 import { Badge } from '@/components/ui/badge';
 import pb from '@/lib/pocketbaseClient.js';
@@ -25,15 +26,15 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import { PARTNER_BANKS } from '@/lib/partnerBanks.js';
 
 const RegistrationDetailPage = () => {
   const { id } = useParams();
   const navigate = useNavigate();
   const { currentUser } = useAuth();
   
-  const isSuperAdmin = currentUser?.role === 'superadmin';
   const isAdmin = currentUser?.role === 'admin';
-  const canEditNotes = isSuperAdmin || isAdmin;
+  const canEditNotes = isAdmin;
   
   const [reg, setReg] = useState(null);
   const [loading, setLoading] = useState(true);
@@ -45,6 +46,8 @@ const RegistrationDetailPage = () => {
   const [docsManquants, setDocsManquants] = useState('');
   const [matriculeChues, setMatriculeChues] = useState('');
   const [savingMatricule, setSavingMatricule] = useState(false);
+  const [banqueCbao, setBanqueCbao] = useState('');
+  const [savingBanque, setSavingBanque] = useState(false);
 
   // Modals state
   const [signModalOpen, setSignModalOpen] = useState(false);
@@ -103,6 +106,7 @@ const RegistrationDetailPage = () => {
       setNotesAdmin(data.notes_admin || '');
       setDocsManquants(data.documents_manquants || '');
       setMatriculeChues(data.matricule_chues || '');
+      setBanqueCbao(data.banque_cbao || '');
     } catch (err) {
       logPermissionError('RegistrationDetail', err);
       if (err.status === 404) {
@@ -146,8 +150,7 @@ const RegistrationDetailPage = () => {
       const filtered = list.filter(u =>
         u.role === 'admin' ||
         u.role === 'agent_commercial' ||
-        u.role === 'commercial' ||
-        u.role === 'superadmin'
+        u.role === 'commercial'
       );
       // If no agents found with role filter, fall back to all non-client users
       setAgents(filtered.length > 0 ? filtered : list.filter(u => u.role !== 'user'));
@@ -287,18 +290,12 @@ const RegistrationDetailPage = () => {
     if (!bien) return;
     setAffectingBien(true);
     try {
-      // 1. Mark bien as reserved — try 'réservé' first, fallback to 'reserve'
-      try {
-        await pb.collection('biens').update(bien.id, {
-          statut: 'réservé',
-          registrationId: reg.id
-        }, { $autoCancel: false });
-      } catch (_) {
-        await pb.collection('biens').update(bien.id, {
-          statut: 'reserve',
-          registrationId: reg.id
-        }, { $autoCancel: false });
-      }
+      // 1. Mark bien as reserved ('reserve' is the only valid enum value)
+      await pb.collection('biens').update(bien.id, {
+        statut: 'reserve',
+        registrationId: reg.id,
+        client_id: reg.userId || '',
+      }, { $autoCancel: false });
 
       // 2. Sync registration with programme & type de bien from the bien
       const progExpanded = bien.expand?.programId;
@@ -580,6 +577,20 @@ const RegistrationDetailPage = () => {
     }
   };
 
+  const handleSaveBanque = async () => {
+    setSavingBanque(true);
+    try {
+      await pb.collection('registrations').update(reg.id, { banque_cbao: banqueCbao.trim() }, { $autoCancel: false });
+      toast.success(banqueCbao.trim() ? `Banque partenaire enregistrée : ${banqueCbao.trim()}` : "Banque partenaire réinitialisée.");
+      fetchDetails();
+    } catch (error) {
+      logError('RegistrationDetail', 'Failed to update banque_cbao', error);
+      toast.error("Erreur lors de l'enregistrement de la banque partenaire.");
+    } finally {
+      setSavingBanque(false);
+    }
+  };
+
   const handleAddDocuments = async () => {
     try {
       await pb.collection('registrations').update(reg.id, { documents_manquants: docsManquants }, { $autoCancel: false });
@@ -738,7 +749,7 @@ const RegistrationDetailPage = () => {
               </Button>
               <div className={`w-14 h-14 rounded-2xl flex items-center justify-center text-white text-xl font-bold shadow-sm shrink-0 ${
                 isRejected ? 'bg-red-500' : reg.status === 'Commande créée' ? 'bg-green-600' :
-                reg.status === 'En traitement' ? 'bg-blue-600' : 'bg-[#8B1A1A]'
+                reg.status === 'En traitement' ? 'bg-blue-600' : 'bg-[#1400FF]'
               }`}>
                 {(reg.lastName?.[0]||'?').toUpperCase()}{(reg.firstName?.[0]||'').toUpperCase()}
               </div>
@@ -1012,12 +1023,12 @@ const RegistrationDetailPage = () => {
                                 <Eye size={11}/> Voir
                               </a>
                             </Button>
-                            {(isSuperAdmin || isAdmin) && statut !== 'valide' && (
+                            {isAdmin && statut !== 'valide' && (
                               <Button size="sm" className="h-7 px-2.5 text-xs bg-green-600 hover:bg-green-700 text-white gap-1" onClick={() => handleValidateDoc(doc)}>
                                 <ShieldCheck size={11}/> Valider
                               </Button>
                             )}
-                            {(isSuperAdmin || isAdmin) && statut !== 'rejete' && (
+                            {isAdmin && statut !== 'rejete' && (
                               <Button size="sm" variant="outline" className="h-7 px-2.5 text-xs border-red-200 text-red-600 hover:bg-red-50 gap-1" onClick={() => openRejectModal(doc)}>
                                 <ShieldX size={11}/> Rejeter
                               </Button>
@@ -1123,7 +1134,7 @@ const RegistrationDetailPage = () => {
                     </div>
                   ))}
 
-                  {/* N° Accréditif CHUES — éditable par SuperAdmin / Admin */}
+                  {/* N° Accréditif CHUES — éditable par l'Administrateur */}
                   <div className="flex items-center gap-2.5 pt-1">
                     <span className="text-muted-foreground shrink-0 mt-px"><Hash size={13}/></span>
                     <span className="text-xs text-muted-foreground w-28 shrink-0">N° Accréditif CHUES</span>
@@ -1151,6 +1162,44 @@ const RegistrationDetailPage = () => {
                     ) : (
                       <span className="text-xs flex-1 min-w-0 font-medium text-foreground font-mono bg-muted px-1.5 py-0.5 rounded text-[11px]">
                         {reg.matricule_chues || '—'}
+                      </span>
+                    )}
+                  </div>
+
+                  {/* Banque partenaire du dossier — pilote la fiche contact côté client */}
+                  <div className="flex items-center gap-2.5 pt-1">
+                    <span className="text-muted-foreground shrink-0 mt-px"><Landmark size={13}/></span>
+                    <span className="text-xs text-muted-foreground w-28 shrink-0">Banque partenaire</span>
+                    {canEditNotes ? (
+                      <div className="flex-1 min-w-0 flex items-center gap-1.5">
+                        <select
+                          value={banqueCbao}
+                          onChange={(e) => setBanqueCbao(e.target.value)}
+                          className="flex-1 min-w-0 text-[11px] font-medium bg-muted border border-border rounded px-1.5 py-1 focus:outline-none focus:ring-1 focus:ring-primary"
+                        >
+                          <option value="">— Non renseignée —</option>
+                          {Object.values(PARTNER_BANKS).map((b) => (
+                            <option key={b.key} value={b.name}>{b.name}</option>
+                          ))}
+                          {banqueCbao && !Object.values(PARTNER_BANKS).some((b) => b.name === banqueCbao) && (
+                            <option value={banqueCbao}>{banqueCbao} (hors répertoire)</option>
+                          )}
+                        </select>
+                        {banqueCbao.trim() !== (reg.banque_cbao || '') && (
+                          <button
+                            type="button"
+                            onClick={handleSaveBanque}
+                            disabled={savingBanque}
+                            className="inline-flex items-center gap-1 text-[11px] font-semibold bg-primary text-primary-foreground px-2 py-1 rounded hover:opacity-90 disabled:opacity-50 shrink-0"
+                          >
+                            {savingBanque ? <Loader2 size={11} className="animate-spin"/> : <Save size={11}/>}
+                            Enregistrer
+                          </button>
+                        )}
+                      </div>
+                    ) : (
+                      <span className="text-xs flex-1 min-w-0 font-medium text-foreground">
+                        {reg.banque_cbao || '—'}
                       </span>
                     )}
                   </div>
@@ -1252,7 +1301,7 @@ const RegistrationDetailPage = () => {
             )}
 
             {/* ═══ BANNIÈRE ATTRIBUTION ════════════════════════════════════ */}
-            {isSuperAdmin && (!reg.program || !reg.typologie_choisie) && !isRejected && (
+            {isAdmin && (!reg.program || !reg.typologie_choisie) && !isRejected && (
               <div className="rounded-2xl border border-amber-200 bg-gradient-to-r from-amber-50 to-orange-50 p-4 shadow-sm">
                 <div className="flex items-center justify-between flex-wrap gap-3">
                   <div className="flex items-center gap-3">
@@ -1428,7 +1477,7 @@ const RegistrationDetailPage = () => {
           <div className="space-y-5">
 
             {/* Agent Assignment */}
-            {(isSuperAdmin || isAdmin) && (
+            {isAdmin && (
               <div className="bg-card border border-border rounded-2xl overflow-hidden shadow-sm">
                 <div className="bg-gradient-to-r from-slate-50 to-slate-50/30 border-b border-slate-100 px-5 py-3 flex items-center gap-2">
                   <div className="w-7 h-7 bg-slate-100 rounded-lg flex items-center justify-center">
@@ -1466,7 +1515,7 @@ const RegistrationDetailPage = () => {
             )}
 
             {/* Actions de Validation */}
-            {isSuperAdmin && (
+            {isAdmin && (
               <div className="bg-card border border-border rounded-2xl overflow-hidden shadow-sm sticky top-24">
                 <div className="bg-gradient-to-r from-primary/5 to-primary/0 border-b border-primary/10 px-5 py-3 flex items-center gap-2">
                   <div className="w-7 h-7 bg-primary/10 rounded-lg flex items-center justify-center">
@@ -1603,6 +1652,22 @@ const RegistrationDetailPage = () => {
           </DialogHeader>
           <div className="space-y-4 py-4">
             <div className="space-y-2">
+              <Label>Banque partenaire du financement</Label>
+              <select
+                value={banqueCbao}
+                onChange={(e) => setBanqueCbao(e.target.value)}
+                className="w-full text-sm bg-background border border-border rounded-md px-3 py-2 focus:outline-none focus:ring-2 focus:ring-primary"
+              >
+                <option value="">— Sélectionner la banque —</option>
+                {Object.values(PARTNER_BANKS).map((b) => (
+                  <option key={b.key} value={b.name}>{b.name}</option>
+                ))}
+                {banqueCbao && !Object.values(PARTNER_BANKS).some((b) => b.name === banqueCbao) && (
+                  <option value={banqueCbao}>{banqueCbao} (hors répertoire)</option>
+                )}
+              </select>
+            </div>
+            <div className="space-y-2">
               <Label>Numéro d'accord / Référence</Label>
               <Input value={signData.accord_cbao_numero} onChange={e => setSignData({...signData, accord_cbao_numero: e.target.value})} placeholder="Ex: CONV-2026-001" />
             </div>
@@ -1627,11 +1692,12 @@ const RegistrationDetailPage = () => {
           <DialogFooter>
             <Button variant="outline" onClick={() => setSignModalOpen(false)}>Annuler</Button>
             <Button 
-              onClick={() => handleChangeStatus('Signé', { 
+              onClick={() => handleChangeStatus('Signé', {
                 date_signe: new Date().toISOString(),
-                accord_cbao_numero: signData.accord_cbao_numero, 
-                date_signature: signData.date_signature 
-              })} 
+                accord_cbao_numero: signData.accord_cbao_numero,
+                date_signature: signData.date_signature,
+                banque_cbao: banqueCbao.trim(),
+              })}
               disabled={processing || !signData.accord_cbao_numero || !signData.convention_url}
             >
               {processing ? <Loader2 className="animate-spin mr-2" size={16} /> : null}
@@ -1717,7 +1783,7 @@ const RegistrationDetailPage = () => {
                     <SelectContent>
                       {orderLots.map(l => (
                         <SelectItem key={l.id} value={l.id}>
-                          Lot {l.numero_lot} — {l.typologie} — {l.surface ? `${l.surface} m²` : ''} — {new Intl.NumberFormat('fr-SN', { style: 'currency', currency: 'XOF', maximumFractionDigits: 0 }).format(l.prix || 0)}
+                          Lot {l.numero_lot} — {l.typologie} — {l.surface ? `${l.surface} m²` : ''} — {formatXOF(l.prix || 0)}
                         </SelectItem>
                       ))}
                     </SelectContent>
@@ -1739,7 +1805,7 @@ const RegistrationDetailPage = () => {
               />
               {orderForm.totalPrice && (
                 <p className="text-xs text-muted-foreground">
-                  = {new Intl.NumberFormat('fr-SN', { style: 'currency', currency: 'XOF', maximumFractionDigits: 0 }).format(Number(orderForm.totalPrice) || 0)}
+                  = {formatXOF(Number(orderForm.totalPrice) || 0)}
                 </p>
               )}
             </div>
@@ -1773,12 +1839,12 @@ const RegistrationDetailPage = () => {
                 <p className="text-fuchsia-800">Client : <strong>{reg?.lastName} {reg?.firstName}</strong></p>
                 <p className="text-fuchsia-800">Programme : <strong>{orderProgrammes.find(p => p.id === orderForm.programId)?.titre}</strong></p>
                 {orderForm.lotId && <p className="text-fuchsia-800">Lot : <strong>{orderLots.find(l => l.id === orderForm.lotId)?.numero_lot}</strong></p>}
-                <p className="text-fuchsia-800">Prix total : <strong>{new Intl.NumberFormat('fr-SN', { style: 'currency', currency: 'XOF', maximumFractionDigits: 0 }).format(Number(orderForm.totalPrice))}</strong></p>
+                <p className="text-fuchsia-800">Prix total : <strong>{formatXOF(Number(orderForm.totalPrice))}</strong></p>
                 {orderForm.duration_mois && Number(orderForm.totalPrice) > 0 && (
                   <>
                     <p className="text-fuchsia-800">Durée : <strong>{orderForm.duration_mois} mois</strong></p>
                     <p className="text-fuchsia-800 font-semibold border-t border-fuchsia-200 pt-1 mt-1">
-                      Mensualité estimée : <strong className="text-fuchsia-900">{new Intl.NumberFormat('fr-SN', { style: 'currency', currency: 'XOF', maximumFractionDigits: 0 }).format(Math.round(Number(orderForm.totalPrice) / (parseInt(orderForm.duration_mois) || 120)))}</strong>
+                      Mensualité estimée : <strong className="text-fuchsia-900">{formatXOF(Math.round(Number(orderForm.totalPrice) / (parseInt(orderForm.duration_mois) || 120)))}</strong>
                     </p>
                     <p className="text-xs text-fuchsia-600">✅ L'échéancier complet sera généré automatiquement.</p>
                   </>

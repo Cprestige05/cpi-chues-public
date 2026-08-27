@@ -10,8 +10,8 @@ const faqData = {
     { q: "Combien de temps prend l'inscription?", a: "Environ 5 minutes." }
   ],
   dashboard: [
-    { q: "Que signifie Pré-approuvé?", a: "Votre dossier a été validé par CPI, en attente de CBAO." },
-    { q: "Combien de temps prend la validation CBAO?", a: "Entre 5 et 10 jours ouvrables." },
+    { q: "Que signifie Pré-approuvé?", a: "Votre dossier a été validé par CPI, en attente de la banque partenaire." },
+    { q: "Combien de temps prend la validation bancaire?", a: "Entre 5 et 10 jours ouvrables." },
     { q: "Puis-je modifier mon dossier après l'inscription?", a: "Oui, tant qu'il n'est pas signé." }
   ],
   documents: [

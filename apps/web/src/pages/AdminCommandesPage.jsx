@@ -1,6 +1,7 @@
 
 import React, { useState, useEffect, useMemo } from 'react';
 import { Helmet } from 'react-helmet';
+import { formatXOF } from '@/lib/utils';
 import { Link } from 'react-router-dom';
 import { Search, Loader2, Eye, AlertTriangle } from 'lucide-react';
 import { toast } from 'sonner';
@@ -114,9 +115,7 @@ const AdminCommandesPage = () => {
     });
   }, [orders, searchTerm]);
 
-  const formatCurrency = (amount) => {
-    return new Intl.NumberFormat('fr-SN', { style: 'currency', currency: 'XOF', maximumFractionDigits: 0 }).format(amount || 0);
-  };
+  const formatCurrency = formatXOF;
 
   const getStatusBadge = (status) => {
     switch (status) {

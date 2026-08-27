@@ -54,7 +54,7 @@ function absoluteDate(dateStr) {
 }
 
 const AVATAR_COLORS = [
-  '#8B1A1A',
+  '#1400FF',
   '#1A5C8B',
   '#1A8B4E',
   '#8B6B1A',
@@ -72,10 +72,10 @@ function avatarColor(str) {
 
 // ── NoteCard ───────────────────────────────────────────────────────────────────
 
-function NoteCard({ note, currentUser, isSuperAdmin, onPin, onDelete }) {
+function NoteCard({ note, currentUser, isAdmin, onPin, onDelete }) {
   const isPinned = note.isPinned;
   const canDelete =
-    isSuperAdmin || note.authorEmail === currentUser?.email;
+    isAdmin || note.authorEmail === currentUser?.email;
 
   return (
     <div
@@ -153,7 +153,7 @@ function NoteCard({ note, currentUser, isSuperAdmin, onPin, onDelete }) {
 // ── Main Component ─────────────────────────────────────────────────────────────
 
 export default function InternalNotesPanel({ registrationId, registrationName }) {
-  const { currentUser, isSuperAdmin } = useAuth();
+  const { currentUser, isAdmin } = useAuth();
 
   const [notes, setNotes] = useState([]);
   const [loading, setLoading] = useState(true);
@@ -354,7 +354,7 @@ export default function InternalNotesPanel({ registrationId, registrationName })
               <Badge
                 variant="secondary"
                 className="ml-1 text-xs font-bold"
-                style={{ backgroundColor: '#8B1A1A', color: '#fff' }}
+                style={{ backgroundColor: '#1400FF', color: '#fff' }}
               >
                 {notes.length}
               </Badge>
@@ -394,7 +394,7 @@ export default function InternalNotesPanel({ registrationId, registrationName })
             rows={2}
             disabled={submitting}
             className="w-full resize-none overflow-hidden rounded-xl border border-gray-200 px-3 py-2.5 text-sm
-              focus:outline-none focus:ring-2 focus:ring-[#8B1A1A]/30 focus:border-[#8B1A1A]
+              focus:outline-none focus:ring-2 focus:ring-[#1400FF]/30 focus:border-[#1400FF]
               placeholder:text-gray-400 transition-all duration-150 disabled:opacity-60"
             onKeyDown={(e) => {
               if (e.key === 'Enter' && !e.shiftKey) {
@@ -409,7 +409,7 @@ export default function InternalNotesPanel({ registrationId, registrationName })
               disabled={!content.trim() || submitting}
               size="sm"
               className="h-8 text-sm text-white gap-1.5"
-              style={{ backgroundColor: '#8B1A1A' }}
+              style={{ backgroundColor: '#1400FF' }}
             >
               {submitting ? (
                 <Loader2 className="w-3.5 h-3.5 animate-spin" />
@@ -455,7 +455,7 @@ export default function InternalNotesPanel({ registrationId, registrationName })
                 key={note.id}
                 note={note}
                 currentUser={currentUser}
-                isSuperAdmin={isSuperAdmin}
+                isAdmin={isAdmin}
                 onPin={handlePin}
                 onDelete={handleDelete}
               />

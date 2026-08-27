@@ -6,10 +6,7 @@ import { BookOpen, Calendar, Eye, Tag, Pin, Search, ChevronRight, Newspaper, Ale
 import pb from '@/lib/pocketbaseClient.js';
 import Header from '@/components/Header.jsx';
 import Footer from '@/components/Footer.jsx';
-import { HERO_OVERLAY } from '@/lib/motion.js';
-
-const BURGUNDY = '#8B1A1A';
-const GOLD     = '#C8A96E';
+import { HERO_OVERLAY, BURGUNDY, GOLD } from '@/lib/motion.js';
 
 const CATEGORIES_ALL = ['Toutes', 'Annonce', 'Actualité', 'Promotion', 'Événement', 'Mise à jour', 'Communiqué'];
 
@@ -72,13 +69,13 @@ function ArticleCard({ article: a, getSlug, index, featured }) {
               {a.image_couverture ? (
                 <img src={a.image_couverture} alt={a.titre}
                   className="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
-                  loading="eager" fetchPriority="high" />
+                  loading="eager" fetchpriority="high" />
               ) : (
                 <div className="absolute inset-0 flex items-center justify-center">
                   <Newspaper size={64} style={{ color:`${BURGUNDY}25` }} />
                 </div>
               )}
-              <div className="absolute inset-0" style={{ background:'linear-gradient(to top, rgba(28,10,16,0.55) 0%, transparent 65%)' }} />
+              <div className="absolute inset-0" style={{ background:'linear-gradient(to top, rgba(21,14,61,0.55) 0%, transparent 65%)' }} />
               {a.epingle && (
                 <div className="absolute top-4 left-4 flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-bold bg-amber-400 text-white shadow-lg">
                   <Pin size={11} /> Épinglé
@@ -99,7 +96,7 @@ function ArticleCard({ article: a, getSlug, index, featured }) {
                   <span>{readTime} min de lecture</span>
                   {a.vues > 0 && <><span className="w-1 h-1 rounded-full bg-gray-300"/><span className="flex items-center gap-1"><Eye size={11}/>{a.vues}</span></>}
                 </div>
-                <h3 className="font-black text-gray-900 text-xl leading-tight mb-3 group-hover:text-[#8B1A1A] transition-colors line-clamp-3">
+                <h3 className="font-black text-gray-900 text-xl leading-tight mb-3 group-hover:text-[#1400FF] transition-colors line-clamp-3">
                   {a.titre}
                 </h3>
                 {a.resume && <p className="text-sm text-gray-500 leading-relaxed line-clamp-3">{a.resume}</p>}
@@ -107,7 +104,7 @@ function ArticleCard({ article: a, getSlug, index, featured }) {
               <div className="flex items-center justify-between mt-6 pt-5 border-t border-gray-100">
                 <div className="flex items-center gap-2.5">
                   <div className="w-8 h-8 rounded-full flex items-center justify-center text-white text-xs font-black"
-                    style={{ background:`linear-gradient(135deg,${BURGUNDY},#C8A96E)` }}>
+                    style={{ background:`linear-gradient(135deg,${BURGUNDY},#D38918)` }}>
                     {(a.auteur||'C')[0].toUpperCase()}
                   </div>
                   <span className="text-xs font-semibold text-gray-600">{a.auteur||'CPI'}</span>
@@ -159,7 +156,7 @@ function ArticleCard({ article: a, getSlug, index, featured }) {
 
         {/* Contenu */}
         <div className="p-5 flex flex-col flex-1">
-          <h3 className="font-bold text-gray-900 text-sm leading-snug mb-2 line-clamp-2 group-hover:text-[#8B1A1A] transition-colors">
+          <h3 className="font-bold text-gray-900 text-sm leading-snug mb-2 line-clamp-2 group-hover:text-[#1400FF] transition-colors">
             {a.titre}
           </h3>
           {a.resume && <p className="text-xs text-gray-500 line-clamp-2 mb-3 leading-relaxed flex-1">{a.resume}</p>}
@@ -334,7 +331,7 @@ export default function ActualitesPage() {
       {/* ── Hero ─────────────────────────────────────────────── */}
       <section
         className="relative min-h-[80vh] flex items-center overflow-hidden"
-        style={{ background: '#1C0A10' }}
+        style={{ background: '#150E3D' }}
       >
         {/* Image de fond CMS */}
         <div
@@ -372,12 +369,12 @@ export default function ActualitesPage() {
       </section>
 
       {/* ── Stats bar ── */}
-      <div style={{ background:'#1C0A10' }}>
+      <div style={{ background:'#150E3D' }}>
         <div className="max-w-6xl mx-auto px-5 py-4">
-          <div className="grid grid-cols-3 gap-4">
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
             {[
               { label:'Articles publiés', value: articles.length, icon: BookOpen, color: GOLD },
-              { label:'Catégories', value: CATEGORIES_ALL.length - 1, icon: Tag, color:'#60a5fa' },
+              { label:'Catégories', value: CATEGORIES_ALL.length - 1, icon: Tag, color:'#1400FF' },
               { label:'Dernière mise à jour', value: articles[0] ? new Date(articles[0].publie_le||articles[0].created).toLocaleDateString('fr-FR',{month:'short',year:'numeric'}) : '—', icon: Calendar, color:'#86efac' },
             ].map(({ label, value, icon: Icon, color }) => (
               <div key={label} className="flex items-center gap-3 px-4 py-3 rounded-2xl"
@@ -388,7 +385,7 @@ export default function ActualitesPage() {
                 </div>
                 <div>
                   <p className="text-white font-black text-sm leading-none">{value}</p>
-                  <p className="text-white/40 text-[10px] font-medium mt-0.5">{label}</p>
+                  <p className="text-white/70 text-[10px] font-medium mt-0.5">{label}</p>
                 </div>
               </div>
             ))}
@@ -406,7 +403,7 @@ export default function ActualitesPage() {
               value={search}
               onChange={e => setSearch(e.target.value)}
               placeholder="Rechercher un article..."
-              className="w-full pl-9 pr-4 py-2 text-sm border border-gray-200 rounded-lg focus:outline-none focus:border-[#8B1A1A] focus:ring-1 focus:ring-[#8B1A1A]/20"
+              className="w-full pl-9 pr-4 py-2 text-sm border border-gray-200 rounded-lg focus:outline-none focus:border-[#1400FF] focus:ring-1 focus:ring-[#1400FF]/20"
             />
           </div>
           <div className="flex flex-wrap gap-2">
@@ -428,7 +425,7 @@ export default function ActualitesPage() {
       </div>
 
       {/* ── Articles grid ─────────────────────────────────────── */}
-      <main className="max-w-6xl mx-auto px-5 py-12">
+      <main id="main-content" tabIndex={-1} className="max-w-6xl mx-auto px-5 py-12">
         {loading ? (
           /* Squelettes de chargement */
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">

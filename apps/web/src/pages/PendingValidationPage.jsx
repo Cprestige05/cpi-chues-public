@@ -7,9 +7,9 @@ import Header from '@/components/Header.jsx';
 import Footer from '@/components/Footer.jsx';
 import { useAuth } from '@/contexts/AuthContext.jsx';
 
-const BURGUNDY = '#8B1A1A';
-const GOLD     = '#C8A96E';
-const DARK     = '#1C0A10';
+const BURGUNDY = '#1400FF';
+const GOLD     = '#D38918';
+const DARK     = '#150E3D';
 
 const steps = [
   { num: 1, title: 'Dossier reçu',         desc: 'Votre demande d\'inscription a bien été enregistrée.',       done: true  },
@@ -29,11 +29,11 @@ const PendingValidationPage = () => {
   };
 
   return (
-    <div className="min-h-screen flex flex-col" style={{ background: '#F7F3EC' }}>
+    <div className="min-h-screen flex flex-col" style={{ background: '#F4F6FB' }}>
       <Helmet><title>Compte en attente de validation | CPI Immobilier</title></Helmet>
       <Header />
 
-      <main className="flex-grow pt-28 lg:pt-32 pb-16 px-4">
+      <main id="main-content" tabIndex={-1} className="flex-grow pt-28 lg:pt-32 pb-16 px-4">
         <div className="max-w-2xl mx-auto">
 
           {/* Hero card */}
@@ -51,7 +51,7 @@ const PendingValidationPage = () => {
                 animate={{ rotate: [0, 10, -10, 0] }}
                 transition={{ repeat: Infinity, duration: 3, ease: 'easeInOut' }}
                 className="w-20 h-20 rounded-full flex items-center justify-center mx-auto mb-6"
-                style={{ background: 'rgba(200,169,110,0.12)', border: `2px solid rgba(200,169,110,0.3)` }}>
+                style={{ background: 'rgba(211,137,24,0.12)', border: `2px solid rgba(211,137,24,0.3)` }}>
                 <Clock size={36} style={{ color: GOLD }} />
               </motion.div>
 
@@ -64,7 +64,7 @@ const PendingValidationPage = () => {
               </p>
 
               <div className="mt-6 inline-flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-semibold"
-                style={{ background: 'rgba(200,169,110,0.12)', color: GOLD, border: `1px solid rgba(200,169,110,0.25)` }}>
+                style={{ background: 'rgba(211,137,24,0.12)', color: GOLD, border: `1px solid rgba(211,137,24,0.25)` }}>
                 <Clock size={14} /> Vérification en cours
               </div>
             </div>

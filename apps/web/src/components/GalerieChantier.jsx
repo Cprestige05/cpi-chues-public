@@ -16,7 +16,7 @@ const phaseColors = {
   'Toiture': 'bg-red-100 text-red-800 border-red-200',
   'Second œuvre': 'bg-yellow-100 text-yellow-800 border-yellow-200',
   'Finitions': 'bg-green-100 text-green-800 border-green-200',
-  'Réception': 'bg-[#C8A96E]/20 text-[#8B1A1A] border-[#C8A96E]'
+  'Réception': 'bg-[#D38918]/20 text-[#1400FF] border-[#D38918]'
 };
 
 const GalerieChantier = ({ registrationId }) => {
@@ -131,10 +131,12 @@ const GalerieChantier = ({ registrationId }) => {
                   {update.photos.map((photo, i) => {
                     const url = pb.files.getUrl(update, photo);
                     return (
-                      <div 
-                        key={i} 
-                        className="relative min-w-[200px] h-[150px] rounded-xl overflow-hidden group cursor-pointer shrink-0 snap-start shadow-sm"
+                      <div
+                        key={i}
+                        role="button" tabIndex={0} aria-label={`Agrandir la photo de chantier ${i}`}
+                        className="relative min-w-[200px] h-[150px] rounded-xl overflow-hidden group cursor-pointer shrink-0 snap-start shadow-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
                         onClick={() => setSelectedPhoto(url)}
+                        onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); setSelectedPhoto(url); } }}
                       >
                         <img src={url} alt={`Chantier ${i}`} className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" loading="lazy" />
                         <div className="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">

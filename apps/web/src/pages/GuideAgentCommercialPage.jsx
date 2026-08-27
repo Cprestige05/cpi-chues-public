@@ -12,8 +12,8 @@ import {
   Target, UserCheck, ChevronRight, Calendar, BarChart2, Award
 } from 'lucide-react';
 
-const BRAND_RED = '#8B1A1A';
-const BRAND_GOLD = '#C8A96E';
+const BRAND_RED = '#1400FF';
+const BRAND_GOLD = '#D38918';
 
 const sections = [
   { id: 'dashboard', label: "Vue d'ensemble", icon: LayoutDashboard },
@@ -151,7 +151,7 @@ export default function GuideAgentCommercialPage() {
           </div>
         </aside>
 
-        <main className="flex-1 space-y-12 min-w-0">
+        <main id="main-content" tabIndex={-1} className="flex-1 space-y-12 min-w-0">
 
           {/* Section 1: Dashboard */}
           <motion.section id="dashboard" initial="hidden" whileInView="visible" viewport={{ once: true }} variants={fadeUp}>
@@ -408,7 +408,7 @@ export default function GuideAgentCommercialPage() {
                 </div>
 
                 <TipBox>
-                  Consultez votre tableau de bord commercial quotidiennement pour suivre l'évolution de vos commissions. En cas de désaccord sur un montant, contactez le SuperAdmin directement.
+                  Consultez votre tableau de bord commercial quotidiennement pour suivre l'évolution de vos commissions. En cas de désaccord sur un montant, contactez l'administrateur.
                 </TipBox>
 
                 <WarnBox>

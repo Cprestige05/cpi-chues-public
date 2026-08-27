@@ -135,7 +135,7 @@ const Lightbox = ({ photos, initialIndex, onClose }) => {
                   key={i}
                   onClick={() => setCurrent(i)}
                   className={`shrink-0 w-14 h-10 rounded overflow-hidden border-2 transition-colors ${
-                    i === current ? 'border-[#C8A96E]' : 'border-transparent opacity-60 hover:opacity-100'
+                    i === current ? 'border-[#D38918]' : 'border-transparent opacity-60 hover:opacity-100'
                   }`}
                 >
                   <img src={p.url} alt="" className="w-full h-full object-cover" />
@@ -455,7 +455,7 @@ const ClientSuiviPage = () => {
           <Card className="shadow-sm">
             <CardContent className="p-6">
               <h3 className="font-bold text-foreground mb-5 flex items-center gap-2 text-base">
-                <Clock size={18} className="text-[#C8A96E]" />
+                <Clock size={18} className="text-[#D38918]" />
                 Phases de construction
               </h3>
               <PhaseStepper updates={updates} />
@@ -463,21 +463,21 @@ const ClientSuiviPage = () => {
           </Card>
 
           {/* ── B) Global progress bar ── */}
-          <Card className="shadow-sm border-[#8B1A1A]/20 bg-[#8B1A1A]/5">
+          <Card className="shadow-sm border-[#1400FF]/20 bg-[#1400FF]/5">
             <CardContent className="p-6">
               <div className="flex items-center justify-between mb-3">
                 <h3 className="font-bold text-foreground flex items-center gap-2">
-                  <Activity className="text-[#8B1A1A]" size={20} />
+                  <Activity className="text-[#1400FF]" size={20} />
                   Avancement global
                 </h3>
-                <span className="text-2xl font-bold text-[#8B1A1A]">{globalProgress}%</span>
+                <span className="text-2xl font-bold text-[#1400FF]">{globalProgress}%</span>
               </div>
               <div className="h-4 w-full bg-muted rounded-full overflow-hidden">
                 <div
                   className="h-full rounded-full transition-all duration-1000"
                   style={{
                     width: `${globalProgress}%`,
-                    background: 'linear-gradient(90deg, #8B1A1A, #C8A96E)',
+                    background: 'linear-gradient(90deg, #1400FF, #D38918)',
                   }}
                 />
               </div>
@@ -495,7 +495,7 @@ const ClientSuiviPage = () => {
           {allPhotosFlat.length >= 2 && (
             <div>
               <h2 className="text-xl font-bold text-foreground mb-4 flex items-center gap-2">
-                <Camera size={20} className="text-[#C8A96E]" />
+                <Camera size={20} className="text-[#D38918]" />
                 Comparaison Avant / Après
               </h2>
               <Card className="shadow-sm overflow-hidden">
@@ -518,7 +518,7 @@ const ClientSuiviPage = () => {
           {Object.keys(photosByPhase).length > 0 && (
             <div>
               <h2 className="text-xl font-bold text-foreground mb-4 flex items-center gap-2">
-                <Camera size={20} className="text-[#C8A96E]" />
+                <Camera size={20} className="text-[#D38918]" />
                 Galerie photos
               </h2>
               <div className="space-y-6">
@@ -548,7 +548,7 @@ const ClientSuiviPage = () => {
                             style={{ width: '100%', height: '100%' }}
                           />
                           {photo.isNew && (
-                            <span className="absolute top-1.5 left-1.5 z-10 px-1.5 py-0.5 rounded-full text-[10px] font-bold bg-[#C8A96E] text-white shadow leading-none">
+                            <span className="absolute top-1.5 left-1.5 z-10 px-1.5 py-0.5 rounded-full text-[10px] font-bold bg-[#D38918] text-white shadow leading-none">
                               Nouveau
                             </span>
                           )}
@@ -574,7 +574,7 @@ const ClientSuiviPage = () => {
                   <div key={update.id} className="relative">
                     {/* Timeline dot */}
                     <div className={`absolute -left-[35px] top-0 w-6 h-6 rounded-full flex items-center justify-center ring-4 ring-background shadow-sm ${
-                      update.phase ? (phaseDotColors[update.phase] || 'bg-[#8B1A1A]') : 'bg-[#8B1A1A]'
+                      update.phase ? (phaseDotColors[update.phase] || 'bg-[#1400FF]') : 'bg-[#1400FF]'
                     }`}>
                       <Hammer size={12} className="text-white" />
                     </div>
@@ -622,13 +622,13 @@ const ClientSuiviPage = () => {
                           <div className="mt-4">
                             <div className="flex justify-between text-xs font-medium mb-1.5">
                               <span className="text-muted-foreground">Avancement de la phase</span>
-                              <span className="text-[#8B1A1A] font-bold">
+                              <span className="text-[#1400FF] font-bold">
                                 {update.avancement ?? update.pourcentage_avancement}%
                               </span>
                             </div>
                             <div className="w-full bg-muted rounded-full h-2">
                               <div
-                                className="bg-[#8B1A1A] h-2 rounded-full transition-all duration-700"
+                                className="bg-[#1400FF] h-2 rounded-full transition-all duration-700"
                                 style={{ width: `${update.avancement ?? update.pourcentage_avancement}%` }}
                               />
                             </div>
@@ -674,9 +674,9 @@ const ClientSuiviPage = () => {
 
                       {/* Message CPI */}
                       {update.message_cpi && (
-                        <div className="p-4 bg-[#8B1A1A]/5 border-t border-[#8B1A1A]/10 flex gap-3">
-                          <MessageSquare className="text-[#8B1A1A] shrink-0 mt-0.5" size={16} />
-                          <p className="text-sm text-[#8B1A1A] font-medium italic leading-relaxed">
+                        <div className="p-4 bg-[#1400FF]/5 border-t border-[#1400FF]/10 flex gap-3">
+                          <MessageSquare className="text-[#1400FF] shrink-0 mt-0.5" size={16} />
+                          <p className="text-sm text-[#1400FF] font-medium italic leading-relaxed">
                             "{update.message_cpi}"
                           </p>
                         </div>

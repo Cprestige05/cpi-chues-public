@@ -48,15 +48,15 @@ const steps = [
   },
   {
     id: 3,
-    title: 'Validation et transmission CBAO',
+    title: 'Validation et transmission bancaire',
     icon: ShieldCheck,
     duration: '2 à 4 semaines',
     details: [
       "Validation des pièces par l'équipe CPI",
-      'Transmission sécurisée à la CBAO',
+      'Transmission sécurisée à la banque partenaire',
       "Étude de capacité de financement (Offre AM SA KER)",
-      'Décision exclusive de la CBAO',
-      'Note : CPI ne perçoit aucun paiement. La CBAO prélève 1% de frais de dossier.',
+      'Décision de la banque partenaire',
+      'Note : CPI ne perçoit aucun paiement. La banque partenaire prélève 1% de frais de dossier.',
     ],
   },
   {
@@ -65,8 +65,8 @@ const steps = [
     icon: FileSignature,
     duration: '1 à 2 semaines',
     details: [
-      'Virement de la CBAO directement à CPI Immobilier',
-      'Signature du contrat de crédit avec la CBAO',
+      'Virement de la banque partenaire directement à CPI Immobilier',
+      'Signature du contrat de crédit avec la banque partenaire',
       'Dépôt du contrat de réservation',
       'Remise du reçu de paiement',
       "Délivrance de l'attestation de vente",
@@ -103,7 +103,7 @@ const faqs = [
   {
     question: 'Dois-je payer des frais pour déposer mon dossier sur CPI ?',
     answer:
-      'Non, le dépôt de dossier sur la plateforme CPI est totalement gratuit. Cependant, si votre financement est approuvé, la CBAO prélève directement 1% de frais de dossier sur le montant accordé.',
+      'Non, le dépôt de dossier sur la plateforme CPI est totalement gratuit. Cependant, si votre financement est approuvé, la banque partenaire prélève directement 1% de frais de dossier sur le montant accordé.',
   },
   {
     question: 'Combien de temps prend le processus complet ?',
@@ -116,7 +116,7 @@ const faqs = [
       "Vous disposez d'un tableau de bord personnel avec une timeline en temps réel. Vous y recevrez des notifications automatiques et des photos à chaque étape clé de la construction.",
   },
   {
-    question: 'Que se passe-t-il si la CBAO refuse mon financement ?',
+    question: 'Que se passe-t-il si la banque partenaire refuse mon financement ?',
     answer:
       "Votre dossier reste actif chez CPI. Nous vous accompagnons pour explorer d'autres options, comme un financement sur fonds propres ou une nouvelle soumission ultérieure.",
   },
@@ -167,22 +167,22 @@ const TimelineStep = ({ step, index }) => {
         animate={inView ? { opacity: 1, x: 0 } : {}}
         transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
       >
-        <div className="bg-white p-8 md:p-10 rounded-3xl shadow-xl border border-[#E8DDD0] relative overflow-hidden group hover:border-[#C8A96E]/50 transition-colors">
+        <div className="bg-white p-8 md:p-10 rounded-3xl shadow-xl border border-[#E2E6F0] relative overflow-hidden group hover:border-[#D38918]/50 transition-colors">
           {/* Giant background number */}
-          <div className="absolute -right-4 -bottom-8 text-[150px] font-display font-bold text-[#8B1A1A] opacity-5 select-none pointer-events-none leading-none">
+          <div className="absolute -right-4 -bottom-8 text-[150px] font-display font-bold text-[#1400FF] opacity-5 select-none pointer-events-none leading-none">
             {step.id}
           </div>
 
           <div className="flex flex-col sm:flex-row sm:items-center gap-6 mb-8 relative z-10">
             <motion.div
-              className="w-16 h-16 rounded-2xl bg-[#8B1A1A] text-white flex items-center justify-center shrink-0 shadow-lg cursor-pointer"
+              className="w-16 h-16 rounded-2xl bg-[#1400FF] text-white flex items-center justify-center shrink-0 shadow-lg cursor-pointer"
               whileHover={{ rotate: [0, -15, 15, -8, 8, 0], scale: 1.1, transition: { duration: 0.5 } }}
             >
               <Icon className="w-8 h-8" />
             </motion.div>
             <div>
               <h3 className="text-3xl font-display font-bold text-gray-900 mb-2">{step.title}</h3>
-              <span className="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-[#C8A96E]/20 text-[#8B1A1A] text-sm font-bold">
+              <span className="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-[#D38918]/20 text-[#1400FF] text-sm font-bold">
                 <Clock size={14} /> {step.duration}
               </span>
             </div>
@@ -197,7 +197,7 @@ const TimelineStep = ({ step, index }) => {
                 animate={inView ? { opacity: 1, x: 0 } : {}}
                 transition={{ delay: 0.25 + idx * 0.07, duration: 0.4 }}
               >
-                <div className="w-2 h-2 rounded-full bg-[#C8A96E] mt-2 shrink-0" />
+                <div className="w-2 h-2 rounded-full bg-[#D38918] mt-2 shrink-0" />
                 <span className="leading-relaxed">{detail}</span>
               </motion.li>
             ))}
@@ -207,12 +207,12 @@ const TimelineStep = ({ step, index }) => {
 
       {/* Center bubble with count-up */}
       <motion.div
-        className="md:order-2 relative z-20 flex shrink-0 w-20 h-20 rounded-full bg-[#8B1A1A] text-white shadow-2xl border-4 border-[#F7F3EC] items-center justify-center"
+        className="md:order-2 relative z-20 flex shrink-0 w-20 h-20 rounded-full bg-[#1400FF] text-white shadow-2xl border-4 border-[#F4F6FB] items-center justify-center"
         initial={{ scale: 0, opacity: 0 }}
         animate={inView ? { scale: 1, opacity: 1 } : {}}
         transition={{ type: 'spring', stiffness: 280, damping: 18, delay: 0.15 }}
       >
-        <span className="text-3xl font-display font-bold text-[#C8A96E]">
+        <span className="text-3xl font-display font-bold text-[#D38918]">
           <CountUpNumber n={step.id} inView={inView} />
         </span>
       </motion.div>
@@ -232,10 +232,10 @@ const AnimatedLine = () => {
   return (
     <div ref={ref} className="hidden md:block absolute left-1/2 top-0 bottom-0 w-1 -translate-x-1/2 overflow-hidden">
       {/* Track line */}
-      <div className="absolute inset-0 bg-gradient-to-b from-[#C8A96E]/10 via-[#C8A96E]/20 to-[#C8A96E]/10 rounded-full" />
+      <div className="absolute inset-0 bg-gradient-to-b from-[#D38918]/10 via-[#D38918]/20 to-[#D38918]/10 rounded-full" />
       {/* Animated fill */}
       <motion.div
-        className="absolute top-0 left-0 right-0 origin-top rounded-full bg-gradient-to-b from-[#C8A96E] to-[#8B1A1A]"
+        className="absolute top-0 left-0 right-0 origin-top rounded-full bg-gradient-to-b from-[#D38918] to-[#1400FF]"
         style={{ scaleY, height: '100%' }}
       />
     </div>
@@ -315,7 +315,7 @@ const CommentCaMarchePage = () => {
   const rolesInView = useInView(rolesRef, { once: true, margin: '-60px' });
 
   return (
-    <div className="min-h-screen flex flex-col pt-24 lg:pt-28 bg-[#F7F3EC]">
+    <div className="min-h-screen flex flex-col pt-24 lg:pt-28 bg-[#F4F6FB]">
       <Helmet>
         <title>Comment devenir propriétaire enseignant | CPI CHUES</title>
         <meta name="description" content="6 étapes pour devenir propriétaire avec CPI × CHUES : inscription en ligne, dossier CBAO, validation, contrat, suivi chantier, remise des clés à Thiès." />
@@ -388,14 +388,14 @@ const CommentCaMarchePage = () => {
       </Helmet>
       <Header />
 
-      <main className="flex-grow">
+      <main id="main-content" tabIndex={-1} className="flex-grow">
         {/* ── Hero ── */}
-        <section className="min-h-[80vh] flex items-center relative overflow-hidden" style={{ background: '#1C0A10' }}>
+        <section className="min-h-[80vh] flex items-center relative overflow-hidden" style={{ background: '#150E3D' }}>
           <div className="absolute inset-0 bg-cover bg-center"
             style={{ backgroundImage: pageContent['hero_background']?.image_url ? `url(${pageContent['hero_background'].image_url})` : 'none' }} />
           <div className="absolute inset-0" style={{ background: HERO_OVERLAY }} />
           <div className="absolute inset-0 opacity-[0.04]"
-            style={{ backgroundImage: 'linear-gradient(#C8A96E 1px,transparent 1px),linear-gradient(90deg,#C8A96E 1px,transparent 1px)', backgroundSize: '60px 60px' }}
+            style={{ backgroundImage: 'linear-gradient(#D38918 1px,transparent 1px),linear-gradient(90deg,#D38918 1px,transparent 1px)', backgroundSize: '60px 60px' }}
           />
           <div className="max-w-4xl mx-auto px-4 text-center relative z-10 w-full py-24">
             <AnimatedTitle
@@ -441,7 +441,7 @@ const CommentCaMarchePage = () => {
                   loading="lazy"
                 />
               )}
-              <div className="absolute inset-0 bg-gradient-to-t from-[#8B1A1A]/80 via-[#8B1A1A]/30 to-transparent flex items-end p-8">
+              <div className="absolute inset-0 bg-gradient-to-t from-[#1400FF]/80 via-[#1400FF]/30 to-transparent flex items-end p-8">
                 <div>
                   <h3 className="text-white font-display font-bold text-3xl mb-2 drop-shadow-md">
                     Votre nouvelle vie commence ici
@@ -454,7 +454,7 @@ const CommentCaMarchePage = () => {
         </section>
 
         {/* ── Rôles CPI / CHUES / CBAO ── */}
-        <section style={{ background: '#1C0A10' }} className="py-24" ref={rolesRef}>
+        <section style={{ background: '#150E3D' }} className="py-24" ref={rolesRef}>
           <div className="max-w-6xl mx-auto px-4">
             <motion.div
               className="flex flex-col items-center justify-center gap-4 mb-16 text-center"
@@ -462,9 +462,9 @@ const CommentCaMarchePage = () => {
               animate={rolesInView ? { opacity: 1, y: 0 } : {}}
               transition={{ duration: 0.6 }}
             >
-              <ShieldCheck className="w-12 h-12" style={{ color: '#C8A96E' }} />
-              <h2 className="text-4xl md:text-5xl font-bold font-display" style={{ color: '#C8A96E' }}>
-                {pageContent['roles_title']?.title || 'Rôles clairs entre CPI Immobilier, CHUES et la CBAO'}
+              <ShieldCheck className="w-12 h-12" style={{ color: '#D38918' }} />
+              <h2 className="text-4xl md:text-5xl font-bold font-display" style={{ color: '#D38918' }}>
+                {pageContent['roles_title']?.title || 'Rôles clairs entre CPI Immobilier, CHUES et la banque partenaire'}
               </h2>
             </motion.div>
 
@@ -475,7 +475,7 @@ const CommentCaMarchePage = () => {
                   title: 'Le rôle de CPI Immobilier',
                   items: [
                     'Inscription et vérification des dossiers',
-                    'Transmission sécurisée à la CBAO',
+                    'Transmission sécurisée à la banque partenaire',
                     'Dépôt des documents officiels après signature',
                     'Suivi de la construction et livraison du bien',
                     'Plateforme de communication et tableau de bord',
@@ -488,19 +488,19 @@ const CommentCaMarchePage = () => {
                     'Adhésion des enseignants au programme CHUES',
                     'Accompagnement des membres tout au long du processus',
                     "Validation de l'adhésion CHUES pour l'accès au financement",
-                    'Liaison entre les enseignants, CPI et la CBAO',
+                    'Liaison entre les enseignants, CPI et la banque partenaire',
                     'Suivi et support post-acquisition pour les membres',
                   ],
                 },
                 {
                   key: 'roles_cbao',
-                  title: 'Le rôle de la CBAO',
+                  title: 'Le rôle de la banque partenaire',
                   items: [
                     'Étude et approbation du financement',
                     'Transfert des fonds sur le compte du demandeur',
                     'Gestion des remboursements et des mensualités',
                     'Facturation des frais de dossier (1%)',
-                    'Relation bancaire exclusive post-approbation',
+                    'Relation bancaire directe post-approbation',
                   ],
                 },
               ].filter(panel => pageContent[panel.key]?.is_active !== false)
@@ -519,7 +519,7 @@ const CommentCaMarchePage = () => {
                   >
                     <h3
                       className="text-2xl font-bold mb-8 font-display pb-4"
-                      style={{ color: '#C8A96E', borderBottom: '1px solid rgba(200,169,110,0.3)' }}
+                      style={{ color: '#D38918', borderBottom: '1px solid rgba(211,137,24,0.3)' }}
                     >
                       {dynTitle}
                     </h3>
@@ -527,8 +527,8 @@ const CommentCaMarchePage = () => {
                       {dynItems.map((item, i) => (
                         <li key={i} className="flex items-start gap-3" style={{ color:'rgba(255,255,255,0.85)' }}>
                           <div className="w-5 h-5 rounded-full flex items-center justify-center mt-0.5 shrink-0"
-                            style={{ background:'rgba(200,169,110,0.20)', border:'1px solid rgba(200,169,110,0.40)' }}>
-                            <div className="w-1.5 h-1.5 rounded-full" style={{ background:'#C8A96E' }}/>
+                            style={{ background:'rgba(211,137,24,0.20)', border:'1px solid rgba(211,137,24,0.40)' }}>
+                            <div className="w-1.5 h-1.5 rounded-full" style={{ background:'#D38918' }}/>
                           </div>
                           <span className="text-sm leading-relaxed">{item}</span>
                         </li>
@@ -547,15 +547,15 @@ const CommentCaMarchePage = () => {
               transition={{ delay: 0.5, duration: 0.5 }}
             >
               CPI Immobilier n'intervient pas dans la gestion financière des remboursements. Une fois le crédit accordé,
-              la relation bancaire et les remboursements sont directement gérés avec la CBAO, tandis que la CHUES
+              la relation bancaire et les remboursements sont directement gérés avec la banque partenaire, tandis que la CHUES
               accompagne ses membres tout au long du processus.
             </motion.p>
           </div>
         </section>
 
         {/* ── CTA Section with pulsing button ── */}
-        <section className="relative overflow-hidden text-white" style={{ background:'linear-gradient(135deg,#1C0A10 0%,#8B1A1A 60%,#5A1010 100%)' }}>
-          <div className="absolute inset-0 opacity-[0.04]" style={{ backgroundImage:'radial-gradient(#C8A96E 1px,transparent 1px)', backgroundSize:'32px 32px' }}/>
+        <section className="relative overflow-hidden text-white" style={{ background:'linear-gradient(135deg,#150E3D 0%,#1400FF 60%,#0C00A8 100%)' }}>
+          <div className="absolute inset-0 opacity-[0.04]" style={{ backgroundImage:'radial-gradient(#D38918 1px,transparent 1px)', backgroundSize:'32px 32px' }}/>
           <div className="relative max-w-4xl mx-auto px-4 py-24 text-center">
             <motion.h2
               className="text-4xl md:text-5xl font-bold mb-8 font-display"
@@ -585,20 +585,20 @@ const CommentCaMarchePage = () => {
             >
               {/* Pulsing primary CTA */}
               <motion.div
-                animate={{ boxShadow: ['0 0 0 0 rgba(200,169,110,0)', '0 0 0 16px rgba(200,169,110,0.2)', '0 0 0 0 rgba(200,169,110,0)'] }}
+                animate={{ boxShadow: ['0 0 0 0 rgba(211,137,24,0)', '0 0 0 16px rgba(211,137,24,0.2)', '0 0 0 0 rgba(211,137,24,0)'] }}
                 transition={{ duration: 2, repeat: Infinity, ease: 'easeInOut' }}
                 className="rounded-xl"
               >
                 <Link
                   to="/reserve-parcelle"
-                  className="inline-flex items-center justify-center px-10 py-5 rounded-xl bg-[#C8A96E] text-[#280500] font-bold hover:bg-[#b5965d] transition-all duration-300 active:scale-[0.98] shadow-xl text-lg gap-2"
+                  className="inline-flex items-center justify-center px-10 py-5 rounded-xl bg-[#D38918] text-[#280500] font-bold hover:bg-[#b5965d] transition-all duration-300 active:scale-[0.98] shadow-xl text-lg gap-2"
                 >
                   Réserver une parcelle <ArrowRight size={20} />
                 </Link>
               </motion.div>
               <Link
                 to="/programmes"
-                className="inline-flex items-center justify-center px-10 py-5 rounded-xl bg-transparent border-2 border-white text-white font-bold hover:bg-white hover:text-[#8B1A1A] transition-all duration-300 active:scale-[0.98] text-lg"
+                className="inline-flex items-center justify-center px-10 py-5 rounded-xl bg-transparent border-2 border-white text-white font-bold hover:bg-white hover:text-[#1400FF] transition-all duration-300 active:scale-[0.98] text-lg"
               >
                 Voir les programmes
               </Link>

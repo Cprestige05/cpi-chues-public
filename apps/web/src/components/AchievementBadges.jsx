@@ -4,8 +4,8 @@ import { FolderCheck, CreditCard, Heart, User } from 'lucide-react';
 
 const BADGE_STYLES = `
 @keyframes badgeGlow {
-  0%, 100% { box-shadow: 0 0 8px 2px rgba(200, 169, 110, 0.4); }
-  50%       { box-shadow: 0 0 18px 6px rgba(200, 169, 110, 0.7); }
+  0%, 100% { box-shadow: 0 0 8px 2px rgba(211,137,24, 0.4); }
+  50%       { box-shadow: 0 0 18px 6px rgba(211,137,24, 0.7); }
 }
 .badge-earned {
   animation: badgeGlow 2.5s ease-in-out infinite;

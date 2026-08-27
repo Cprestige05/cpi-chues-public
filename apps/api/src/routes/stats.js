@@ -1,14 +1,16 @@
 import express from 'express';
 import logger from '../utils/logger.js';
 import pb from '../utils/pocketbaseClient.js';
+import { requireAuth, requireAdmin } from '../middleware/auth.js';
 
 const router = express.Router();
 
 /**
  * GET /stats
  * Fetch comprehensive statistics with KPIs, evolution data, and alerts
+ * Données financières sensibles → réservé aux administrateurs.
  */
-router.get('/stats', async (req, res) => {
+router.get('/stats', requireAuth, requireAdmin, async (req, res) => {
   logger.info('[stats.get] Fetching comprehensive statistics');
 
   // Fetch all registrations

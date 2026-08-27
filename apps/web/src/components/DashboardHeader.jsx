@@ -140,8 +140,8 @@ const DashboardHeader = () => {
                 className="rounded-full flex items-center justify-center overflow-hidden flex-shrink-0 transition-all group-hover:scale-105"
                 style={{
                   width: 42, height: 42,
-                  background: 'linear-gradient(135deg, #8B1A1A, #5C0F0F)',
-                  boxShadow: '0 0 0 2px #C8A96E55, 0 2px 8px rgba(0,0,0,0.2)',
+                  background: 'linear-gradient(135deg, #1400FF, #0E00CC)',
+                  boxShadow: '0 0 0 2px #D3891855, 0 2px 8px rgba(0,0,0,0.2)',
                 }}
               >
                 <img
@@ -151,7 +151,7 @@ const DashboardHeader = () => {
                   className="rounded-full bg-white object-contain"
                   style={{ width: 32, height: 32, padding: '2px' }}
                 />
-                <div className="rounded-full bg-white items-center justify-center font-bold text-[#8B1A1A] text-xs"
+                <div className="rounded-full bg-white items-center justify-center font-bold text-[#1400FF] text-xs"
                   style={{ display: 'none', width: 32, height: 32 }}>CPI</div>
               </div>
               <span className="font-bold text-lg text-primary hidden sm:block tracking-tight">CPI Immobilier</span>
@@ -206,13 +206,15 @@ const DashboardHeader = () => {
                   ) : (
                     <div className="flex flex-col">
                       {notifications.map((notif) => (
-                        <div 
-                          key={notif.id} 
-                          className={`p-4 border-b border-border last:border-0 flex gap-3 transition-colors hover:bg-muted/50 cursor-pointer ${!notif.isRead ? 'bg-primary/5' : ''}`}
+                        <div
+                          key={notif.id}
+                          role="button" tabIndex={0} aria-label={notif.title || 'Ouvrir la notification'}
+                          className={`p-4 border-b border-border last:border-0 flex gap-3 transition-colors hover:bg-muted/50 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary ${!notif.isRead ? 'bg-primary/5' : ''}`}
                           onClick={() => {
                             if (!notif.isRead) handleMarkAsRead(notif.id);
                             if (notif.link) navigate(notif.link);
                           }}
+                          onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); if (!notif.isRead) handleMarkAsRead(notif.id); if (notif.link) navigate(notif.link); } }}
                         >
                           {getNotificationIcon(notif.type)}
                           <div className="flex-1 space-y-1">

@@ -628,7 +628,7 @@ const AdminParametresPage = () => {
                 <div className="flex items-start gap-3 p-4 bg-amber-50 border border-amber-200 rounded-xl">
                   <AlertTriangle className="w-5 h-5 text-amber-600 mt-0.5 shrink-0" />
                   <div>
-                    <p className="font-semibold text-amber-800">Fonctionnalité SuperAdmin exclusive</p>
+                    <p className="font-semibold text-amber-800">Fonctionnalité réservée à l'Administrateur</p>
                     <p className="text-sm text-amber-700 mt-0.5">
                       La sauvegarde exporte toutes les données critiques de la plateforme (inscriptions, commandes,
                       paiements, programmes, etc.) en JSON. La restauration réinjecte ces données dans PocketBase.
@@ -641,7 +641,7 @@ const AdminParametresPage = () => {
                 <Card>
                   <CardHeader>
                     <CardTitle className="flex items-center gap-2">
-                      <HardDrive size={20} className="text-[#8B1A1A]" />
+                      <HardDrive size={20} className="text-[#1400FF]" />
                       Créer une sauvegarde
                     </CardTitle>
                     <CardDescription>
@@ -661,7 +661,7 @@ const AdminParametresPage = () => {
                     <Button
                       onClick={handleCreateBackup}
                       disabled={backupRunning}
-                      className="bg-[#8B1A1A] hover:bg-[#8B1A1A]/90 text-white gap-2"
+                      className="bg-[#1400FF] hover:bg-[#1400FF]/90 text-white gap-2"
                     >
                       {backupRunning
                         ? <><Loader2 size={16} className="animate-spin" /> Export en cours…</>
@@ -726,8 +726,8 @@ const AdminParametresPage = () => {
                         {backupHistory.map(b => (
                           <div key={b.id} className="flex items-center justify-between py-3">
                             <div className="flex items-center gap-3">
-                              <div className="w-9 h-9 rounded-lg bg-[#8B1A1A]/10 flex items-center justify-center">
-                                <Database className="w-4 h-4 text-[#8B1A1A]" />
+                              <div className="w-9 h-9 rounded-lg bg-[#1400FF]/10 flex items-center justify-center">
+                                <Database className="w-4 h-4 text-[#1400FF]" />
                               </div>
                               <div>
                                 <p className="text-sm font-medium text-gray-800">{b.label}</p>

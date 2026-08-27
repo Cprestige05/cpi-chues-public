@@ -1,5 +1,6 @@
 
 import React, { useState, useEffect } from 'react';
+import { formatXOF } from '@/lib/utils';
 import { Helmet } from 'react-helmet';
 import { Download, Search, Filter, Loader2, Layers, Home, MapPin } from 'lucide-react';
 import pb from '@/lib/pocketbaseClient';
@@ -59,9 +60,7 @@ const AdminOrdersPage = () => {
     }
   };
 
-  const formatCurrency = (value) => {
-    return new Intl.NumberFormat('fr-SN', { style: 'currency', currency: 'XOF', maximumFractionDigits: 0 }).format(value);
-  };
+  const formatCurrency = formatXOF;
 
   const getTypeIcon = (type) => {
     if (type === 'villa') return <Home size={16} className="text-primary" />;

@@ -42,7 +42,7 @@ const ForgotPasswordPage = () => {
 
       <Header />
 
-      <main className="flex-grow pt-24 lg:pt-28">
+      <main id="main-content" tabIndex={-1} className="flex-grow pt-24 lg:pt-28">
         <HeroSection 
           title="Mot de passe oublié"
           breadcrumb={

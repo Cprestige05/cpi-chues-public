@@ -119,7 +119,7 @@ const ESignatureModal = ({ open, onClose, onSign, documentName }) => {
       <DialogContent className="sm:max-w-[540px]">
         <DialogHeader>
           <DialogTitle className="flex items-center gap-2">
-            <PenLine size={20} className="text-[#8B1A1A]" />
+            <PenLine size={20} className="text-[#1400FF]" />
             Signature électronique
           </DialogTitle>
           {documentName && (
@@ -148,7 +148,7 @@ const ESignatureModal = ({ open, onClose, onSign, documentName }) => {
                 </p>
               )}
             </div>
-            <Button onClick={handleClose} className="mt-2 bg-[#8B1A1A] hover:bg-[#a02020]">
+            <Button onClick={handleClose} className="mt-2 bg-[#1400FF] hover:bg-[#a02020]">
               Fermer
             </Button>
           </div>
@@ -194,7 +194,7 @@ const ESignatureModal = ({ open, onClose, onSign, documentName }) => {
               <Button
                 onClick={handleConfirm}
                 disabled={isEmpty}
-                className="gap-2 bg-[#8B1A1A] hover:bg-[#a02020]"
+                className="gap-2 bg-[#1400FF] hover:bg-[#a02020]"
               >
                 <CheckCircle size={14} /> Confirmer la signature
               </Button>

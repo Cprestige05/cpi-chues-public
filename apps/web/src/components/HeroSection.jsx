@@ -6,7 +6,7 @@ const HeroSection = ({ title, subtitle, breadcrumb }) => {
     <div 
       className="relative overflow-hidden w-full pt-[calc(68px+32px)] px-[24px] pb-[40px] md:pt-[calc(68px+48px)] md:px-[80px] md:pb-[60px]"
       style={{
-        background: 'linear-gradient(160deg, #1A0300 0%, #380800 40%, #6B1500 100%)'
+        background: 'linear-gradient(160deg, #0A0630 0%, #16104A 40%, #241C8E 100%)'
       }}
     >
       {/* Decorative circle */}
@@ -17,7 +17,7 @@ const HeroSection = ({ title, subtitle, breadcrumb }) => {
           right: '-40px',
           width: '320px',
           height: '320px',
-          border: '1px solid rgba(191,147,64,.07)'
+          border: '1px solid rgba(211,137,24,.07)'
         }}
       />
       

@@ -1,5 +1,6 @@
 
 import React, { useState, useEffect, useCallback } from 'react';
+import { formatXOF } from '@/lib/utils';
 import { Helmet } from 'react-helmet';
 import { useParams, Link } from 'react-router-dom';
 import { 
@@ -141,9 +142,7 @@ const AdminCommandeDetailPage = () => {
     }
   };
 
-  const formatCurrency = (amount) => {
-    return new Intl.NumberFormat('fr-FR', { style: 'currency', currency: 'XOF', maximumFractionDigits: 0 }).format(amount || 0);
-  };
+  const formatCurrency = formatXOF;
 
   const formatDate = (dateString) => {
     if (!dateString) return '-';

@@ -30,7 +30,7 @@ const SetupAdminPage = () => {
     const checkExistingAdmins = async () => {
       try {
         const result = await pb.collection('users').getList(1, 1, {
-          filter: "role = 'admin' || role = 'superadmin'",
+          filter: "role = 'admin'",
           $autoCancel: false
         });
         

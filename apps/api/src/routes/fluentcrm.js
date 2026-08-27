@@ -1,4 +1,5 @@
 import express from 'express';
+import crypto from 'crypto';
 import logger from '../utils/logger.js';
 import {
   syncOrderToFluentCRM,
@@ -8,21 +9,36 @@ import {
 
 const router = express.Router();
 
+/* Valeurs placeholder qui ne doivent JAMAIS être acceptées comme clé valide */
+const PLACEHOLDER_KEYS = new Set(['', 'your_api_secret_key_here', 'changeme', 'secret']);
+
 /**
- * Middleware to verify API key
+ * Middleware to verify API key.
+ * - Fail-closed : refuse si la clé serveur est absente ou reste un placeholder.
+ * - En-tête uniquement (jamais en query string, qui fuiterait dans les logs).
+ * - Comparaison en temps constant (anti timing-attack).
  */
 const verifyApiKey = (req, res, next) => {
-  const apiKey = req.headers['x-api-key'] || req.query.api_key;
   const expectedKey = process.env.API_SECRET_KEY;
 
-  logger.info('[verifyApiKey] Verifying API key');
+  if (!expectedKey || PLACEHOLDER_KEYS.has(expectedKey)) {
+    logger.error('[verifyApiKey] API_SECRET_KEY absente ou placeholder — accès refusé (fail-closed)');
+    return res.status(503).json({ error: 'Service indisponible : clé API non configurée côté serveur.' });
+  }
 
-  if (!apiKey || apiKey !== expectedKey) {
-    logger.warn('[verifyApiKey] Invalid or missing API key');
+  const apiKey = req.headers['x-api-key'];
+  if (!apiKey) {
+    logger.warn('[verifyApiKey] Missing API key');
     return res.status(401).json({ error: 'Unauthorized: Invalid API key' });
   }
 
-  logger.info('[verifyApiKey] ✅ API key verified');
+  const a = Buffer.from(String(apiKey));
+  const b = Buffer.from(String(expectedKey));
+  if (a.length !== b.length || !crypto.timingSafeEqual(a, b)) {
+    logger.warn('[verifyApiKey] Invalid API key');
+    return res.status(401).json({ error: 'Unauthorized: Invalid API key' });
+  }
+
   next();
 };
 

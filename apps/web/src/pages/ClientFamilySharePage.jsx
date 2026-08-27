@@ -67,8 +67,8 @@ function ShareCard({ share, onRevoke }) {
     <div className="bg-white rounded-xl border border-gray-200 p-4 shadow-sm">
       <div className="flex items-start justify-between gap-3">
         <div className="flex items-center gap-3">
-          <div className="w-10 h-10 rounded-full bg-[#8B1A1A]/10 flex items-center justify-center flex-shrink-0">
-            <Users className="w-5 h-5 text-[#8B1A1A]" />
+          <div className="w-10 h-10 rounded-full bg-[#1400FF]/10 flex items-center justify-center flex-shrink-0">
+            <Users className="w-5 h-5 text-[#1400FF]" />
           </div>
           <div>
             <p className="font-semibold text-gray-900 text-sm">{share.sharedWithName || "—"}</p>
@@ -81,7 +81,7 @@ function ShareCard({ share, onRevoke }) {
       <div className="mt-3 flex flex-wrap items-center gap-2">
         <span className={`inline-flex items-center gap-1 text-xs px-2.5 py-1 rounded-full font-medium ${
           share.permissions === "complète"
-            ? "bg-[#8B1A1A]/10 text-[#8B1A1A]"
+            ? "bg-[#1400FF]/10 text-[#1400FF]"
             : "bg-blue-50 text-blue-700"
         }`}>
           {share.permissions === "complète" ? (
@@ -251,7 +251,7 @@ export default function ClientFamilySharePage() {
         {/* Invite form */}
         <div className="bg-white rounded-2xl border border-gray-200 shadow-sm p-6 mb-6">
           <div className="flex items-center gap-2 mb-4">
-            <UserPlus className="w-5 h-5 text-[#8B1A1A]" />
+            <UserPlus className="w-5 h-5 text-[#1400FF]" />
             <h2 className="font-semibold text-gray-900">Inviter un membre</h2>
             <span className="ml-auto text-xs text-gray-400">
               {activeShares.length}/{MAX_SHARES} partages actifs
@@ -270,7 +270,7 @@ export default function ClientFamilySharePage() {
                   onChange={(e) => setForm((f) => ({ ...f, email: e.target.value }))}
                   placeholder="famille@example.com"
                   required
-                  className="w-full border border-gray-200 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-[#8B1A1A]/30"
+                  className="w-full border border-gray-200 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-[#1400FF]/30"
                 />
               </div>
               <div>
@@ -280,7 +280,7 @@ export default function ClientFamilySharePage() {
                   value={form.name}
                   onChange={(e) => setForm((f) => ({ ...f, name: e.target.value }))}
                   placeholder="Prénom Nom"
-                  className="w-full border border-gray-200 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-[#8B1A1A]/30"
+                  className="w-full border border-gray-200 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-[#1400FF]/30"
                 />
               </div>
             </div>
@@ -306,7 +306,7 @@ export default function ClientFamilySharePage() {
                     key={value}
                     className={`flex items-start gap-3 flex-1 p-3 rounded-xl border-2 cursor-pointer transition-all ${
                       form.permissions === value
-                        ? "border-[#8B1A1A] bg-[#8B1A1A]/5"
+                        ? "border-[#1400FF] bg-[#1400FF]/5"
                         : "border-gray-200 hover:border-gray-300"
                     }`}
                   >
@@ -320,11 +320,11 @@ export default function ClientFamilySharePage() {
                     />
                     <Icon
                       className={`w-4 h-4 mt-0.5 flex-shrink-0 ${
-                        form.permissions === value ? "text-[#8B1A1A]" : "text-gray-400"
+                        form.permissions === value ? "text-[#1400FF]" : "text-gray-400"
                       }`}
                     />
                     <div>
-                      <p className={`text-sm font-medium ${form.permissions === value ? "text-[#8B1A1A]" : "text-gray-700"}`}>
+                      <p className={`text-sm font-medium ${form.permissions === value ? "text-[#1400FF]" : "text-gray-700"}`}>
                         {label}
                       </p>
                       <p className="text-xs text-gray-500">{desc}</p>
@@ -338,7 +338,7 @@ export default function ClientFamilySharePage() {
               <button
                 type="submit"
                 disabled={sending || atLimit}
-                className="flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#8B1A1A] text-white text-sm font-medium hover:bg-[#7a1717] disabled:opacity-50 transition-colors"
+                className="flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#1400FF] text-white text-sm font-medium hover:bg-[#0E00CC] disabled:opacity-50 transition-colors"
               >
                 <UserPlus className="w-4 h-4" />
                 {sending ? "Envoi…" : "Inviter"}
@@ -350,7 +350,7 @@ export default function ClientFamilySharePage() {
         {/* Current shares */}
         <div>
           <h2 className="font-semibold text-gray-900 mb-3 flex items-center gap-2">
-            <LinkIcon className="w-4 h-4 text-[#C8A96E]" />
+            <LinkIcon className="w-4 h-4 text-[#D38918]" />
             Accès partagés ({shares.length})
           </h2>
 

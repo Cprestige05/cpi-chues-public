@@ -55,9 +55,9 @@ export default {
         warning: { DEFAULT: "#D97706", foreground: "#FFFFFF" },
         /* Brand raw values for non-variable usage */
         brand: {
-          red:    '#8B1A1A',
-          dark:   '#5A1010',
-          gold:   '#C8A96E',
+          red:    '#1400FF',
+          dark:   '#0C00A8',
+          gold:   '#D38918',
           cream:  '#F7F3EC',
           bg:     '#F3F2EF',
         },
@@ -104,8 +104,8 @@ export default {
         'xl':      '0 16px 48px -8px rgba(0,0,0,.14), 0 4px 16px -4px rgba(0,0,0,.08)',
         '2xl':     '0 24px 64px -12px rgba(0,0,0,.18)',
         'inner':   'inset 0 2px 4px 0 rgba(0,0,0,.05)',
-        'gold':    '0 4px 20px -4px rgba(200,169,110,.35)',
-        'primary': '0 4px 20px -4px rgba(139,26,26,.30)',
+        'gold':    '0 4px 20px -4px rgba(211,137,24,.35)',
+        'primary': '0 4px 20px -4px rgba(20,0,255,.30)',
         'card':    '0 2px 8px -2px rgba(0,0,0,.06), 0 1px 2px 0 rgba(0,0,0,.04)',
         'card-hover': '0 8px 28px -6px rgba(0,0,0,.10)',
         'none':    'none',

@@ -2,6 +2,7 @@ import express from 'express';
 import webpush from 'web-push';
 import pb from '../utils/pocketbaseClient.js';
 import logger from '../utils/logger.js';
+import { requireAuth, requireAdmin } from '../middleware/auth.js';
 
 const router = express.Router();
 
@@ -17,7 +18,7 @@ webpush.setVapidDetails(
  * Send push notification to a user
  * Body: { userId, title, body, url }
  */
-router.post('/send', async (req, res) => {
+router.post('/send', requireAuth, requireAdmin, async (req, res) => {
   const { userId, title, body, url } = req.body;
 
   logger.info(`[push.send] Received push notification request for user ${userId}`);

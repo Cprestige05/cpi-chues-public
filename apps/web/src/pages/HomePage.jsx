@@ -9,25 +9,23 @@ import {
   BedDouble, Maximize2, Ruler, Phone, MessageCircle, ChevronRight,
   ChevronLeft, Quote, Download, FileDown, HardHat, Key,
   FileEdit, ClipboardCheck, ExternalLink, X, BarChart3,
-  CalendarCheck, UserCheck, Landmark, FileText,
+  CalendarCheck, UserCheck, Landmark, FileText, BookOpen, GraduationCap,
+  HelpCircle, Headphones, TrendingUp, Sparkles, Lock,
 } from 'lucide-react';
 import pb from '@/lib/pocketbaseClient.js';
 import Header from '@/components/Header.jsx';
 import Footer from '@/components/Footer.jsx';
 import WhatsAppButton from '@/components/WhatsAppButton.jsx';
 import OptimizedImage from '@/components/OptimizedImage.jsx';
+import { BURGUNDY, GOLD, GOLD_DARK, DARK, CREAM, BORDEAUX } from '@/lib/motion.js';
 
-const BURGUNDY = '#8B1A1A';
-const GOLD     = '#C8A96E';
-const DARK     = '#1C0A10';
-const CREAM    = '#F7F3EC';
 const HERO_OVERLAY =
-  'linear-gradient(180deg,rgba(33,7,13,0.78) 0%,rgba(45,8,16,0.50) 35%,rgba(58,10,18,0.44) 70%,rgba(33,7,13,0.85) 100%),' +
-  'linear-gradient(90deg,rgba(33,7,13,0.70) 0%,rgba(90,16,24,0.46) 45%,rgba(120,22,28,0.28) 100%)';
+  'linear-gradient(180deg,rgba(13,7,33,0.78) 0%,rgba(16,8,45,0.50) 35%,rgba(18,10,58,0.44) 70%,rgba(13,7,33,0.85) 100%),' +
+  'linear-gradient(90deg,rgba(13,7,33,0.70) 0%,rgba(24,16,90,0.46) 45%,rgba(120,22,28,0.28) 100%)';
 // Slightly stronger overlay on mobile so text stays readable over the tighter crop
 const HERO_OVERLAY_MOBILE =
-  'linear-gradient(180deg,rgba(33,7,13,0.85) 0%,rgba(45,8,16,0.62) 35%,rgba(58,10,18,0.55) 70%,rgba(33,7,13,0.90) 100%),' +
-  'linear-gradient(90deg,rgba(33,7,13,0.75) 0%,rgba(90,16,24,0.52) 45%,rgba(120,22,28,0.35) 100%)';
+  'linear-gradient(180deg,rgba(13,7,33,0.85) 0%,rgba(16,8,45,0.62) 35%,rgba(18,10,58,0.55) 70%,rgba(13,7,33,0.90) 100%),' +
+  'linear-gradient(90deg,rgba(13,7,33,0.75) 0%,rgba(24,16,90,0.52) 45%,rgba(120,22,28,0.35) 100%)';
 
 // ── Variants ──────────────────────────────────────────────────────────────────
 const fadeUp = {
@@ -83,7 +81,7 @@ const SkeletonCard = () => (
 // ── Bien cards static data ────────────────────────────────────────────────────
 const BIEN_CARDS_STATIC = [
   {
-    key: 'F3', label: 'Villa F3', tag: 'Entrée de gamme', tagColor: '#6366f1',
+    key: 'F3', label: 'Villa F3', tag: 'Entrée de gamme', tagColor: BURGUNDY,
     surface: '85 m²', rooms: '2 chambres', level: 'Rez-de-chaussée',
     desc: 'Compacte et fonctionnelle, idéale pour un premier accès à la propriété — parfaite pour jeunes enseignants.',
     to: '/villas/f3',
@@ -101,7 +99,7 @@ const BIEN_CARDS_STATIC = [
     prixIndicatif: 35400000, featured: true, page: 'villa_F4',
   },
   {
-    key: 'F4_R1', label: 'Villa F4 R+1', tag: 'Premium', tagColor: '#92400e',
+    key: 'F4_R1', label: 'Villa F4 R+1', tag: 'Premium', tagColor: BORDEAUX,
     surface: '130 m²', rooms: '3 ch. + bureau', level: 'Duplex — 2 niveaux',
     desc: 'Le summum du confort — terrasse privative, dressing et finitions haut de gamme pour familles ambitieuses.',
     to: '/villas/f4-r1',
@@ -110,7 +108,7 @@ const BIEN_CARDS_STATIC = [
     prixIndicatif: 48200000, page: 'villa_F4_R1',
   },
   {
-    key: 'PARCELLE', label: 'Parcelles', tag: 'Titre foncier', tagColor: '#0d9488',
+    key: 'PARCELLE', label: 'Parcelles', tag: 'Titre foncier', tagColor: GOLD,
     surface: '200–225 m²', rooms: 'Terrain nu', level: 'Viabilisé',
     desc: 'Terrains viabilisés avec titre foncier garanti — construisez à votre rythme, financement 25 ans.',
     to: '/parcelles',
@@ -123,18 +121,19 @@ const BIEN_CARDS_STATIC = [
 // ── Bien card component ───────────────────────────────────────────────────────
 const BienCard = ({ card, prix, index }) => {
   const fmt = (n) => new Intl.NumberFormat('fr-FR').format(n);
+  const HeroIcon = card.key === 'PARCELLE' ? Layers : Home;
   return (
     <Reveal delay={index * 0.08}>
       <Link to={card.to} className="block group h-full">
         <motion.div whileHover={{ y: -6 }} transition={{ duration: 0.25, ease: [0.22,1,0.36,1] }}
           className="bg-white rounded-3xl overflow-hidden h-full flex flex-col"
-          style={{ border: card.featured ? `2px solid ${BURGUNDY}` : '1px solid #E8DDD0', boxShadow: card.featured ? `0 8px 40px ${BURGUNDY}20` : '0 2px 12px rgba(0,0,0,0.06)' }}>
+          style={{ border: card.featured ? `2px solid ${BURGUNDY}` : '1px solid #E2E6F0', boxShadow: card.featured ? `0 8px 40px ${BURGUNDY}20` : '0 2px 12px rgba(0,0,0,0.06)' }}>
           {card.featured && (
             <div className="flex items-center justify-center gap-1.5 py-2 text-[11px] font-bold text-white uppercase tracking-widest" style={{ background: BURGUNDY }}>
               <Star size={10} fill="white" /> La plus populaire
             </div>
           )}
-          <div className="relative h-48 overflow-hidden shrink-0">
+          <div className="relative h-44 overflow-hidden shrink-0">
             {card.image && (
               <img src={cloudinaryOptimize(card.image)} alt={card.label}
                 className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" loading="lazy"
@@ -142,36 +141,54 @@ const BienCard = ({ card, prix, index }) => {
               />
             )}
             {!card.image && (
-              <div className="w-full h-full flex items-center justify-center"
-                style={{ background: `linear-gradient(135deg, ${card.tagColor}18, ${card.tagColor}35)` }}>
-                <Home size={48} style={{ color: `${card.tagColor}50` }} />
+              <div className="w-full h-full relative flex items-center justify-center transition-transform duration-700 group-hover:scale-105"
+                style={{ background: `linear-gradient(140deg, ${card.tagColor} 0%, ${card.tagColor}CC 55%, ${DARK} 130%)` }}>
+                {/* motif de points */}
+                <div className="absolute inset-0 opacity-20" style={{ backgroundImage: 'radial-gradient(rgba(255,255,255,0.7) 1px, transparent 1px)', backgroundSize: '18px 18px' }} />
+                {/* halo */}
+                <div className="absolute -top-8 -right-8 w-40 h-40 rounded-full blur-2xl" style={{ background: 'rgba(255,255,255,0.18)' }} />
+                <HeroIcon size={60} strokeWidth={1.25} className="relative text-white/90 drop-shadow" />
               </div>
             )}
-            <div className="absolute inset-0" style={{ background: 'linear-gradient(to top, rgba(28,10,16,0.7) 0%, transparent 55%)' }} />
-            <span className="absolute top-3 left-3 px-2.5 py-1 rounded-xl text-[11px] font-bold text-white shadow" style={{ background: card.tagColor }}>{card.tag}</span>
+            <div className="absolute inset-0" style={{ background: 'linear-gradient(to top, rgba(21,14,61,0.55) 0%, transparent 55%)' }} />
+            <span className="absolute top-3 left-3 px-2.5 py-1 rounded-full text-[11px] font-bold shadow-sm" style={{ background: 'white', color: card.tagColor }}>{card.tag}</span>
+            <span className="absolute bottom-3 left-3 text-white font-bold text-lg drop-shadow">{card.label}</span>
+          </div>
+          {/* Bande specs */}
+          <div className="grid grid-cols-3 divide-x" style={{ borderBottom: '1px solid #EEF1F7', borderColor: '#EEF1F7' }}>
+            {[
+              { icon: Maximize2, val: card.surface },
+              { icon: BedDouble, val: card.rooms },
+              { icon: Layers,    val: card.level },
+            ].map((s, i) => (
+              <div key={i} className="flex flex-col items-center justify-center gap-1 py-3 px-1 text-center">
+                <s.icon size={14} style={{ color: card.tagColor }} />
+                <span className="text-[10.5px] font-semibold text-gray-600 leading-tight">{s.val}</span>
+              </div>
+            ))}
           </div>
           <div className="p-5 flex flex-col flex-1">
-            <h3 className="text-base font-bold mb-1.5" style={{ color: DARK }}>{card.label}</h3>
-            <p className="text-xs text-gray-500 leading-relaxed mb-3 line-clamp-2">{card.desc}</p>
-            <div className="grid grid-cols-2 gap-1.5 mb-4">
+            <p className="text-[13px] text-gray-500 leading-relaxed mb-4 line-clamp-2">{card.desc}</p>
+            <div className="grid grid-cols-2 gap-x-3 gap-y-2 mb-5">
               {card.highlights.map((h, i) => (
-                <div key={i} className="flex items-center gap-1.5 text-[11px] text-gray-600">
-                  <CheckCircle2 size={11} style={{ color: card.tagColor, flexShrink: 0 }} />
+                <div key={i} className="flex items-center gap-1.5 text-[11.5px] text-gray-600">
+                  <CheckCircle2 size={12} style={{ color: card.tagColor, flexShrink: 0 }} />
                   <span className="truncate">{h}</span>
                 </div>
               ))}
             </div>
-            <div className="mt-auto space-y-3">
+            <div className="mt-auto">
               {prix && (
-                <div className="p-3 rounded-xl" style={{ background: `${card.tagColor}0D`, border: `1px solid ${card.tagColor}20` }}>
-                  <div className="text-[11px] text-gray-400 mb-0.5">{card.key === 'PARCELLE' ? 'À partir de' : 'Prix de vente'}</div>
-                  <div className="text-base font-bold" style={{ color: DARK }}>{fmt(prix)} <span className="text-xs font-normal text-gray-400">XOF</span></div>
+                <div className="flex items-baseline justify-between mb-3">
+                  <span className="text-[11px] text-gray-400">{card.key === 'PARCELLE' ? 'À partir de' : 'Prix de vente'}</span>
+                  <span className="text-lg font-bold" style={{ color: DARK }}>{fmt(prix)} <span className="text-xs font-normal text-gray-400">XOF</span></span>
                 </div>
               )}
-              <motion.div whileHover={{ scale: 1.02 }} whileTap={{ scale: 0.97 }}
-                className="flex items-center justify-center gap-1.5 py-2.5 rounded-xl text-xs font-bold text-white transition-all"
-                style={{ background: card.tagColor }}>
-                {card.key === 'PARCELLE' ? 'Voir les parcelles' : 'Voir la villa'} <ChevronRight size={13} />
+              {/* CTA principal — bleu CHUES uniforme (accents de couleur gardés ailleurs) */}
+              <motion.div whileHover={{ scale: 1.015 }} whileTap={{ scale: 0.97 }}
+                className="flex items-center justify-center gap-1.5 py-3 rounded-2xl text-[13px] font-bold text-white transition-all"
+                style={{ background: BURGUNDY, boxShadow: `0 8px 20px ${BURGUNDY}33` }}>
+                {card.key === 'PARCELLE' ? 'Voir les parcelles' : 'Voir la villa'} <ChevronRight size={14} />
               </motion.div>
             </div>
           </div>
@@ -181,27 +198,59 @@ const BienCard = ({ card, prix, index }) => {
   );
 };
 
+// ── Carte latérale du parcours CHUES : FAQ + aide ─────────────────────────────
+const PARCOURS_FAQ = [
+  { q: "Qui peut s'inscrire ?",                a: "Le programme est réservé aux adhérents de la CHUES — enseignants et salariés de l'État du Sénégal membres de la coopérative." },
+  { q: "Faut-il être déjà membre CHUES ?",     a: "Oui. L'adhésion à la coopérative est requise et vérifiée lors de l'inscription en ligne." },
+  { q: "Combien de temps prend l'inscription ?", a: "Quelques minutes en ligne. La validation de votre dossier prend ensuite de 48 h à quelques jours." },
+  { q: "Mes données sont-elles sécurisées ?",  a: "Oui, vos données sont chiffrées et traitées de manière strictement confidentielle." },
+];
+
+const ParcoursSideCard = () => {
+  const [open, setOpen] = useState(null);
+  return (
+    <div className="h-full rounded-3xl bg-white p-8 sm:p-9 flex flex-col" style={{ border: '1px solid #E2E6F0', boxShadow: '0 2px 12px rgba(0,0,0,0.05)' }}>
+      <div className="flex items-center gap-3 mb-5">
+        <div className="w-11 h-11 rounded-xl flex items-center justify-center" style={{ background: `${BURGUNDY}12` }}>
+          <HelpCircle size={22} style={{ color: BURGUNDY }} />
+        </div>
+        <h3 className="text-xl font-bold" style={{ color: DARK }}>Questions fréquentes</h3>
+      </div>
+      <div className="flex-1 flex flex-col justify-center">
+        {PARCOURS_FAQ.map((item, i) => (
+          <div key={i} className={i > 0 ? 'border-t' : ''} style={{ borderColor: '#EEF1F7' }}>
+            <button onClick={() => setOpen(open === i ? null : i)} className="w-full flex items-center justify-between gap-3 text-left py-4">
+              <span className="font-semibold text-sm leading-snug" style={{ color: DARK }}>{item.q}</span>
+              <ChevronDown size={16} className="shrink-0 transition-transform duration-200" style={{ color: '#9CA3AF', transform: open === i ? 'rotate(180deg)' : 'none' }} />
+            </button>
+            {open === i && <p className="text-sm text-gray-500 leading-relaxed pb-4 -mt-1">{item.a}</p>}
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+};
+
 // ── Process steps data ────────────────────────────────────────────────────────
 const STEPS_VILLA = [
   { num: '01', icon: ClipboardCheck, color: BURGUNDY,  title: 'Inscription en ligne',      desc: "Créez votre compte sur la plateforme CPI et soumettez votre demande initiale.",         delai: 'Immédiat' },
-  { num: '02', icon: FileText,       color: '#1A3A5C', title: 'Étude de dossier CPI',       desc: "Notre équipe vérifie vos documents et valide votre adhésion CHUES sous 48 heures.",    delai: '48h' },
-  { num: '03', icon: Landmark,       color: GOLD,      title: 'Validation CBAO',            desc: "La banque étudie votre capacité de financement et émet un accord de principe.",         delai: '2–4 semaines' },
-  { num: '04', icon: FileEdit,       color: '#0d9488', title: 'Signature du contrat',       desc: "Signature du contrat de réservation et du crédit. Virement CBAO directement à CPI.",   delai: '1–2 semaines' },
-  { num: '05', icon: Banknote,       color: '#7C3AED', title: 'Décaissements (4 tranches)', desc: "Les fonds sont libérés en 4 étapes selon l'avancement certifié du chantier.",          delai: 'Par étapes' },
-  { num: '06', icon: HardHat,        color: '#92400e', title: 'Construction',               desc: "Suivi en temps réel depuis votre tableau de bord. Photos aux étapes clés.",             delai: '12–24 mois' },
-  { num: '07', icon: Key,            color: '#166534', title: 'Remise des clés',            desc: "Visite officielle de réception, vérification de conformité et remise des clés.",        delai: "À l'achèvement" },
+  { num: '02', icon: FileText,       color: BURGUNDY, title: 'Étude de dossier CPI',       desc: "Notre équipe vérifie vos documents et valide votre adhésion CHUES sous 48 heures.",    delai: '48h' },
+  { num: '03', icon: Landmark,       color: BURGUNDY,      title: 'Validation bancaire',            desc: "La banque étudie votre capacité de financement et émet un accord de principe.",         delai: '2–4 semaines' },
+  { num: '04', icon: FileEdit,       color: BURGUNDY,  title: 'Signature du contrat',       desc: "Signature du contrat de réservation et du crédit. Virement bancaire directement à CPI.",   delai: '1–2 semaines' },
+  { num: '05', icon: HardHat,        color: BURGUNDY, title: 'Construction & décaissements', desc: "Chantier suivi en temps réel depuis votre tableau de bord ; les fonds sont libérés en 4 tranches selon l'avancement certifié.", delai: '12–24 mois' },
+  { num: '06', icon: Key,            color: BURGUNDY,  title: 'Remise des clés',            desc: "Visite officielle de réception, vérification de conformité et remise des clés.",        delai: "À l'achèvement" },
 ];
 const STEPS_PARCELLE = [
   { num: '01', icon: ClipboardCheck, color: BURGUNDY,  title: 'Inscription en ligne',           desc: "Créez votre compte et choisissez votre parcelle (200 ou 225 m²).",                 delai: 'Immédiat' },
-  { num: '02', icon: FileText,       color: '#1A3A5C', title: 'Étude de dossier CPI',           desc: "Validation de vos pièces et de votre adhésion CHUES par notre équipe.",            delai: '48h' },
-  { num: '03', icon: Landmark,       color: GOLD,      title: 'Crédit conso CBAO',              desc: "La CBAO traite votre dossier de crédit à la consommation pour l'achat du terrain.", delai: '48h max' },
-  { num: '04', icon: FileEdit,       color: '#0d9488', title: 'Contrat de réservation',         desc: "Signature du contrat de réservation pour sécuriser définitivement votre parcelle.", delai: '1 semaine' },
-  { num: '05', icon: ShieldCheck,    color: '#7C3AED', title: 'Régularisation foncière',        desc: "CPI Immobilier prend en charge toutes les démarches administratives et foncières.", delai: '2–4 mois' },
-  { num: '06', icon: Award,          color: '#166534', title: 'Remise du titre foncier',        desc: "Le titre foncier est remis officiellement en votre nom par acte notarié.",           delai: 'À la fin' },
+  { num: '02', icon: FileText,       color: BURGUNDY, title: 'Étude de dossier CPI',           desc: "Validation de vos pièces et de votre adhésion CHUES par notre équipe.",            delai: '48h' },
+  { num: '03', icon: Landmark,       color: BURGUNDY,      title: 'Crédit conso partenaire',              desc: "La banque partenaire traite votre dossier de crédit à la consommation pour l'achat du terrain.", delai: '48h max' },
+  { num: '04', icon: FileEdit,       color: BURGUNDY,  title: 'Contrat de réservation',         desc: "Signature du contrat de réservation pour sécuriser définitivement votre parcelle.", delai: '1 semaine' },
+  { num: '05', icon: ShieldCheck,    color: BURGUNDY, title: 'Régularisation foncière',        desc: "CPI Immobilier prend en charge toutes les démarches administratives et foncières.", delai: '2–4 mois' },
+  { num: '06', icon: Award,          color: BURGUNDY,      title: 'Remise du titre foncier',        desc: "Le titre foncier est remis officiellement en votre nom par acte notarié.",           delai: 'À la fin' },
 ];
 
 // ── Stats ─────────────────────────────────────────────────────────────────────
-// ⚠️ Ces valeurs sont des FALLBACKS — modifier depuis /superadmin/contenu
+// ⚠️ Ces valeurs sont des FALLBACKS — modifier depuis /admin/contenu
 // → page_name="accueil", section_name="stat_1" (title="23+", description="Années d'expérience")
 const STATS = [
   { value: 23,    suffix: '+', label: "Années d'expérience", icon: Clock  },
@@ -223,13 +272,13 @@ const TESTIMONIALS_FB = [
   {
     name: 'Ibrahima Diallo', role: 'Enseignant — Lycée Mariama Bâ', ville: 'Dakar',
     type: 'Villa F4 RDC', note: 5, date: 'Novembre 2024',
-    text: "Grâce à CPI et la CBAO, j'ai pu acquérir ma villa F4 en quelques mois. L'équipe est réactive, le processus transparent et le financement m'a vraiment facilité la vie. Un vrai rêve devenu réalité.",
+    text: "Grâce à CPI et la banque partenaire, j'ai pu acquérir ma villa F4 en quelques mois. L'équipe est réactive, le processus transparent et le financement m'a vraiment facilité la vie. Un vrai rêve devenu réalité.",
     photo: '',
   },
   {
     name: 'Fatou Ndiaye', role: 'Institutrice — École primaire', ville: 'Thiès',
     type: 'Parcelle 200 m²', note: 5, date: 'Septembre 2024',
-    text: "J'avais peur des démarches mais tout a été géré par l'équipe CPI. La CBAO a accordé mon crédit en moins de 2 semaines. Mon titre foncier est entre mes mains, je suis propriétaire à 35 ans !",
+    text: "J'avais peur des démarches mais tout a été géré par l'équipe CPI. La banque partenaire a accordé mon crédit en moins de 2 semaines. Mon titre foncier est entre mes mains, je suis propriétaire à 35 ans !",
     photo: '',
   },
   {
@@ -407,8 +456,8 @@ export default function HomePage() {
   /* badge color by bien type */
   const typeBadgeColor = (type = '') => {
     if (type.toLowerCase().includes('villa'))    return BURGUNDY;
-    if (type.toLowerCase().includes('parcelle')) return '#0d9488';
-    return '#6366f1';
+    if (type.toLowerCase().includes('parcelle')) return GOLD;
+    return BURGUNDY;
   };
 
   /* programme status badge style */
@@ -417,22 +466,22 @@ export default function HomePage() {
     if (s.includes('livré'))          return { bg: '#166534', label: '✓ Livré' };
     if (s.includes('commerciali'))    return { bg: BURGUNDY,   label: '● En commercialisation' };
     if (s.includes('complet') || s.includes('épuisé')) return { bg: '#374151', label: '— Complet' };
-    return { bg: '#92400e', label: '⚙ En cours' };
+    return { bg: '#D38918', label: '⚙ En cours' };
   };
 
   return (
     <>
       <Helmet>
         <title>Villas & Parcelles enseignants Thiès | CPI Immobilier</title>
-        <meta name="description" content="Villas & parcelles pour enseignants du Sénégal à Thiès. Financement CBAO, titre foncier garanti. Programme CPI × CHUES — F3 dès 29,7M FCFA." />
+        <meta name="description" content="Villas & parcelles pour enseignants du Sénégal à Thiès. Financement bancaire, titre foncier garanti. Programme CPI × CHUES — F3 dès 29,7M FCFA." />
         <link rel="canonical" href="https://cpi-chues.com/" />
         <meta property="og:type" content="website" />
         <meta property="og:site_name" content="CPI Immobilier Sénégal" />
         <meta property="og:locale" content="fr_SN" />
         <meta property="og:title" content="Villas & Parcelles pour enseignants au Sénégal | CPI Immobilier" />
-        <meta property="og:description" content="Devenez propriétaire à Thiès grâce au financement CBAO. Villas F3, F4, F4 R+1 et terrains viabilisés, titre foncier garanti — Programme CPI CHUES pour enseignants du Sénégal." />
+        <meta property="og:description" content="Devenez propriétaire à Thiès grâce au financement bancaire. Villas F3, F4, F4 R+1 et terrains viabilisés, titre foncier garanti — Programme CPI CHUES pour enseignants du Sénégal." />
         <meta property="og:url" content="https://cpi-chues.com/" />
-        <meta name="keywords" content="immobilier enseignant Sénégal, villa enseignant Thiès, parcelle enseignant Sénégal, programme CHUES, financement CBAO enseignant, logement fonctionnaire Sénégal, villa clé en main Thiès, terrain viabilisé Ngolfagnick, achat immobilier enseignant Dakar, achat immobilier enseignant Saint-Louis, achat immobilier enseignant Ziguinchor, achat immobilier enseignant Kaolack, titre foncier enseignant Sénégal, CPI Immobilier Thiès, promoteur enseignants Sénégal" />
+        <meta name="keywords" content="immobilier enseignant Sénégal, villa enseignant Thiès, parcelle enseignant Sénégal, programme CHUES, financement bancaire enseignant, logement fonctionnaire Sénégal, villa clé en main Thiès, terrain viabilisé Ngolfagnick, achat immobilier enseignant Dakar, achat immobilier enseignant Saint-Louis, achat immobilier enseignant Ziguinchor, achat immobilier enseignant Kaolack, titre foncier enseignant Sénégal, CPI Immobilier Thiès, promoteur enseignants Sénégal" />
         <meta property="og:image" content="https://res.cloudinary.com/dhh5g4a2h/image/upload/f_auto,q_auto/v1776947849/Maison_moderne_et_famille_souriante_y8szh0.png" />
         <meta property="og:image:width" content="1200" />
         <meta property="og:image:height" content="630" />
@@ -440,7 +489,7 @@ export default function HomePage() {
         <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
         <meta name="twitter:card" content="summary_large_image" />
         <meta name="twitter:title" content="CPI Immobilier — Villas & Parcelles pour enseignants au Sénégal" />
-        <meta name="twitter:description" content="Devenez propriétaire à Thiès grâce au financement CBAO. Villas F3, F4, F4 R+1 et terrains viabilisés, titre foncier garanti — Programme CPI CHUES." />
+        <meta name="twitter:description" content="Devenez propriétaire à Thiès grâce au financement bancaire. Villas F3, F4, F4 R+1 et terrains viabilisés, titre foncier garanti — Programme CPI CHUES." />
         <meta name="twitter:image" content="https://res.cloudinary.com/dhh5g4a2h/image/upload/f_auto,q_auto/v1776947849/Maison_moderne_et_famille_souriante_y8szh0.png" />
         <script type="application/ld+json">{JSON.stringify({
           '@context': 'https://schema.org',
@@ -456,7 +505,7 @@ export default function HomePage() {
           url: 'https://cpi-chues.com',
           logo: { '@type': 'ImageObject', url: 'https://cpi-chues.com/logos/cpi-logo.png', width: 512, height: 512 },
           image: 'https://cpi-chues.com/logos/cpi-logo.png',
-          description: 'Promoteur immobilier sénégalais spécialisé dans le logement des enseignants et fonctionnaires du Sénégal. Villas clé en main et terrains viabilisés à Ngolfagnick, Thiès. Financement CBAO, titre foncier individuel.',
+          description: 'Promoteur immobilier sénégalais spécialisé dans le logement des enseignants et fonctionnaires du Sénégal. Villas clé en main et terrains viabilisés à Ngolfagnick, Thiès. Financement bancaire, titre foncier individuel.',
           foundingDate: '2003',
           telephone: '+221776649400',
           email: 'cpi@cpi-immobilier.com',
@@ -495,7 +544,7 @@ export default function HomePage() {
           '@context': 'https://schema.org',
           '@type': 'VideoObject',
           name: "Programme immobilier CPI CHUES — Villas et parcelles pour enseignants du Sénégal",
-          description: "Découvrez le programme immobilier CPI CHUES dédié aux enseignants du Sénégal : villas clé en main F3, F4, F4 R+1 et parcelles viabilisées à Ngolfagnick, Thiès. Financement CBAO, titre foncier individuel garanti.",
+          description: "Découvrez le programme immobilier CPI CHUES dédié aux enseignants du Sénégal : villas clé en main F3, F4, F4 R+1 et parcelles viabilisées à Ngolfagnick, Thiès. Financement bancaire, titre foncier individuel garanti.",
           thumbnailUrl: "https://res.cloudinary.com/dhh5g4a2h/image/upload/f_auto,q_auto/v1776770076/Famille_africaine_devant_une_maison_moderne_mlbhdo.png",
           uploadDate: "2026-01-01",
           contentUrl: "https://cpi-chues.com/",
@@ -517,13 +566,13 @@ export default function HomePage() {
             },
             {
               '@type': 'Question',
-              name: "Comment fonctionne le financement CBAO pour les enseignants ?",
-              acceptedAnswer: { '@type': 'Answer', text: "La CBAO propose l'offre AM SA KER dédiée aux enseignants : prêt immobilier avec retenue sur salaire, remboursement sur 10 à 20 ans, taux préférentiel. CPI transmet le dossier à la CBAO gratuitement — aucun frais n'est perçu par CPI. Seule la CBAO prélève 1% de frais de dossier." }
+              name: "Comment fonctionne le financement bancaire pour les enseignants ?",
+              acceptedAnswer: { '@type': 'Answer', text: "La banque partenaire propose l'offre AM SA KER dédiée aux enseignants : prêt immobilier avec retenue sur salaire, remboursement sur 10 à 20 ans, taux préférentiel. CPI transmet le dossier à la banque partenaire gratuitement — aucun frais n'est perçu par CPI. Seule la banque prélève 1% de frais de dossier." }
             },
             {
               '@type': 'Question',
               name: "Où se situe le programme immobilier CPI CHUES ?",
-              acceptedAnswer: { '@type': 'Answer', text: "Les villas et parcelles CPI CHUES sont situées à Ngolfagnick, dans la région de Thiès (Sénégal). Le site est à 1h de Dakar, desservi par la voie rapide. Le programme est accessible aux enseignants des 14 régions du Sénégal grâce au financement en ligne et au réseau CBAO national." }
+              acceptedAnswer: { '@type': 'Answer', text: "Les villas et parcelles CPI CHUES sont situées à Ngolfagnick, dans la région de Thiès (Sénégal). Le site est à 1h de Dakar, desservi par la voie rapide. Le programme est accessible aux enseignants des 14 régions du Sénégal grâce au financement en ligne et au réseau de nos banques partenaires." }
             },
             {
               '@type': 'Question',
@@ -533,7 +582,7 @@ export default function HomePage() {
             {
               '@type': 'Question',
               name: "Combien de temps dure le processus d'acquisition ?",
-              acceptedAnswer: { '@type': 'Answer', text: "De l'inscription à la remise des clés, le processus dure environ 12 à 18 mois : 2 semaines pour le dossier, 4 semaines pour la validation CBAO, puis la construction. Les parcelles sont disponibles plus rapidement après accord de financement." }
+              acceptedAnswer: { '@type': 'Answer', text: "De l'inscription à la remise des clés, le processus dure environ 12 à 18 mois : 2 semaines pour le dossier, 4 semaines pour la validation bancaire, puis la construction. Les parcelles sont disponibles plus rapidement après accord de financement." }
             },
             {
               '@type': 'Question',
@@ -547,7 +596,7 @@ export default function HomePage() {
           '@type': 'WebSite',
           name: 'CPI CHUES — Programme immobilier enseignants Sénégal',
           url: 'https://cpi-chues.com',
-          description: 'Programme immobilier CPI × CHUES pour les enseignants du Sénégal. Villas et terrains à Thiès, financement CBAO, titre foncier.',
+          description: 'Programme immobilier CPI × CHUES pour les enseignants du Sénégal. Villas et terrains à Thiès, financement bancaire, titre foncier.',
           inLanguage: 'fr-SN',
           potentialAction: {
             '@type': 'SearchAction',
@@ -560,7 +609,7 @@ export default function HomePage() {
       <Header />
       <WhatsAppButton />
 
-      <main className="overflow-x-hidden">
+      <main id="main-content" tabIndex={-1} className="overflow-x-hidden">
 
         {/* ══════════════════════════════════════════════════════════════
             HERO
@@ -628,9 +677,9 @@ export default function HomePage() {
           <motion.div style={{ opacity: heroO }} className="relative z-10 max-w-7xl mx-auto px-5 sm:px-6 lg:px-8 py-24 sm:py-40 text-center">
             <motion.div variants={fadeUp} initial="hidden" animate="visible" custom={0}
               className="inline-flex items-center gap-2 px-3 py-1.5 sm:px-4 sm:py-2 rounded-full border text-xs sm:text-sm font-medium text-white/70 mb-6 sm:mb-8"
-              style={{ background: 'rgba(255,255,255,0.05)', borderColor: 'rgba(200,169,110,0.35)' }}>
+              style={{ background: 'rgba(255,255,255,0.05)', borderColor: 'rgba(211,137,24,0.35)' }}>
               <span className="w-1.5 h-1.5 rounded-full animate-pulse" style={{ background: GOLD }} />
-              {hc('hero_badge', 'CHUES × CPI × CBAO — Partenariat officiel')}
+              {hc('hero_badge', 'CHUES × CPI — Partenariat officiel')}
             </motion.div>
 
             <motion.h1 variants={stagger} initial="hidden" animate="visible"
@@ -645,7 +694,7 @@ export default function HomePage() {
 
             <Reveal delay={0.5}>
               <p className="text-white/60 text-base sm:text-xl max-w-2xl mx-auto mb-8 sm:mb-10 leading-relaxed">
-                {hc('hero_sous_titre', 'Accédez facilement à des villas et parcelles sécurisées, financées avec la CBAO et accompagnées par CPI Immobilier, la CHUES et leurs partenaires.')}
+                {hc('hero_sous_titre', 'Accédez facilement à des villas et parcelles sécurisées, financées avec nos banques partenaires et accompagnées par CPI Immobilier, la CHUES et leurs partenaires.')}
               </p>
             </Reveal>
 
@@ -668,12 +717,23 @@ export default function HomePage() {
               </div>
             </Reveal>
 
+            {/* Accroche financement — répond tôt à la question clé */}
+            <Reveal delay={0.7}>
+              <Link to="/financement"
+                className="group inline-flex items-center gap-2 mt-6 sm:mt-7 px-4 py-2 rounded-full text-xs sm:text-sm text-white/80 hover:text-white transition-colors"
+                style={{ background: 'rgba(255,255,255,0.06)', border: '1px solid rgba(211,137,24,0.35)' }}>
+                <Banknote size={15} style={{ color: GOLD }} />
+                <span>Financement <strong className="text-white font-semibold">jusqu'à 25 ans</strong> · sans apport · via nos banques partenaires</span>
+                <ArrowRight size={13} className="transition-transform group-hover:translate-x-0.5" />
+              </Link>
+            </Reveal>
+
             <Reveal delay={0.8}>
               {/* Trust badges: show all 4 on sm+, only first 2 on mobile */}
-              <div className="flex flex-wrap items-center justify-center gap-3 sm:gap-5 mt-8 sm:mt-12 text-xs sm:text-sm text-white/40">
+              <div className="flex flex-wrap items-center justify-center gap-3 sm:gap-5 mt-8 sm:mt-12 text-xs sm:text-sm text-white/70">
                 {[
                   hc('trust_1', 'Titre foncier garanti'),
-                  hc('trust_2', 'Financement CBAO officiel'),
+                  hc('trust_2', 'Financement bancaire officiel'),
                   hc('trust_3', 'Supervision CRSE'),
                   hc('trust_4', 'Sans apport possible'),
                 ].filter(Boolean).map((badge, i) => (
@@ -723,6 +783,92 @@ export default function HomePage() {
         </section>
 
         {/* ══════════════════════════════════════════════════════════════
+            CHOISISSEZ VOTRE PARCOURS — segmentation d'audience
+        ══════════════════════════════════════════════════════════════ */}
+        <section className="py-20 sm:py-28 bg-white">
+          <div className="max-w-6xl mx-auto px-5 sm:px-6">
+            <Reveal>
+              <div className="text-center mb-12">
+                <span className="inline-block text-xs font-bold uppercase tracking-widest mb-3" style={{ color: GOLD_DARK }}>Réservé aux adhérents CHUES</span>
+                <h2 className="text-3xl sm:text-4xl font-bold" style={{ color: DARK }}>Un programme réservé aux membres CHUES</h2>
+                <p className="text-gray-500 mt-3 max-w-2xl mx-auto text-base leading-relaxed">
+                  La plateforme CPI × CHUES est réservée aux adhérents de la coopérative — conditions préférentielles et accompagnement dédié.
+                </p>
+              </div>
+            </Reveal>
+
+            <div className="grid md:grid-cols-2 gap-6 lg:gap-8 items-stretch max-w-5xl mx-auto">
+              {/* ── Membre CHUES (bordeaux) ── */}
+              <Reveal>
+                <div className="relative h-full rounded-3xl p-8 sm:p-9 overflow-hidden shadow-xl" style={{ background: BORDEAUX }}>
+                  <div className="absolute -top-16 -right-16 w-56 h-56 rounded-full pointer-events-none" style={{ background: 'rgba(255,255,255,0.05)' }} />
+                  <div className="relative">
+                    <span className="inline-block text-[11px] font-bold uppercase tracking-widest text-white/55 mb-4">Réservé aux adhérents CHUES</span>
+                    <div className="w-14 h-14 rounded-2xl flex items-center justify-center mb-5" style={{ background: 'rgba(255,255,255,0.12)' }}>
+                      <Award size={26} className="text-white" />
+                    </div>
+                    <h3 className="text-2xl font-bold text-white mb-2">Membre CHUES</h3>
+                    <p className="text-white/70 text-sm leading-relaxed mb-6">Conditions préférentielles réservées aux adhérents de la coopérative.</p>
+                    <ul className="space-y-3 mb-8">
+                      {['Taux préférentiel bonifié', 'Traitement prioritaire du dossier', "Accès à l'offre AM SA KER", 'Accompagnement dédié CHUES'].map((f) => (
+                        <li key={f} className="flex items-center gap-3 text-white/90 text-sm">
+                          <CheckCircle2 size={17} style={{ color: GOLD, flexShrink: 0 }} /> {f}
+                        </li>
+                      ))}
+                    </ul>
+                    <Link to="/inscription"
+                      className="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl font-bold text-sm transition-all hover:-translate-y-0.5 hover:shadow-2xl"
+                      style={{ background: 'white', color: BORDEAUX }}>
+                      Je suis membre CHUES <ArrowRight size={16} />
+                    </Link>
+                  </div>
+                </div>
+              </Reveal>
+
+              {/* ── Carte latérale : FAQ + aide ── */}
+              <Reveal delay={0.1}>
+                <ParcoursSideCard />
+              </Reveal>
+            </div>
+          </div>
+        </section>
+
+        {/* ══════════════════════════════════════════════════════════════
+            NOS OFFRES — biens vedettes remontés (montrer le produit tôt)
+        ══════════════════════════════════════════════════════════════ */}
+        <section className="py-20 sm:py-28" style={{ background: CREAM }}>
+          <div className="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8">
+            <Reveal>
+              <div className="text-center mb-12">
+                <span className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-widest mb-3" style={{ color: GOLD_DARK }}>
+                  <span className="w-6 h-px inline-block" style={{ background: GOLD_DARK }} />
+                  Nos Offres
+                  <span className="w-6 h-px inline-block" style={{ background: GOLD }} />
+                </span>
+                <h2 className="text-3xl sm:text-4xl font-bold mt-1 mb-3" style={{ color: DARK }}>{hc('section_offres_titre', 'Choisissez votre bien idéal')}</h2>
+                <p className="text-gray-500 text-base max-w-lg mx-auto">{hcd('section_offres_titre', 'Villas clés en main ou parcelles à bâtir — un financement adapté à chaque profil.')}</p>
+              </div>
+            </Reveal>
+            <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-5 lg:gap-6">
+              {bienCards.map((card, i) => (
+                <BienCard key={card.key} card={card} prix={getPrix(card.key) || card.prixIndicatif} index={i} />
+              ))}
+            </div>
+            <Reveal delay={0.4}>
+              <div className="text-center mt-10">
+                <Link to="/villas">
+                  <motion.span whileHover={{ scale: 1.02 }} whileTap={{ scale: 0.96 }}
+                    className="inline-flex items-center gap-2 px-6 py-3 rounded-xl text-sm font-bold border transition-all"
+                    style={{ color: BURGUNDY, borderColor: `${BURGUNDY}30`, background: `${BURGUNDY}06` }}>
+                    Voir toutes les villas <ArrowRight size={14} />
+                  </motion.span>
+                </Link>
+              </div>
+            </Reveal>
+          </div>
+        </section>
+
+        {/* ══════════════════════════════════════════════════════════════
             NOTRE ENGAGEMENT
         ══════════════════════════════════════════════════════════════ */}
         <section className="py-20 sm:py-28 bg-white overflow-hidden">
@@ -748,10 +894,12 @@ export default function HomePage() {
                       alt="CPI Immobilier — Notre engagement envers les enseignants"
                       className="absolute inset-0 w-full h-full object-cover"
                       style={{ minHeight: 360 }}
+                      loading="lazy"
+                      decoding="async"
                     />
                     <div
                       className="absolute inset-0"
-                      style={{ background: 'linear-gradient(to top, rgba(28,10,16,0.60) 0%, transparent 55%)' }}
+                      style={{ background: 'linear-gradient(to top, rgba(21,14,61,0.60) 0%, transparent 55%)' }}
                     />
 
                     {/* Badge overlay — dynamic */}
@@ -830,22 +978,22 @@ export default function HomePage() {
                   </blockquote>
                 </Reveal>
 
-                {/* Pilliers — dynamiques via engagement_pilier_1/2/3 */}
+                {/* Nos valeurs — 2×2 */}
                 <Reveal delay={0.2}>
-                  <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 mb-8">
+                  <div className="grid grid-cols-2 gap-3 mb-8">
                     {[
-                      { icon: ShieldCheck, key: 'engagement_pilier_1', fallback: 'Transparence totale', color: BURGUNDY },
-                      { icon: Users,       key: 'engagement_pilier_2', fallback: '+10 000 familles',    color: '#0d9488' },
-                      { icon: Award,       key: 'engagement_pilier_3', fallback: 'Qualité certifiée',   color: GOLD },
-                    ].filter(({ key }) => homeContent[key]?.is_active !== false)
-                     .map(({ icon: Icon, key, fallback, color }) => (
-                      <div
-                        key={key}
-                        className="flex items-center gap-2.5 p-3 rounded-xl"
-                        style={{ background: `${color}08`, border: `1px solid ${color}20` }}
-                      >
-                        <Icon size={16} style={{ color, flexShrink: 0 }} />
-                        <span className="text-xs font-semibold text-gray-700">{hc(key, fallback)}</span>
+                      { icon: TrendingUp,  title: 'Performance', desc: 'Programmes livrés dans les délais.',       color: BURGUNDY },
+                      { icon: ShieldCheck, title: 'Intégrité',   desc: 'Transparence à chaque étape du dossier.', color: BORDEAUX },
+                      { icon: Sparkles,    title: 'Innovation',  desc: 'Un parcours 100 % digital et suivi.',     color: GOLD },
+                      { icon: Lock,        title: 'Sécurité',    desc: 'Titre foncier individuel garanti.',       color: BURGUNDY },
+                    ].map(({ icon: Icon, title, desc, color }) => (
+                      <div key={title} className="p-4 rounded-2xl transition-shadow hover:shadow-md"
+                        style={{ border: '1px solid #EEF1F7', background: '#FAFBFF' }}>
+                        <div className="w-9 h-9 rounded-xl flex items-center justify-center mb-2.5" style={{ background: `${color}14` }}>
+                          <Icon size={17} style={{ color }} />
+                        </div>
+                        <div className="font-bold text-sm" style={{ color: DARK }}>{title}</div>
+                        <div className="text-xs text-gray-500 mt-0.5 leading-snug">{desc}</div>
                       </div>
                     ))}
                   </div>
@@ -866,50 +1014,15 @@ export default function HomePage() {
         </section>
 
         {/* ══════════════════════════════════════════════════════════════
-            NOS OFFRES
-        ══════════════════════════════════════════════════════════════ */}
-        <section className="py-20 sm:py-28 bg-white">
-          <div className="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8">
-            <Reveal>
-              <div className="text-center mb-12">
-                <span className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-widest mb-3" style={{ color: GOLD }}>
-                  <span className="w-6 h-px inline-block" style={{ background: GOLD }} />
-                  Nos Offres
-                  <span className="w-6 h-px inline-block" style={{ background: GOLD }} />
-                </span>
-                <h2 className="text-3xl sm:text-4xl font-bold mt-1 mb-3" style={{ color: DARK }}>{hc('section_offres_titre', 'Choisissez votre bien idéal')}</h2>
-                <p className="text-gray-500 text-base max-w-lg mx-auto">{hcd('section_offres_titre', 'Villas clés en main ou parcelles à bâtir — un financement adapté à chaque profil.')}</p>
-              </div>
-            </Reveal>
-            <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-5 lg:gap-6">
-              {bienCards.map((card, i) => (
-                <BienCard key={card.key} card={card} prix={getPrix(card.key) || card.prixIndicatif} index={i} />
-              ))}
-            </div>
-            <Reveal delay={0.4}>
-              <div className="text-center mt-10">
-                <Link to="/villas">
-                  <motion.span whileHover={{ scale: 1.02 }} whileTap={{ scale: 0.96 }}
-                    className="inline-flex items-center gap-2 px-6 py-3 rounded-xl text-sm font-bold border transition-all"
-                    style={{ color: BURGUNDY, borderColor: `${BURGUNDY}30`, background: `${BURGUNDY}06` }}>
-                    Voir toutes les villas <ArrowRight size={14} />
-                  </motion.span>
-                </Link>
-              </div>
-            </Reveal>
-          </div>
-        </section>
-
-        {/* ══════════════════════════════════════════════════════════════
             INTERMEDIATE CTA — Simulateur
         ══════════════════════════════════════════════════════════════ */}
         <section className="py-10 px-5 sm:px-8" style={{ background: `${DARK}` }}>
           <div className="max-w-5xl mx-auto">
             <div className="flex flex-col sm:flex-row items-center justify-between gap-5 p-6 sm:p-8 rounded-3xl"
-              style={{ background: 'rgba(255,255,255,0.05)', border: `1px solid rgba(200,169,110,0.2)` }}>
+              style={{ background: 'rgba(255,255,255,0.05)', border: `1px solid rgba(211,137,24,0.2)` }}>
               <div>
                 <p className="text-white font-bold text-lg mb-1">{hc('cta_intermediaire_titre', 'Combien puis-je emprunter ?')}</p>
-                <p className="text-white/50 text-sm">{hcd('cta_intermediaire_titre', 'Renseignez-vous sur les conditions CBAO en quelques secondes.')}</p>
+                <p className="text-white/50 text-sm">{hcd('cta_intermediaire_titre', 'Renseignez-vous sur les conditions bancaires en quelques secondes.')}</p>
               </div>
               <div className="flex flex-wrap gap-3 shrink-0">
                 <Link to="/financement">
@@ -938,9 +1051,9 @@ export default function HomePage() {
           <div className="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8">
             <div className="grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-8">
               {[
-                { label: 'Financement',     value: hc('financement_taux',    'Taux préférentiel'), desc: hcd('financement_taux',    'Négocié par CPI × CBAO'),    icon: Banknote,    color: GOLD        },
-                { label: 'Durée max',       value: hc('financement_duree',   '25 ans'),            desc: hcd('financement_duree',   'Villas et parcelles'),       icon: Clock,       color: '#3b82f6'   },
-                { label: 'Couverture',      value: hc('financement_montant', "Jusqu'à 100%"),      desc: hcd('financement_montant', 'Sans apport obligatoire'),   icon: ShieldCheck, color: '#10b981'   },
+                { label: 'Financement',     value: hc('financement_taux',    'Taux préférentiel'), desc: hcd('financement_taux',    'Négocié par CPI'),    icon: Banknote,    color: GOLD        },
+                { label: 'Durée max',       value: hc('financement_duree',   '25 ans'),            desc: hcd('financement_duree',   'Villas et parcelles'),       icon: Clock,       color: BURGUNDY    },
+                { label: 'Couverture',      value: hc('financement_montant', "Jusqu'à 100%"),      desc: hcd('financement_montant', 'Sans apport obligatoire'),   icon: ShieldCheck, color: BORDEAUX   },
               ].map((item, i) => (
                 <Reveal key={i} delay={i * 0.1}>
                   <div className="flex items-center gap-4 p-5 sm:p-6 rounded-2xl" style={{ background: 'rgba(255,255,255,0.05)', border: '1px solid rgba(255,255,255,0.08)' }}>
@@ -949,7 +1062,7 @@ export default function HomePage() {
                     </div>
                     <div>
                       <div className="text-2xl font-bold text-white">{item.value}</div>
-                      <div className="text-xs font-semibold text-white/40 uppercase tracking-wider mt-0.5">{item.label}</div>
+                      <div className="text-xs font-semibold text-white/70 uppercase tracking-wider mt-0.5">{item.label}</div>
                       <div className="text-sm text-white/50 mt-1">{item.desc}</div>
                     </div>
                   </div>
@@ -978,7 +1091,7 @@ export default function HomePage() {
               <div className="text-center mb-10">
                 <span className="text-xs font-bold uppercase tracking-widest" style={{ color: GOLD }}>Processus</span>
                 <h2 className="text-3xl sm:text-4xl font-bold mt-2 mb-3" style={{ color: DARK }}>{hc('section_process_titre', "De l'inscription à la livraison")}</h2>
-                <p className="text-gray-500 max-w-lg mx-auto">{hcd('section_process_titre', 'Un parcours adapté selon votre projet — villas ou parcelles.')}</p>
+                <p className="text-gray-500 max-w-lg mx-auto">Un processus transparent en {activeSteps.length} étapes.</p>
               </div>
             </Reveal>
 
@@ -994,7 +1107,7 @@ export default function HomePage() {
                     style={{
                       background: activeProcessTab === tab.key ? BURGUNDY : 'white',
                       color:      activeProcessTab === tab.key ? 'white'   : '#666',
-                      border:     `2px solid ${activeProcessTab === tab.key ? BURGUNDY : '#E8DDD0'}`,
+                      border:     `2px solid ${activeProcessTab === tab.key ? BURGUNDY : '#E2E6F0'}`,
                       boxShadow:  activeProcessTab === tab.key ? `0 4px 16px ${BURGUNDY}30` : 'none',
                     }}>
                     {tab.label}
@@ -1008,34 +1121,36 @@ export default function HomePage() {
               <motion.div key={activeProcessTab}
                 initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -16 }}
                 transition={{ duration: 0.35 }}>
-                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                <div className={`grid grid-cols-1 sm:grid-cols-2 ${activeSteps.length % 3 === 0 ? 'lg:grid-cols-3' : 'lg:grid-cols-4'} gap-5`}>
                   {activeSteps.map((step, i) => (
                     <motion.div key={i}
                       initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }}
                       viewport={{ once: true }} transition={{ delay: i * 0.06 }}
-                      whileHover={{ y: -4, boxShadow: `0 12px 32px ${step.color}20` }}
-                      className="relative p-6 rounded-2xl bg-white border border-gray-100 flex flex-col"
-                      style={{ borderTop: `3px solid ${step.color}` }}>
-                      {/* Big step number */}
-                      <div className="text-4xl font-black mb-3 leading-none" style={{ color: `${step.color}15` }}>{step.num}</div>
-                      {/* Icon */}
-                      <div className="w-9 h-9 rounded-xl flex items-center justify-center mb-3 flex-shrink-0"
-                        style={{ background: `${step.color}12` }}>
-                        <step.icon size={16} style={{ color: step.color }} />
+                      whileHover={{ y: -5 }}
+                      className="group relative overflow-hidden p-6 rounded-3xl bg-white flex flex-col transition-shadow hover:shadow-[0_16px_40px_rgba(21,14,61,0.10)]"
+                      style={{ border: '1px solid #E9ECF5', boxShadow: '0 2px 14px rgba(21,14,61,0.04)' }}>
+                      {/* Watermark number */}
+                      <span className="pointer-events-none absolute -top-3 -right-1 text-[84px] font-black leading-none select-none"
+                        style={{ color: `${step.color}0D` }}>{step.num}</span>
+                      {/* Top row: numbered badge + delai */}
+                      <div className="relative flex items-center justify-between mb-5">
+                        <div className="w-12 h-12 rounded-2xl flex items-center justify-center font-black text-white text-base"
+                          style={{ background: step.color, boxShadow: `0 8px 20px ${step.color}45` }}>
+                          {step.num}
+                        </div>
+                        {step.delai && (
+                          <span className="inline-flex items-center gap-1 text-[11px] font-bold px-2.5 py-1 rounded-full"
+                            style={{ background: `${step.color}12`, color: step.color }}>
+                            <Clock size={11} /> {step.delai}
+                          </span>
+                        )}
                       </div>
-                      <h3 className="font-bold text-sm text-gray-800 mb-2 leading-snug">{step.title}</h3>
-                      <p className="text-xs text-gray-500 leading-relaxed flex-1">{step.desc}</p>
-                      {step.delai && (
-                        <span className="inline-flex items-center gap-1 mt-3 text-[10px] font-bold px-2.5 py-1 rounded-full self-start"
-                          style={{ background: `${GOLD}18`, color: '#7A5C20' }}>
-                          ⏱ {step.delai}
-                        </span>
-                      )}
-                      {/* Connector dot */}
-                      {i < activeSteps.length - 1 && (
-                        <div className="hidden lg:block absolute -right-2.5 top-8 w-5 h-5 rounded-full border-2 border-white z-10"
-                          style={{ background: step.color }} />
-                      )}
+                      {/* Icon + title */}
+                      <div className="relative flex items-center gap-2.5 mb-2.5">
+                        <step.icon size={18} style={{ color: step.color, flexShrink: 0 }} />
+                        <h3 className="font-bold text-[15px] leading-snug" style={{ color: DARK }}>{step.title}</h3>
+                      </div>
+                      <p className="relative text-[13px] text-gray-500 leading-relaxed flex-1">{step.desc}</p>
                     </motion.div>
                   ))}
                 </div>
@@ -1093,7 +1208,7 @@ export default function HomePage() {
                         <Link to={programUrl(prog)} className="block group h-full">
                           <motion.div whileHover={{ y: -6 }} transition={{ duration: 0.22, ease: [0.22,1,0.36,1] }}
                             className="rounded-3xl overflow-hidden bg-white h-full flex flex-col"
-                            style={{ border: '1px solid #E8DDD0', boxShadow: '0 2px 12px rgba(0,0,0,0.06)' }}>
+                            style={{ border: '1px solid #E2E6F0', boxShadow: '0 2px 12px rgba(0,0,0,0.06)' }}>
 
                             {/* Image — pb.files.getUrl() construit l'URL correcte */}
                             <div className="relative h-52 bg-gray-50 overflow-hidden shrink-0">
@@ -1118,7 +1233,7 @@ export default function HomePage() {
                                   <span className="text-xs font-medium" style={{ color: `${BURGUNDY}60` }}>CPI Immobilier</span>
                                 </div>
                               </div>
-                              <div className="absolute inset-0" style={{ background: 'linear-gradient(to top, rgba(28,10,16,0.65) 0%, transparent 50%)' }} />
+                              <div className="absolute inset-0" style={{ background: 'linear-gradient(to top, rgba(21,14,61,0.65) 0%, transparent 50%)' }} />
 
                               {/* Status badge */}
                               <span className="absolute top-3 left-3 px-2.5 py-1 rounded-xl text-[10px] font-bold text-white shadow"
@@ -1151,7 +1266,7 @@ export default function HomePage() {
 
                             {/* Content */}
                             <div className="p-5 flex flex-col flex-1">
-                              <h3 className="font-bold text-base mb-1.5 group-hover:text-[#8B1A1A] transition-colors line-clamp-1" style={{ color: DARK }}>{prog.titre}</h3>
+                              <h3 className="font-bold text-base mb-1.5 group-hover:text-[#1400FF] transition-colors line-clamp-1" style={{ color: DARK }}>{prog.titre}</h3>
                               {prog.description && (
                                 <p className="text-xs text-gray-500 leading-relaxed line-clamp-2 mb-3">{prog.description}</p>
                               )}
@@ -1232,7 +1347,7 @@ export default function HomePage() {
                             <Building2 size={60} style={{ color: `${GOLD}60` }} />
                           </div>
                           {/* Overlay gradient */}
-                          <div className="absolute inset-0" style={{ background: 'linear-gradient(to right, transparent 50%, rgba(28,10,16,0.6) 100%)' }} />
+                          <div className="absolute inset-0" style={{ background: 'linear-gradient(to right, transparent 50%, rgba(21,14,61,0.6) 100%)' }} />
                           {/* Status badge */}
                           <span className="absolute top-4 left-4 px-3 py-1 rounded-xl text-[11px] font-bold text-white shadow-lg"
                             style={{ background: st.bg }}>{st.label}</span>
@@ -1254,9 +1369,17 @@ export default function HomePage() {
                               {hc('prog_vedette_badge', 'Résidence vedette')}
                             </span>
                             <h3 className="text-xl sm:text-2xl font-bold text-white mb-2 leading-tight">{vedette.titre}</h3>
-                            {vedette.description && (
-                              <p className="text-white/55 text-sm leading-relaxed line-clamp-3 mb-5">{vedette.description}</p>
-                            )}
+                            <p className="text-white/60 text-sm leading-relaxed line-clamp-4 mb-5">
+                              {vedette.description_courte || vedette.description ||
+                                `Programme immobilier ${vedette.type === 'Parcelles' ? 'de parcelles viabilisées' : 'de villas clés en main'}${vedette.localisation ? ` à ${vedette.localisation}` : ''}, avec titre foncier garanti et financement bancaire à taux préférentiel — conçu pour les enseignants du Sénégal.`}
+                            </p>
+                            <ul className="space-y-1.5 mb-5">
+                              {['Titre foncier individuel garanti', 'Financement bancaire sur 25 ans', 'Accompagnement CPI × CHUES'].map((f) => (
+                                <li key={f} className="flex items-center gap-2 text-white/70 text-[13px]">
+                                  <CheckCircle2 size={14} style={{ color: GOLD }} className="shrink-0" /> {f}
+                                </li>
+                              ))}
+                            </ul>
 
                             {/* Stats programme */}
                             <div className="grid grid-cols-2 gap-2.5 mb-5">
@@ -1303,8 +1426,8 @@ export default function HomePage() {
                           {/* CTA */}
                           <Link to={programUrl(vedette)}>
                             <motion.div whileHover={{ scale: 1.02 }} whileTap={{ scale: 0.96 }}
-                              className="flex items-center justify-center gap-2 py-3 px-5 rounded-2xl font-bold text-sm cursor-pointer"
-                              style={{ background: GOLD, color: DARK }}>
+                              className="flex items-center justify-center gap-2 py-3 px-5 rounded-2xl font-bold text-sm cursor-pointer text-white"
+                              style={{ background: BURGUNDY, boxShadow: `0 6px 20px ${BURGUNDY}55` }}>
                               {hc('prog_vedette_cta', 'Découvrir ce programme')} <ArrowRight size={14} />
                             </motion.div>
                           </Link>
@@ -1321,8 +1444,8 @@ export default function HomePage() {
                 <div className="flex flex-col sm:flex-row items-center justify-center gap-4 mt-10">
                   <Link to="/parcelles">
                     <motion.span whileHover={{ scale: 1.02 }} whileTap={{ scale: 0.96 }}
-                      className="inline-flex items-center gap-2 px-6 py-3 rounded-xl text-sm font-bold text-white cursor-pointer"
-                      style={{ background: '#0d9488' }}>
+                      className="inline-flex items-center gap-2 px-6 py-3 rounded-xl text-sm font-bold text-white cursor-pointer transition-shadow duration-200 hover:shadow-[0_8px_28px_rgba(20,0,255,0.55)]"
+                      style={{ background: 'linear-gradient(135deg, #1400FF 0%, #0E00CC 100%)', boxShadow: '0 4px 16px rgba(20,0,255,0.35)' }}>
                       Voir les parcelles disponibles <ArrowRight size={14} />
                     </motion.span>
                   </Link>
@@ -1352,56 +1475,61 @@ export default function HomePage() {
               </div>
             </Reveal>
 
-            <div className="relative max-w-4xl mx-auto">
+            <div className="relative max-w-3xl mx-auto">
               <AnimatePresence mode="wait">
                 <motion.div key={activeTestimonial}
                   initial={{ opacity: 0, x: 30 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: -30 }}
                   transition={{ duration: 0.45, ease: [0.22,1,0.36,1] }}
-                  className="bg-white rounded-3xl overflow-hidden shadow-lg"
-                  style={{ border: `1px solid rgba(200,169,110,0.2)` }}>
-                  <div className="flex flex-col md:flex-row">
-
-                    {/* Left: identity panel */}
-                    <div className="p-8 flex flex-col items-center text-center md:w-56 border-b md:border-b-0 md:border-r shrink-0"
-                      style={{ borderColor: 'rgba(200,169,110,0.15)', background: CREAM }}>
-                      {/* Avatar */}
-                      {t.photo ? (
-                        <img src={cloudinaryOptimize(t.photo)} alt={t.name} className="w-20 h-20 rounded-full object-cover mb-4 shadow-md ring-4 ring-white" />
-                      ) : (
-                        <div className="w-20 h-20 rounded-full flex items-center justify-center text-white font-bold text-2xl mb-4 shadow-md ring-4 ring-white"
-                          style={{ background: BURGUNDY }}>
-                          {t.name ? t.name.charAt(0) : '?'}
-                        </div>
-                      )}
-                      <div className="font-bold text-sm leading-tight" style={{ color: DARK }}>{t.name}</div>
-                      <div className="text-xs text-gray-400 mt-0.5 leading-tight">{t.role}</div>
-                      {t.ville && (
-                        <div className="flex items-center gap-1 text-[11px] text-gray-400 mt-1">
-                          <MapPin size={10} />{t.ville}
-                        </div>
-                      )}
-                      {/* Type badge */}
-                      {t.type && (
-                        <span className="mt-3 text-[10px] font-bold px-2.5 py-1 rounded-full text-white"
-                          style={{ background: typeBadgeColor(t.type) }}>
-                          {t.type}
-                        </span>
-                      )}
-                      {/* Stars */}
-                      <div className="flex gap-0.5 mt-3">
+                  className="relative bg-white rounded-3xl overflow-hidden shadow-lg"
+                  style={{ border: `1px solid rgba(211,137,24,0.18)` }}>
+                  {/* Barre d'accent */}
+                  <div className="absolute top-0 left-0 right-0 h-1" style={{ background: `linear-gradient(90deg, ${BURGUNDY}, ${GOLD})` }} />
+                  <div className="p-8 sm:p-12">
+                    {/* Guillemet + étoiles */}
+                    <div className="flex items-start justify-between gap-4 mb-6">
+                      <Quote size={44} className="shrink-0" style={{ color: `${GOLD}30` }} />
+                      <div className="flex gap-0.5 pt-2">
                         {[1,2,3,4,5].map(s => (
-                          <Star key={s} size={14} fill={s <= (t.note || 5) ? GOLD : 'transparent'} style={{ color: GOLD }} />
+                          <Star key={s} size={16} fill={s <= (t.note || 5) ? GOLD : 'transparent'} style={{ color: GOLD }} />
                         ))}
                       </div>
-                      {t.date && <div className="text-[10px] text-gray-300 mt-2">{t.date}</div>}
                     </div>
-
-                    {/* Right: quote */}
-                    <div className="p-8 sm:p-10 flex flex-col justify-center flex-1">
-                      <Quote size={32} className="mb-4 flex-shrink-0" style={{ color: `${GOLD}30` }} />
-                      <blockquote className="text-gray-700 text-base sm:text-lg leading-relaxed font-medium italic">
-                        "{t.text}"
-                      </blockquote>
+                    {/* Citation — héros */}
+                    <blockquote className="text-lg sm:text-2xl leading-relaxed font-medium mb-8" style={{ color: DARK }}>
+                      «&nbsp;{t.text}&nbsp;»
+                    </blockquote>
+                    {/* Séparateur dégradé */}
+                    <div className="h-px w-full mb-6" style={{ background: 'linear-gradient(90deg, rgba(211,137,24,0.3), transparent)' }} />
+                    {/* Identité — pied */}
+                    <div className="flex items-center justify-between gap-4 flex-wrap">
+                      <div className="flex items-center gap-4">
+                        {t.photo ? (
+                          <img src={cloudinaryOptimize(t.photo)} alt={t.name} className="w-14 h-14 rounded-full object-cover shadow ring-2 ring-white shrink-0" />
+                        ) : (
+                          <div className="w-14 h-14 rounded-full flex items-center justify-center text-white font-bold text-xl shadow shrink-0"
+                            style={{ background: BURGUNDY }}>
+                            {t.name ? t.name.charAt(0) : '?'}
+                          </div>
+                        )}
+                        <div>
+                          <div className="font-bold text-base leading-tight" style={{ color: DARK }}>{t.name}</div>
+                          <div className="text-sm text-gray-500 mt-0.5">{t.role}</div>
+                          {t.ville && (
+                            <div className="flex items-center gap-1 text-xs text-gray-400 mt-0.5">
+                              <MapPin size={11} />{t.ville}
+                            </div>
+                          )}
+                        </div>
+                      </div>
+                      <div className="flex flex-col items-end gap-2">
+                        {t.type && (
+                          <span className="text-[11px] font-bold px-3 py-1 rounded-full"
+                            style={{ background: `${typeBadgeColor(t.type)}14`, color: typeBadgeColor(t.type) }}>
+                            {t.type}
+                          </span>
+                        )}
+                        {t.date && <span className="text-[11px] text-gray-400">{t.date}</span>}
+                      </div>
                     </div>
                   </div>
                 </motion.div>
@@ -1411,7 +1539,7 @@ export default function HomePage() {
               <div className="flex items-center justify-between mt-6 px-1">
                 <button onClick={prevTestimonial}
                   className="w-10 h-10 rounded-full flex items-center justify-center border transition-colors hover:bg-white hover:shadow-sm"
-                  style={{ borderColor: 'rgba(200,169,110,0.3)' }}>
+                  style={{ borderColor: 'rgba(211,137,24,0.3)' }}>
                   <ChevronLeft size={18} style={{ color: DARK }} />
                 </button>
                 {/* Pills */}
@@ -1428,7 +1556,7 @@ export default function HomePage() {
                 </div>
                 <button onClick={nextTestimonial}
                   className="w-10 h-10 rounded-full flex items-center justify-center border transition-colors hover:bg-white hover:shadow-sm"
-                  style={{ borderColor: 'rgba(200,169,110,0.3)' }}>
+                  style={{ borderColor: 'rgba(211,137,24,0.3)' }}>
                   <ChevronRight size={18} style={{ color: DARK }} />
                 </button>
               </div>
@@ -1476,18 +1604,13 @@ export default function HomePage() {
                   className="flex flex-col items-center gap-3">
                   {/* Logo card — static, non-clickable */}
                   <div
-                    className="w-full rounded-2xl flex items-center justify-center p-5 sm:p-6"
-                    style={{
-                      background:   '#FFFFFF',
-                      border:       '1px solid rgba(200,169,110,0.22)',
-                      boxShadow:    '0 2px 12px rgba(0,0,0,0.05)',
-                      aspectRatio:  '4/3',
-                    }}>
+                    className="group/logo w-full rounded-2xl flex items-center justify-center px-5 py-6 bg-white border border-[#D38918]/20 shadow-[0_2px_12px_rgba(0,0,0,0.05)] transition-all duration-300 hover:-translate-y-1 hover:border-[#1400FF]/30 hover:shadow-[0_12px_28px_rgba(20,0,255,0.10)]"
+                    style={{ height: '128px' }}>
                     {p.logo ? (
                       <img
                         src={cloudinaryOptimize(p.logo)}
                         alt={p.name.replace(/\n/g, ' ')}
-                        className="max-w-full max-h-16 sm:max-h-20 w-auto object-contain select-none"
+                        className="max-w-[80%] max-h-14 sm:max-h-16 w-auto object-contain select-none transition-transform duration-300 group-hover/logo:scale-[1.04]"
                         draggable={false}
                         loading="lazy"
                       />
@@ -1575,21 +1698,21 @@ export default function HomePage() {
           <div className="max-w-5xl mx-auto">
             <Reveal>
               <div className="relative overflow-hidden rounded-3xl"
-                style={{ background: `linear-gradient(135deg,${DARK} 0%,${BURGUNDY} 60%,#5A1010 100%)` }}>
+                style={{ background: `linear-gradient(135deg,${DARK} 0%,${BURGUNDY} 60%,#0C00A8 100%)` }}>
                 {/* Motif de points décoratifs */}
                 <div className="absolute inset-0 opacity-10" style={{
-                  backgroundImage: `radial-gradient(${GOLD} 1px,transparent 1px)`,
+                  backgroundImage: `radial-gradient(#ffffff 1px,transparent 1px)`,
                   backgroundSize: '28px 28px'
                 }} />
                 {/* Halo gauche */}
                 <div className="absolute -left-16 top-1/2 -translate-y-1/2 w-72 h-72 rounded-full opacity-20 blur-3xl"
-                  style={{ background: GOLD }} />
+                  style={{ background: BURGUNDY }} />
 
                 <div className="relative z-10 flex flex-col md:flex-row items-center gap-8 px-8 py-10 sm:py-12">
                   {/* Logo CBAO */}
                   <div className="flex-shrink-0">
                     {homeContent['cbao_banner_cta']?.image_url
-                      ? <img src={cloudinaryOptimize(homeContent['cbao_banner_cta'].image_url)} alt="CBAO"
+                      ? <img src={cloudinaryOptimize(homeContent['cbao_banner_cta'].image_url)} alt="Banque partenaire"
                           className="w-20 h-20 md:w-24 md:h-24 rounded-2xl object-contain bg-white p-2" />
                       : <div className="w-20 h-20 md:w-24 md:h-24 rounded-2xl flex items-center justify-center bg-white/15 border border-white/20">
                           <img src="/logos/cbao.webp" alt="CBAO Attijariwafa Bank"
@@ -1601,14 +1724,14 @@ export default function HomePage() {
                   {/* Texte */}
                   <div className="flex-1 text-center md:text-left">
                     <span className="inline-block px-3 py-1 rounded-full text-xs font-bold uppercase tracking-widest mb-3"
-                      style={{ background: `${GOLD}20`, color: GOLD }}>
-                      {hc('cbao_banner_badge', 'Partenaire bancaire exclusif')}
+                      style={{ background: 'rgba(255,255,255,0.15)', color: '#ffffff' }}>
+                      {hc('cbao_banner_badge', 'Nos banques partenaires')}
                     </span>
                     <h2 className="text-xl sm:text-2xl font-black text-white mb-2 leading-tight">
-                      {hc('cbao_banner_titre', 'Ouvrez votre compte CBAO — Offre AM SA KER')}
+                      {hc('cbao_banner_titre', 'Ouvrez votre compte auprès d\'une banque partenaire')}
                     </h2>
                     <p className="text-white/65 text-sm sm:text-base leading-relaxed max-w-xl">
-                      {hcd('cbao_banner_titre', "Pour bénéficier du financement CPI, vous devez être titulaire d'un compte CBAO. Ouvrez le vôtre dès aujourd'hui et accédez à l'offre préférentielle réservée aux enseignants.")}
+                      {hcd('cbao_banner_titre', "Pour bénéficier du financement CPI, vous devez disposer d'un compte auprès de l'une de nos banques partenaires. Ouvrez le vôtre dès aujourd'hui et accédez à l'offre préférentielle réservée aux enseignants.")}
                     </p>
                   </div>
 
@@ -1618,9 +1741,9 @@ export default function HomePage() {
                       href={hcd('cbao_banner_cta', 'https://cbaobank.com/fr/espace-media/actualites/credit-am-sa-ker')}
                       target="_blank" rel="noopener noreferrer"
                       className="inline-flex items-center justify-center gap-2 px-6 py-4 rounded-2xl text-sm font-bold whitespace-nowrap transition-all hover:-translate-y-0.5 hover:shadow-2xl"
-                      style={{ background: GOLD, color: DARK, boxShadow: `0 4px 24px ${GOLD}50` }}>
+                      style={{ background: '#ffffff', color: BURGUNDY, boxShadow: `0 4px 24px rgba(255,255,255,0.35)` }}>
                       <ExternalLink size={15} />
-                      {hc('cbao_banner_cta', 'Ouvrir un compte CBAO')}
+                      {hc('cbao_banner_cta', 'Ouvrir un compte')}
                     </a>
                     <Link to="/financement"
                       className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-2xl text-xs font-semibold text-white/70 hover:text-white transition-colors border border-white/20 hover:border-white/40">
@@ -1634,50 +1757,64 @@ export default function HomePage() {
         </section>
 
         {/* ══════════════════════════════════════════════════════════════
-            COUVERTURE NATIONALE — liens régionaux SEO longue traîne
+            GUIDE DE L'ENSEIGNANT PROPRIÉTAIRE — bloc éducatif
         ══════════════════════════════════════════════════════════════ */}
-        <section className="py-14 px-5 sm:px-6" style={{ background: '#faf9f7' }}>
-          <div className="max-w-5xl mx-auto">
+        <section className="py-20 sm:py-28 bg-white">
+          <div className="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8">
             <Reveal>
-              <h2 className="text-xl sm:text-2xl font-bold text-center mb-2" style={{ color: DARK }}>
-                Programme accessible depuis les 14 régions du Sénégal
-              </h2>
-              <p className="text-center text-gray-400 text-sm mb-8 max-w-xl mx-auto">
-                Inscription 100 % en ligne — financement CBAO dans votre agence locale
-              </p>
+              <div className="text-center mb-12">
+                <span className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-widest mb-3" style={{ color: GOLD }}>
+                  <BookOpen size={14} /> Ressources
+                </span>
+                <h2 className="text-3xl sm:text-4xl font-bold mt-1 mb-3" style={{ color: DARK }}>{hc('section_guide_titre', "Guide de l'enseignant propriétaire")}</h2>
+                <p className="text-gray-500 text-base max-w-2xl mx-auto">{hcd('section_guide_titre', "Tout ce qu'un enseignant doit comprendre avant de se lancer — financement, adhésion, sécurité foncière et choix du bien, expliqués simplement.")}</p>
+              </div>
             </Reveal>
-            <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-2">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 lg:gap-6">
               {[
-                { nom: 'Dakar',       slug: 'dakar',       nb: '42 000' },
-                { nom: 'Thiès',       slug: 'thies',       nb: '18 000' },
-                { nom: 'Diourbel',    slug: 'diourbel',    nb: '14 000' },
-                { nom: 'Saint-Louis', slug: 'saint-louis', nb: '12 000' },
-                { nom: 'Kaolack',     slug: 'kaolack',     nb: '11 000' },
-                { nom: 'Louga',       slug: 'louga',       nb: '9 000'  },
-                { nom: 'Ziguinchor',  slug: 'ziguinchor',  nb: '8 000'  },
-                { nom: 'Fatick',      slug: 'fatick',      nb: '7 000'  },
-                { nom: 'Kolda',       slug: 'kolda',       nb: '6 000'  },
-                { nom: 'Tambacounda', slug: 'tambacounda', nb: '5 000'  },
-                { nom: 'Matam',       slug: 'matam',       nb: '5 000'  },
-                { nom: 'Kaffrine',    slug: 'kaffrine',    nb: '5 000'  },
-                { nom: 'Sédhiou',     slug: 'sedhiou',     nb: '4 000'  },
-                { nom: 'Kédougou',    slug: 'kedougou',    nb: '2 000'  },
-              ].map((r, i) => (
-                <Reveal key={r.slug} delay={i * 0.03}>
-                  <Link to={`/logement-enseignant-${r.slug}`}
-                    className="block rounded-xl border border-gray-100 bg-white p-3 text-center hover:border-[#8B1A1A] hover:shadow-sm transition-all duration-200 group">
-                    <p className="font-bold text-xs group-hover:text-[#8B1A1A] transition-colors" style={{ color: DARK }}>{r.nom}</p>
-                    <p className="text-[10px] text-gray-400 mt-0.5">{r.nb} enseignants</p>
+                { icon: GraduationCap, color: BURGUNDY,  to: '/inscription', tag: 'Étape 1',
+                  title: "Adhésion CHUES : mode d'emploi",
+                  desc: "Qui peut adhérer, quels justificatifs préparer et comment activer votre éligibilité au programme." },
+                { icon: Banknote,      color: BORDEAUX, to: '/financement', tag: 'Financement',
+                  title: "Comprendre le crédit bancaire",
+                  desc: "Durée, taux préférentiel, capacité d'emprunt et rôle des banques partenaires — sans jargon." },
+                { icon: ShieldCheck,   color: GOLD,      to: '/parcelles',   tag: 'Sécurité',
+                  title: "Titre foncier & garanties",
+                  desc: "Pourquoi le titre foncier individuel protège votre investissement et comment CPI le sécurise." },
+                { icon: Home,          color: BURGUNDY,  to: '/villas',      tag: 'Choisir',
+                  title: "Villa ou parcelle ?",
+                  desc: "Comparez clé en main et terrain à bâtir selon votre budget, votre rythme et vos objectifs." },
+              ].map((g, i) => (
+                <Reveal key={i} delay={i * 0.08}>
+                  <Link to={g.to} className="block group h-full">
+                    <motion.div whileHover={{ y: -6 }} transition={{ duration: 0.25, ease: [0.22,1,0.36,1] }}
+                      className="h-full flex flex-col rounded-3xl p-6 bg-white"
+                      style={{ border: '1px solid #E2E6F0', boxShadow: '0 2px 12px rgba(0,0,0,0.05)' }}>
+                      <div className="w-12 h-12 rounded-2xl flex items-center justify-center mb-4 shrink-0"
+                        style={{ background: `${g.color}14`, border: `1px solid ${g.color}25` }}>
+                        <g.icon size={22} style={{ color: g.color }} />
+                      </div>
+                      <span className="text-[11px] font-bold uppercase tracking-widest mb-2" style={{ color: g.color }}>{g.tag}</span>
+                      <h3 className="text-base font-bold mb-2 leading-snug" style={{ color: DARK }}>{g.title}</h3>
+                      <p className="text-sm text-gray-500 leading-relaxed mb-4 flex-1">{g.desc}</p>
+                      <span className="inline-flex items-center gap-1.5 text-sm font-bold mt-auto transition-transform group-hover:translate-x-0.5" style={{ color: g.color }}>
+                        Lire le guide <ArrowRight size={14} />
+                      </span>
+                    </motion.div>
                   </Link>
                 </Reveal>
               ))}
             </div>
-            <Reveal className="text-center mt-6">
-              <Link to="/logement-enseignant-senegal"
-                className="inline-flex items-center gap-2 text-sm font-semibold transition-colors"
-                style={{ color: BURGUNDY }}>
-                Guide complet logement enseignant Sénégal <ArrowRight size={14} />
-              </Link>
+            <Reveal delay={0.4}>
+              <div className="text-center mt-10">
+                <Link to="/contact">
+                  <motion.span whileHover={{ scale: 1.02 }} whileTap={{ scale: 0.96 }}
+                    className="inline-flex items-center gap-2 px-6 py-3 rounded-xl text-sm font-bold text-white transition-all"
+                    style={{ background: BURGUNDY }}>
+                    Une question ? Parler à un conseiller <ArrowRight size={14} />
+                  </motion.span>
+                </Link>
+              </div>
             </Reveal>
           </div>
         </section>
@@ -1685,7 +1822,7 @@ export default function HomePage() {
         {/* ══════════════════════════════════════════════════════════════
             FAQ — featured snippets SEO
         ══════════════════════════════════════════════════════════════ */}
-        <section className="py-16 px-5 sm:px-6" style={{ background: '#fff' }}>
+        <section className="py-16 px-5 sm:px-6" style={{ background: CREAM }}>
           <div className="max-w-3xl mx-auto">
             <Reveal>
               <h2 className="text-xl sm:text-2xl font-bold text-center mb-2" style={{ color: DARK }}>
@@ -1701,12 +1838,12 @@ export default function HomePage() {
                 a: "Tout enseignant ou fonctionnaire du Sénégal membre de la CHUES peut accéder au programme. L'adhésion CHUES est vérifiée lors de l'inscription en ligne.",
               },
               {
-                q: "Comment fonctionne le financement CBAO pour les enseignants ?",
-                a: "La CBAO propose l'offre AM SA KER : prêt immobilier avec retenue sur salaire, remboursement sur 10 à 20 ans, taux préférentiel. CPI transmet votre dossier à la CBAO gratuitement — aucun frais n'est perçu par CPI. Seule la CBAO prélève 1% de frais de dossier.",
+                q: "Comment fonctionne le financement bancaire pour les enseignants ?",
+                a: "La banque partenaire propose l'offre AM SA KER : prêt immobilier avec retenue sur salaire, remboursement sur 10 à 20 ans, taux préférentiel. CPI transmet votre dossier à la banque partenaire gratuitement — aucun frais n'est perçu par CPI. Seule la banque prélève 1% de frais de dossier.",
               },
               {
                 q: "Où se situe le programme CPI CHUES ?",
-                a: "Les villas et parcelles sont à Ngolfagnick, dans la région de Thiès, à 1h de Dakar via la voie rapide. Le programme est accessible aux enseignants des 14 régions grâce au financement en ligne et au réseau CBAO.",
+                a: "Les villas et parcelles sont à Ngolfagnick, dans la région de Thiès, à 1h de Dakar via la voie rapide. Le programme est accessible aux enseignants des 14 régions grâce au financement en ligne et au réseau de nos banques partenaires.",
               },
               {
                 q: "Quels types de biens sont disponibles ?",
@@ -1714,7 +1851,7 @@ export default function HomePage() {
               },
               {
                 q: "Combien de temps dure l'acquisition ?",
-                a: "De l'inscription à la remise des clés : environ 12 à 18 mois. Constitution du dossier (2 semaines), validation CBAO (4 semaines), puis construction. Les parcelles sont disponibles plus rapidement.",
+                a: "De l'inscription à la remise des clés : environ 12 à 18 mois. Constitution du dossier (2 semaines), validation bancaire (4 semaines), puis construction. Les parcelles sont disponibles plus rapidement.",
               },
               {
                 q: "Le titre foncier est-il garanti ?",
@@ -1722,10 +1859,10 @@ export default function HomePage() {
               },
             ].map(({ q, a }, i) => (
               <Reveal key={i} delay={i * 0.05}>
-                <details className="border-b border-gray-100 py-4 group" itemScope itemProp="mainEntity" itemType="https://schema.org/Question">
-                  <summary className="flex items-center justify-between cursor-pointer list-none font-semibold text-sm sm:text-base" style={{ color: DARK }} itemProp="name">
+                <details className="border-b border-gray-100 py-4 group transition-colors duration-200 open:border-[#1400FF]/30" itemScope itemProp="mainEntity" itemType="https://schema.org/Question">
+                  <summary className="flex items-center justify-between cursor-pointer list-none font-semibold text-sm sm:text-base transition-colors" style={{ color: DARK }} itemProp="name">
                     {q}
-                    <span className="ml-3 text-gray-400 group-open:rotate-45 transition-transform duration-200 text-lg leading-none select-none">+</span>
+                    <span className="ml-3 flex items-center justify-center w-7 h-7 rounded-full text-gray-400 bg-gray-100 group-hover:bg-[#1400FF]/10 group-hover:text-[#1400FF] group-open:rotate-45 group-open:bg-[#1400FF] group-open:text-white transition-all duration-200 text-lg leading-none select-none shrink-0">+</span>
                   </summary>
                   <div className="mt-3 text-sm text-gray-600 leading-relaxed" itemScope itemProp="acceptedAnswer" itemType="https://schema.org/Answer">
                     <p itemProp="text">{a}</p>

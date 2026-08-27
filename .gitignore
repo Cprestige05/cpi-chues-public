@@ -21,3 +21,6 @@ apps/pocketbase/pb_data/
 /*.tar.gz
 /*.zip
 /CPI-CHUES DOSSIER_REPRISE_.pdf
+
+# Rapport d'audit de sécurité (ne pas versionner)
+SECURITY_AUDIT_*.md

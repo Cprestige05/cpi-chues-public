@@ -12,8 +12,8 @@ import React from 'react';
  */
 
 const LOGO_URL = '/logos/cpi.webp';
-const BURGUNDY = '#8B1A1A';
-const GOLD     = '#C8A96E';
+const BURGUNDY = '#1400FF';
+const GOLD     = '#D38918';
 
 const CpiLogo = ({
   size = 40,
@@ -32,7 +32,7 @@ const CpiLogo = ({
         style={{
           width: ringSize,
           height: ringSize,
-          background: `linear-gradient(135deg, ${BURGUNDY}, #5C0F0F)`,
+          background: `linear-gradient(135deg, ${BURGUNDY}, #0E00CC)`,
           boxShadow: `0 0 0 2px ${GOLD}55, 0 2px 8px rgba(0,0,0,0.35)`,
         }}
       >
@@ -70,7 +70,7 @@ const CpiLogo = ({
             className="font-bold leading-tight"
             style={{
               fontSize: Math.max(12, size * 0.35),
-              color: light ? '#ffffff' : '#1C0A10',
+              color: light ? '#ffffff' : '#150E3D',
             }}
           >
             CPI Immobilier

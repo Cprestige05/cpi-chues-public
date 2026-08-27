@@ -28,8 +28,8 @@ const GAP = 4;
 const PAD = 16;
 
 const ParcelMap = ({ isAdmin = false }) => {
-  const { isAdmin: authIsAdmin, isSuperAdmin } = useAuth();
-  const showClient = authIsAdmin || isSuperAdmin || isAdmin;
+  const { isAdmin: authIsAdmin } = useAuth();
+  const showClient = authIsAdmin || isAdmin;
 
   const [parcels, setParcels] = useState([]);
   const [loading, setLoading] = useState(true);

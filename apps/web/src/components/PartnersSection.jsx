@@ -8,7 +8,7 @@ import { Link } from 'react-router-dom';
  *
  * ⚠️ RÈGLE ABSOLUE :
  * - CPI Immobilier : commercialise et accompagne — NE finance PAS
- * - CBAO Attijariwafa Bank : SEUL acteur du financement
+ * - Banques partenaires (dont la CBAO Attijariwafa Bank) : assurent le financement
  * - CHUES : facilite les adhésions et la communication
  *
  * TODO : Remplacer les blocs colorés par les vrais logos une fois
@@ -29,11 +29,11 @@ const partners = [
       '+10 000 clients accompagnés',
       'Promoteur officiel du programme',
     ],
-    badge: { text: 'Promoteur officiel', bg: 'bg-[#8B1A1A]/10', color: 'text-[#8B1A1A]' },
+    badge: { text: 'Promoteur officiel', bg: 'bg-[#1400FF]/10', color: 'text-[#1400FF]' },
     icon: ShieldCheck,
-    brandBg: '#8B1A1A',
-    borderColor: 'border-[#8B1A1A]/20',
-    accentColor: '#8B1A1A',
+    brandBg: '#1400FF',
+    borderColor: 'border-[#1400FF]/20',
+    accentColor: '#1400FF',
     // Remplacer par : logoSrc: '/logos/cpi-logo.svg'
   },
   {
@@ -61,9 +61,9 @@ const partners = [
     shortName: 'CBAO',
     fullName: 'CBAO Groupe Attijariwafa Bank',
     legalName: 'CBAO Groupe Attijariwafa Bank',
-    role: 'Partenaire bancaire exclusif',
+    role: 'Banque partenaire',
     description:
-      "La CBAO gère intégralement le financement du programme. Conditions préférentielles pour les enseignants membres de la CHUES : taux bonifiés, durée jusqu'à 25 ans, financement jusqu'à 100%.",
+      "Nos banques partenaires assurent le financement du programme. Conditions préférentielles pour les enseignants membres de la CHUES : taux bonifiés, durée jusqu'à 25 ans, financement jusqu'à 100%.",
     details: [
       'Taux préférentiel bonifié',
       "Financement jusqu'à 100%",
@@ -153,7 +153,7 @@ const PartnersSection = () => {
           transition={{ duration: 0.6 }}
           className="text-center mb-16"
         >
-          <span className="inline-block px-4 py-1.5 rounded-full bg-[#8B1A1A]/10 text-[#8B1A1A] text-sm font-semibold mb-4 uppercase tracking-wider">
+          <span className="inline-block px-4 py-1.5 rounded-full bg-[#1400FF]/10 text-[#1400FF] text-sm font-semibold mb-4 uppercase tracking-wider">
             Partenaires institutionnels
           </span>
           <h2 className="text-3xl md:text-4xl font-display font-bold text-gray-900 mb-4">
@@ -178,11 +178,11 @@ const PartnersSection = () => {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: '-40px' }}
           transition={{ duration: 0.55 }}
-          className="bg-[#F7F3EC] border border-[#E8DDD0] rounded-2xl p-8 flex flex-col md:flex-row items-center justify-between gap-6"
+          className="bg-[#F4F6FB] border border-[#E2E6F0] rounded-2xl p-8 flex flex-col md:flex-row items-center justify-between gap-6"
         >
           <div className="flex items-center gap-4">
-            <div className="w-12 h-12 rounded-full bg-[#C8A96E]/20 flex items-center justify-center flex-shrink-0">
-              <ShieldCheck className="w-6 h-6 text-[#C8A96E]" />
+            <div className="w-12 h-12 rounded-full bg-[#D38918]/20 flex items-center justify-center flex-shrink-0">
+              <ShieldCheck className="w-6 h-6 text-[#D38918]" />
             </div>
             <div>
               <p className="font-bold text-gray-900 text-lg">Convention tripartite signée le 07 janvier 2026</p>
@@ -193,7 +193,7 @@ const PartnersSection = () => {
           </div>
           <Link
             to="/financement"
-            className="flex-shrink-0 inline-flex items-center gap-2 px-6 py-3 bg-[#8B1A1A] text-white font-bold rounded-xl hover:bg-[#7A1515] transition-colors text-sm whitespace-nowrap"
+            className="flex-shrink-0 inline-flex items-center gap-2 px-6 py-3 bg-[#1400FF] text-white font-bold rounded-xl hover:bg-[#7A1515] transition-colors text-sm whitespace-nowrap"
           >
             Voir les conditions <ArrowRight size={16} />
           </Link>

@@ -7,19 +7,19 @@ import Header from '@/components/Header.jsx';
 import Footer from '@/components/Footer.jsx';
 import { useAuth } from '@/contexts/AuthContext.jsx';
 
-const BURGUNDY = '#8B1A1A';
-const GOLD     = '#C8A96E';
-const DARK     = '#1C0A10';
+const BURGUNDY = '#1400FF';
+const GOLD     = '#D38918';
+const DARK     = '#150E3D';
 
 const InscriptionRefuseePage = () => {
   const { currentUser, logout } = useAuth();
 
   return (
-    <div className="min-h-screen flex flex-col" style={{ background: '#F7F3EC' }}>
+    <div className="min-h-screen flex flex-col" style={{ background: '#F4F6FB' }}>
       <Helmet><title>Inscription refusée | CPI Immobilier</title></Helmet>
       <Header />
 
-      <main className="flex-grow pt-28 lg:pt-32 pb-16 px-4">
+      <main id="main-content" tabIndex={-1} className="flex-grow pt-28 lg:pt-32 pb-16 px-4">
         <div className="max-w-xl mx-auto">
           <motion.div
             initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5 }}

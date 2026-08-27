@@ -51,11 +51,11 @@ const REGIONS_SN = [
 const FAQ_ITEMS = [
   {
     q: 'Qui peut bénéficier du programme CPI × CHUES ?',
-    a: "Tout enseignant ou personnel de l'Éducation nationale du Sénégal, membre de la CHUES (Coopérative d'Habitat des Usagers de l'Enseignement du Sénégal). Les enseignants contractuels éligibles à un financement CBAO peuvent également accéder au programme.",
+    a: "Tout enseignant ou personnel de l'Éducation nationale du Sénégal, membre de la CHUES (Coopérative d'Habitat des Usagers de l'Enseignement du Sénégal). Les enseignants contractuels éligibles à un financement bancaire peuvent également accéder au programme.",
   },
   {
-    q: 'Comment se déroule le financement CBAO pour les enseignants ?',
-    a: "La CBAO propose un crédit immobilier sur 15 à 20 ans avec un taux préférentiel pour les fonctionnaires. L'apport personnel recommandé est de 500 000 FCFA pour bloquer votre bien. Le dossier est instruit par nos conseillers et transmis directement à la banque.",
+    q: 'Comment se déroule le financement bancaire pour les enseignants ?',
+    a: "La banque partenaire propose un crédit immobilier sur 15 à 20 ans avec un taux préférentiel pour les fonctionnaires. L'apport personnel recommandé est de 500 000 FCFA pour bloquer votre bien. Le dossier est instruit par nos conseillers et transmis directement à la banque.",
   },
   {
     q: 'Où sont situées les villas du programme ?',
@@ -86,8 +86,8 @@ const FAQ_ITEMS = [
     a: "L'inscription est entièrement en ligne sur cpi-chues.com — accessible depuis n'importe quelle région du Sénégal. Vous pouvez aussi nous contacter par WhatsApp au +221 77 664 94 00. Nos conseillers vous accompagnent à distance de la constitution du dossier jusqu'à la signature chez le notaire.",
   },
   {
-    q: 'La CBAO est-elle présente dans toutes les régions du Sénégal ?',
-    a: "Oui. La CBAO Attijariwafa Bank dispose d'agences dans toutes les régions du Sénégal : Dakar, Thiès, Saint-Louis, Kaolack, Ziguinchor, Louga, Diourbel, Tambacounda, Kolda, Matam, Fatick, Kaffrine, Sédhiou et Kédougou. Vous pouvez déposer votre dossier CBAO dans l'agence la plus proche de votre établissement.",
+    q: 'La banque partenaire est-elle présente dans toutes les régions du Sénégal ?',
+    a: "Oui. Nos banques partenaires disposent d'agences dans toutes les régions du Sénégal : Dakar, Thiès, Saint-Louis, Kaolack, Ziguinchor, Louga, Diourbel, Tambacounda, Kolda, Matam, Fatick, Kaffrine, Sédhiou et Kédougou. Vous pouvez déposer votre dossier de financement dans l'agence la plus proche de votre établissement.",
   },
   {
     q: 'Puis-je visiter les villas si je vis loin de Thiès ?',
@@ -136,7 +136,7 @@ const VILLAS_STATIC = [
 
 const STEPS = [
   { icon: UserPlus,   n: '1', title: 'Inscription',    desc: "Créez votre dossier en ligne en 5 minutes. Indiquez votre statut d'enseignant et votre établissement." },
-  { icon: FileText,   n: '2', title: 'Dossier CBAO',   desc: 'Nos conseillers vous accompagnent pour constituer votre dossier de financement bancaire.' },
+  { icon: FileText,   n: '2', title: 'Dossier de financement',   desc: 'Nos conseillers vous accompagnent pour constituer votre dossier de financement bancaire.' },
   { icon: ShieldCheck, n: '3', title: 'Réservation',   desc: 'Versez 500 000 FCFA pour bloquer votre bien. Un contrat de réservation est signé immédiatement.' },
   { icon: KeyRound,   n: '4', title: 'Livraison',      desc: "Recevez vos clés et votre titre foncier individuel par acte notarié à la livraison." },
 ];
@@ -161,7 +161,7 @@ const JSON_LD_ARTICLE_BASE = {
   "@context": "https://schema.org",
   "@type": "Article",
   "headline": "Logement enseignant Sénégal — Programme immobilier CPI × CHUES",
-  "description": "Guide complet pour les enseignants du Sénégal souhaitant accéder à la propriété grâce au programme CPI × CHUES : villas, parcelles, financement CBAO, titre foncier.",
+  "description": "Guide complet pour les enseignants du Sénégal souhaitant accéder à la propriété grâce au programme CPI × CHUES : villas, parcelles, financement bancaire, titre foncier.",
   "url": "https://cpi-chues.com/logement-enseignant-senegal",
   "author": { "@type": "Organization", "name": "CPI — Compagnie Prestige Immobilier" },
   "publisher": {
@@ -225,14 +225,14 @@ export default function LogementEnseignantPage() {
     <>
       <Helmet>
         <title>Logement Enseignant Sénégal — CPI × CHUES Thiès</title>
-        <meta name="description" content="Programme logement enseignants Sénégal : villas F3, F4, F4 R+1 et parcelles à Thiès. Financement CBAO, titre foncier. Membres CHUES prioritaires." />
-        <meta name="keywords" content="logement enseignant Sénégal, programme immobilier CHUES, villa enseignant Sénégal, maison enseignant Thiès, financement CBAO enseignants, devenir propriétaire enseignant, parcelle enseignant Sénégal, villa Thiès enseignant, programme Ngolfagnick enseignants, achat immobilier fonctionnaire Sénégal, logement enseignant Dakar, logement enseignant Saint-Louis, logement enseignant Ziguinchor, logement enseignant Kaolack, logement enseignant Diourbel, logement enseignant Louga, logement enseignant Tambacounda, logement enseignant Kolda, logement enseignant Matam, logement enseignant Fatick, logement enseignant Kaffrine, logement enseignant Sédhiou, logement enseignant Kédougou, maison enseignant toutes régions Sénégal" />
+        <meta name="description" content="Programme logement enseignants Sénégal : villas F3, F4, F4 R+1 et parcelles à Thiès. Financement bancaire, titre foncier. Membres CHUES prioritaires." />
+        <meta name="keywords" content="logement enseignant Sénégal, programme immobilier CHUES, villa enseignant Sénégal, maison enseignant Thiès, financement bancaire enseignants, devenir propriétaire enseignant, parcelle enseignant Sénégal, villa Thiès enseignant, programme Ngolfagnick enseignants, achat immobilier fonctionnaire Sénégal, logement enseignant Dakar, logement enseignant Saint-Louis, logement enseignant Ziguinchor, logement enseignant Kaolack, logement enseignant Diourbel, logement enseignant Louga, logement enseignant Tambacounda, logement enseignant Kolda, logement enseignant Matam, logement enseignant Fatick, logement enseignant Kaffrine, logement enseignant Sédhiou, logement enseignant Kédougou, maison enseignant toutes régions Sénégal" />
         <link rel="canonical" href="https://cpi-chues.com/logement-enseignant-senegal" />
         <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
         <meta property="og:type" content="article" />
         <meta property="og:site_name" content="CPI Immobilier Sénégal" />
         <meta property="og:title" content="Logement Enseignant Sénégal — Programme CPI × CHUES" />
-        <meta property="og:description" content="Villas et parcelles pour enseignants du Sénégal à Thiès. Financement CBAO, titre foncier individuel, livraison clé en main. Programme CPI × CHUES." />
+        <meta property="og:description" content="Villas et parcelles pour enseignants du Sénégal à Thiès. Financement bancaire, titre foncier individuel, livraison clé en main. Programme CPI × CHUES." />
         <meta property="og:url" content="https://cpi-chues.com/logement-enseignant-senegal" />
         <meta property="og:image" content={ogImage} />
         <meta property="og:image:width" content="1200" />
@@ -240,7 +240,7 @@ export default function LogementEnseignantPage() {
         <meta property="og:image:alt" content="Villa pour enseignants — Programme CPI CHUES Thiès Sénégal" />
         <meta name="twitter:card" content="summary_large_image" />
         <meta name="twitter:title" content="Logement Enseignant Sénégal — Programme CPI × CHUES" />
-        <meta name="twitter:description" content="Villas clé en main et parcelles viabilisées pour les enseignants du Sénégal. Financement CBAO disponible." />
+        <meta name="twitter:description" content="Villas clé en main et parcelles viabilisées pour les enseignants du Sénégal. Financement bancaire disponible." />
         <meta name="twitter:image" content={ogImage} />
         <script type="application/ld+json">{JSON.stringify(JSON_LD_FAQ)}</script>
         <script type="application/ld+json">{JSON.stringify(JSON_LD_ARTICLE)}</script>
@@ -249,17 +249,17 @@ export default function LogementEnseignantPage() {
 
       <Header />
 
-      <main>
+      <main id="main-content" tabIndex={-1}>
 
         {/* ── Hero ─────────────────────────────────────────────────────────── */}
-        <section className="relative overflow-hidden pt-28 pb-16 px-5 sm:px-8"
+        <section className="relative overflow-hidden min-h-[80vh] flex items-center pt-28 pb-16 px-5 sm:px-8"
           style={{ background: `linear-gradient(135deg, ${DARK} 0%, #3a0f1f 100%)` }}>
           {/* Image de fond depuis CMS */}
           {ogImage && ogImage !== 'https://cpi-chues.com/logos/cpi-logo.png' && (
             <div className="absolute inset-0 opacity-10"
               style={{ backgroundImage: `url(${ogImage})`, backgroundSize: 'cover', backgroundPosition: 'center' }} />
           )}
-          <div className="relative max-w-4xl mx-auto text-center text-white">
+          <div className="relative w-full max-w-4xl mx-auto text-center text-white">
             <Reveal>
               <span className="inline-block px-4 py-1 rounded-full text-xs font-semibold mb-4 tracking-widest uppercase"
                 style={{ background: GOLD + '22', color: GOLD, border: `1px solid ${GOLD}44` }}>
@@ -269,7 +269,7 @@ export default function LogementEnseignantPage() {
                 Logement pour enseignants<br className="hidden sm:block" /> au Sénégal
               </h1>
               <p className="text-lg sm:text-xl text-white/80 max-w-2xl mx-auto mb-8 leading-relaxed">
-                Villas clé en main et parcelles viabilisées à Thiès. Financement CBAO adapté
+                Villas clé en main et parcelles viabilisées à Thiès. Financement bancaire adapté
                 aux fonctionnaires. Titre foncier individuel garanti. Réservé en priorité aux membres CHUES.
               </p>
               <div className="flex flex-wrap gap-4 justify-center">
@@ -301,7 +301,7 @@ export default function LogementEnseignantPage() {
             </Reveal>
             <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
               {[
-                { icon: Banknote,     title: 'Financement CBAO dédié',          desc: "Crédit immobilier sur 15–20 ans avec taux préférentiel pour les fonctionnaires de l'Éducation nationale." },
+                { icon: Banknote,     title: 'Financement bancaire dédié',          desc: "Crédit immobilier sur 15–20 ans avec taux préférentiel pour les fonctionnaires de l'Éducation nationale." },
                 { icon: ShieldCheck,  title: 'Titre foncier individuel',         desc: "Chaque bien est sécurisé par un titre foncier établi par acte notarié — aucun risque juridique." },
                 { icon: KeyRound,     title: 'Livraison clé en main',            desc: "Gros œuvre, second œuvre, sanitaires, menuiserie, peinture, portail — rien à débourser en plus." },
                 { icon: MapPin,       title: 'Thiès — Ngolfagnick',              desc: "5 km du centre-ville, accès direct N2, école et centre de santé à moins de 15 min." },
@@ -459,21 +459,21 @@ export default function LogementEnseignantPage() {
               <Link to="/financement"
                 className="inline-flex items-center gap-2 px-7 py-4 rounded-full font-semibold text-sm border"
                 style={{ borderColor: BURGUNDY, color: BURGUNDY }}>
-                <Banknote size={16} /> Vérifier mon financement CBAO
+                <Banknote size={16} /> Vérifier mon financement bancaire
               </Link>
             </div>
           </div>
         </section>
 
-        {/* ── Financement CBAO ─────────────────────────────────────────────── */}
+        {/* ── Financement bancaire ─────────────────────────────────────────────── */}
         <section className="py-16 px-5 sm:px-8 bg-white">
           <div className="max-w-4xl mx-auto">
             <Reveal>
               <h2 className="text-2xl sm:text-3xl font-bold text-center mb-3" style={{ color: DARK }}>
-                Financement CBAO pour les enseignants du Sénégal
+                Financement bancaire pour les enseignants du Sénégal
               </h2>
               <p className="text-center text-gray-500 text-sm mb-10 max-w-2xl mx-auto">
-                La CBAO est le partenaire bancaire exclusif du programme. Elle propose aux enseignants un crédit
+                Nos banques partenaires assurent le financement du programme. Elles proposent aux enseignants un crédit
                 immobilier avec des conditions adaptées aux fonctionnaires de l'Éducation nationale.
               </p>
             </Reveal>
@@ -496,7 +496,7 @@ export default function LogementEnseignantPage() {
               <Link to="/financement"
                 className="inline-flex items-center gap-2 px-7 py-4 rounded-full font-bold text-sm text-white shadow transition-opacity hover:opacity-90"
                 style={{ background: BURGUNDY }}>
-                En savoir plus sur le financement CBAO <ArrowRight size={14} />
+                En savoir plus sur le financement bancaire <ArrowRight size={14} />
               </Link>
             </div>
           </div>
@@ -567,7 +567,7 @@ export default function LogementEnseignantPage() {
             </div>
             <Reveal>
               <p className="text-center text-xs text-gray-400 mt-8">
-                La CBAO Attijariwafa Bank dispose d'agences dans les 14 régions du Sénégal pour traiter votre dossier de financement.
+                Nos banques partenaires disposent d'agences dans les 14 régions du Sénégal pour traiter votre dossier de financement.
               </p>
             </Reveal>
           </div>
@@ -610,7 +610,7 @@ export default function LogementEnseignantPage() {
                 { to: '/villas/f4',                   label: 'Villa F4 RDC' },
                 { to: '/villas/f4-r1',                label: 'Villa F4 R+1' },
                 { to: '/parcelles',                   label: 'Parcelles viabilisées' },
-                { to: '/financement',                 label: 'Financement CBAO' },
+                { to: '/financement',                 label: 'Financement bancaire' },
                 { to: '/simulateur',                  label: 'Simulateur de prêt' },
                 { to: '/faq',                         label: 'FAQ programme' },
                 { to: '/contact',                     label: 'Contacter CPI' },

@@ -1,5 +1,6 @@
 
 import React, { useState, useEffect, useCallback } from 'react';
+import useEscapeKey from '@/hooks/useEscapeKey.js';
 import { Helmet } from 'react-helmet';
 import { Link } from 'react-router-dom';
 import {
@@ -40,7 +41,7 @@ const StatCard = ({ icon: Icon, label, value, color }) => (
 );
 
 const AdminClientsPage = () => {
-  const { isSuperAdmin } = useAuth();
+  const { isAdmin } = useAuth();
 
   const [clients, setClients] = useState([]);
   const [loading, setLoading] = useState(true);
@@ -67,13 +68,14 @@ const AdminClientsPage = () => {
   const [linkSearch, setLinkSearch]         = useState('');
   const [linkResults, setLinkResults]       = useState([]);
   const [linkSearching, setLinkSearching]   = useState(false);
+  useEscapeKey(linkModalOpen, () => setLinkModalOpen(false));
   const [linkSaving, setLinkSaving]         = useState(false);
 
   const { exportToExcel } = useExport();
 
   // Link helper — both pages resolve to the same RegistrationDetailPage
   const dossierLink = (reg) =>
-    isSuperAdmin ? `/superadmin/inscriptions/${reg.id}` : `/admin/inscriptions/${reg.id}`;
+    `/admin/inscriptions/${reg.id}`;
 
   useEffect(() => {
     const loadPrograms = async () => {
@@ -162,7 +164,7 @@ const AdminClientsPage = () => {
     } finally {
       setLoading(false);
     }
-  }, [page, search, statusFilter, programFilter, isSuperAdmin]);
+  }, [page, search, statusFilter, programFilter, isAdmin]);
 
   useEffect(() => {
     fetchClients();
@@ -457,11 +459,11 @@ const AdminClientsPage = () => {
       {linkModalOpen && linkTarget && (
         <div className="fixed inset-0 z-[300] flex items-center justify-center bg-black/50 p-4"
              onClick={e => { if (e.target === e.currentTarget) setLinkModalOpen(false); }}>
-          <div className="bg-white rounded-2xl shadow-2xl w-full max-w-md overflow-hidden">
+          <div role="dialog" aria-modal="true" aria-labelledby="link-modal-title" className="bg-white rounded-2xl shadow-2xl w-full max-w-md overflow-hidden">
             {/* Header */}
-            <div className="bg-gradient-to-r from-[#8B1A1A] to-[#a02020] px-5 py-4 flex items-center justify-between">
+            <div className="bg-gradient-to-r from-[#1400FF] to-[#a02020] px-5 py-4 flex items-center justify-between">
               <div>
-                <h2 className="text-white font-bold text-base">Lier un compte utilisateur</h2>
+                <h2 id="link-modal-title" className="text-white font-bold text-base">Lier un compte utilisateur</h2>
                 <p className="text-white/70 text-xs mt-0.5">Dossier de <strong className="text-white">{linkTarget.firstName} {linkTarget.lastName}</strong></p>
               </div>
               <button onClick={() => setLinkModalOpen(false)} className="text-white/60 hover:text-white">
@@ -479,7 +481,7 @@ const AdminClientsPage = () => {
                 <Search className="absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground" size={14} />
                 <input
                   type="text"
-                  className="w-full pl-9 pr-4 py-2.5 border border-gray-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-[#8B1A1A]/30"
+                  className="w-full pl-9 pr-4 py-2.5 border border-gray-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-[#1400FF]/30"
                   placeholder="Email ou nom de l'utilisateur..."
                   value={linkSearch}
                   onChange={e => {
@@ -501,7 +503,7 @@ const AdminClientsPage = () => {
                 )}
                 {linkResults.map(user => (
                   <div key={user.id}
-                    className="flex items-center justify-between p-3 border border-gray-100 rounded-xl hover:border-[#8B1A1A]/30 hover:bg-[#8B1A1A]/5 transition-all group"
+                    className="flex items-center justify-between p-3 border border-gray-100 rounded-xl hover:border-[#1400FF]/30 hover:bg-[#1400FF]/5 transition-all group"
                   >
                     <div>
                       <p className="text-sm font-semibold text-gray-800">{user.name || user.email}</p>
@@ -511,7 +513,7 @@ const AdminClientsPage = () => {
                     <button
                       onClick={() => handleConfirmLink(user.id)}
                       disabled={linkSaving}
-                      className="flex items-center gap-1.5 px-3 py-1.5 bg-[#8B1A1A] text-white rounded-lg text-xs font-bold hover:bg-[#a02020] disabled:opacity-50 transition-colors"
+                      className="flex items-center gap-1.5 px-3 py-1.5 bg-[#1400FF] text-white rounded-lg text-xs font-bold hover:bg-[#a02020] disabled:opacity-50 transition-colors"
                     >
                       {linkSaving ? <Loader2 size={12} className="animate-spin" /> : <Link2 size={12} />}
                       Lier

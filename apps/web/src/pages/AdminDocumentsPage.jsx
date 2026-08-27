@@ -99,10 +99,10 @@ function ClientFolder({ clientName, clientId, regId, docs, onValidate, onReject,
         className="w-full flex items-center gap-3 px-5 py-4 text-left hover:bg-gray-50/80 transition-colors"
         onClick={() => setOpen(o => !o)}
       >
-        <div className="w-10 h-10 rounded-lg bg-[#8B1A1A]/10 flex items-center justify-center shrink-0">
+        <div className="w-10 h-10 rounded-lg bg-[#1400FF]/10 flex items-center justify-center shrink-0">
           {open
-            ? <FolderOpen className="w-5 h-5 text-[#8B1A1A]" />
-            : <Folder className="w-5 h-5 text-[#8B1A1A]" />}
+            ? <FolderOpen className="w-5 h-5 text-[#1400FF]" />
+            : <Folder className="w-5 h-5 text-[#1400FF]" />}
         </div>
         <div className="flex-1 min-w-0">
           <p className="font-semibold text-gray-900 truncate">{clientName}</p>
@@ -120,7 +120,7 @@ function ClientFolder({ clientName, clientId, regId, docs, onValidate, onReject,
           <Button
             variant="ghost"
             size="sm"
-            className="text-xs text-[#8B1A1A] hover:bg-[#8B1A1A]/10"
+            className="text-xs text-[#1400FF] hover:bg-[#1400FF]/10"
             onClick={e => { e.stopPropagation(); exportClientDocsList(clientName, docs); }}
             title="Exporter ce dossier"
           >
@@ -443,11 +443,11 @@ const AdminDocumentsPage = () => {
           <Button
             variant="outline" size="sm"
             onClick={() => exportAllClients(filteredGroups.filter(g => g.docs.length > 0))}
-            className="text-[#8B1A1A] border-[#8B1A1A]/30 hover:bg-[#8B1A1A]/5"
+            className="text-[#1400FF] border-[#1400FF]/30 hover:bg-[#1400FF]/5"
           >
             <Download size={14} className="mr-1.5" /> Exporter tout
           </Button>
-          <Button onClick={() => setIsModalOpen(true)} className="bg-[#8B1A1A] hover:bg-[#8B1A1A]/90 text-white" size="sm">
+          <Button onClick={() => setIsModalOpen(true)} className="bg-[#1400FF] hover:bg-[#1400FF]/90 text-white" size="sm">
             <Upload size={14} className="mr-1.5" /> Ajouter un document
           </Button>
         </div>
@@ -458,7 +458,7 @@ const AdminDocumentsPage = () => {
         {/* KPI row */}
         <div className="grid grid-cols-2 md:grid-cols-5 gap-3">
           {[
-            { label: 'Clients', value: stats.clients, color: '#8B1A1A', icon: Users },
+            { label: 'Clients', value: stats.clients, color: '#1400FF', icon: Users },
             { label: 'Total docs', value: stats.total, color: '#6B7280', icon: FileText },
             { label: 'En attente', value: stats.pending, color: '#EA580C', icon: FileClock },
             { label: 'Validés', value: stats.validated, color: '#16A34A', icon: FileCheck },
@@ -508,7 +508,7 @@ const AdminDocumentsPage = () => {
         {/* Client folders */}
         {loading ? (
           <div className="flex flex-col items-center justify-center py-24 text-gray-400 gap-3">
-            <Loader2 className="w-8 h-8 animate-spin text-[#8B1A1A]" />
+            <Loader2 className="w-8 h-8 animate-spin text-[#1400FF]" />
             <p>Chargement des dossiers…</p>
           </div>
         ) : filteredGroups.length === 0 ? (
@@ -595,7 +595,7 @@ const AdminDocumentsPage = () => {
             </div>
             <DialogFooter className="pt-2">
               <Button type="button" variant="outline" onClick={() => setIsModalOpen(false)}>Annuler</Button>
-              <Button type="submit" disabled={isSubmitting} className="bg-[#8B1A1A] hover:bg-[#8B1A1A]/90 text-white">
+              <Button type="submit" disabled={isSubmitting} className="bg-[#1400FF] hover:bg-[#1400FF]/90 text-white">
                 {isSubmitting ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : <Upload className="mr-2 h-4 w-4" />}
                 Uploader
               </Button>

@@ -18,7 +18,7 @@ const FAQ = [
   {
     keywords: ['financement', 'cbao', 'crédit', 'prêt', 'banque'],
     answer:
-      'Le financement CBAO est disponible pour les enseignants membres CHUES. La validation prend 5 à 10 jours ouvrables après envoi du dossier complet.',
+      'Le financement de nos banques partenaires est disponible pour les enseignants membres CHUES. La validation prend 5 à 10 jours ouvrables après envoi du dossier complet.',
   },
   {
     keywords: ['paiement', 'virement', 'montant', 'prix', 'tarif'],
@@ -140,7 +140,7 @@ export default function ClientFAQChatbot() {
       {/* Floating button */}
       <button
         onClick={() => setOpen((v) => !v)}
-        className="fixed bottom-6 right-6 z-50 w-14 h-14 rounded-full bg-[#8B1A1A] text-white shadow-lg flex items-center justify-center hover:bg-[#a02020] transition-colors focus:outline-none"
+        className="fixed bottom-6 right-6 z-50 w-14 h-14 rounded-full bg-[#1400FF] text-white shadow-lg flex items-center justify-center hover:bg-[#a02020] transition-colors focus:outline-none"
         aria-label="Ouvrir l'assistant CPI"
       >
         {open ? (
@@ -168,7 +168,7 @@ export default function ClientFAQChatbot() {
         style={{ height: '450px' }}
       >
         {/* Header */}
-        <div className="bg-[#8B1A1A] text-white px-4 py-3 flex items-center justify-between shrink-0">
+        <div className="bg-[#1400FF] text-white px-4 py-3 flex items-center justify-between shrink-0">
           <div className="flex items-center gap-2">
             <div className="w-8 h-8 rounded-full bg-white/20 flex items-center justify-center text-base">
               🏠
@@ -197,7 +197,7 @@ export default function ClientFAQChatbot() {
               <div
                 className={`max-w-[80%] rounded-2xl px-3 py-2 text-sm leading-relaxed shadow-sm ${
                   msg.from === 'user'
-                    ? 'bg-[#8B1A1A] text-white rounded-br-sm'
+                    ? 'bg-[#1400FF] text-white rounded-br-sm'
                     : 'bg-white text-gray-700 rounded-bl-sm border border-gray-100'
                 }`}
               >
@@ -230,7 +230,7 @@ export default function ClientFAQChatbot() {
                 <button
                   key={qr}
                   onClick={() => handleSend(qr)}
-                  className="text-xs bg-white border border-[#8B1A1A]/30 text-[#8B1A1A] rounded-full px-3 py-1 hover:bg-[#8B1A1A]/5 transition-colors"
+                  className="text-xs bg-white border border-[#1400FF]/30 text-[#1400FF] rounded-full px-3 py-1 hover:bg-[#1400FF]/5 transition-colors"
                 >
                   {qr}
                 </button>
@@ -250,12 +250,12 @@ export default function ClientFAQChatbot() {
             onChange={(e) => setInput(e.target.value)}
             onKeyDown={handleKey}
             placeholder="Votre question..."
-            className="flex-1 text-sm border border-gray-200 rounded-full px-4 py-2 focus:outline-none focus:ring-2 focus:ring-[#8B1A1A]/30 focus:border-[#8B1A1A]/50"
+            className="flex-1 text-sm border border-gray-200 rounded-full px-4 py-2 focus:outline-none focus:ring-2 focus:ring-[#1400FF]/30 focus:border-[#1400FF]/50"
           />
           <button
             onClick={() => handleSend()}
             disabled={!input.trim()}
-            className="w-9 h-9 rounded-full bg-[#8B1A1A] text-white flex items-center justify-center hover:bg-[#a02020] disabled:opacity-40 disabled:cursor-not-allowed transition-colors shrink-0"
+            className="w-9 h-9 rounded-full bg-[#1400FF] text-white flex items-center justify-center hover:bg-[#a02020] disabled:opacity-40 disabled:cursor-not-allowed transition-colors shrink-0"
             aria-label="Envoyer"
           >
             <Send className="w-4 h-4" />

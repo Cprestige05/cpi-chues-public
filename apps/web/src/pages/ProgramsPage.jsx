@@ -53,11 +53,11 @@ const ProgramsPage = () => {
 
       <Header />
 
-      <main className="flex-grow bg-muted/30">
+      <main id="main-content" tabIndex={-1} className="flex-grow bg-muted/30">
         <div className="bg-primary text-primary-foreground py-16">
           <div className="container-custom">
             {pageContent['badge_garantie']?.is_active && (
-              <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[#C8A96E]/20 text-[#8B1A1A] text-sm font-bold mb-4">
+              <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[#D38918]/20 text-[#1400FF] text-sm font-bold mb-4">
                 {pc('badge_garantie', 'Titre foncier garanti')}
               </div>
             )}

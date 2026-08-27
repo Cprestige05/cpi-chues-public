@@ -1,5 +1,7 @@
 
 import React, { useState, useEffect, useCallback } from 'react';
+import { formatXOF } from '@/lib/utils';
+import useEscapeKey from '@/hooks/useEscapeKey.js';
 import { Helmet } from 'react-helmet';
 import { Link, useOutletContext } from 'react-router-dom';
 import { MapPin, HardHat, FileCheck, AlertCircle, RefreshCw, ShieldAlert, CheckCircle2, CalendarDays, FolderOpen, Building2, TrendingDown, Calendar, ChevronRight, Sparkles, Phone, Home, Layers } from 'lucide-react';
@@ -33,8 +35,7 @@ const FinancialSummaryCard = ({ registration, sharedOrders, sharedEcheancier }) 
   const [data, setData]       = useState(null);
   const [loading, setLoading] = useState(true);
 
-  const formatCurrency = (v) =>
-    new Intl.NumberFormat('fr-SN', { style: 'currency', currency: 'XOF', maximumFractionDigits: 0 }).format(v || 0);
+  const formatCurrency = formatXOF;
   const formatDate = (d) => d ? new Date(d).toLocaleDateString('fr-FR', { day: '2-digit', month: 'long', year: 'numeric' }) : '—';
 
   useEffect(() => {
@@ -305,15 +306,15 @@ const DeliveryCountdown = ({ registration }) => {
 
   // Countdown — animate the number with a CSS keyframe via inline style
   return (
-    <Card className="shadow-sm border-[#C8A96E]/30 bg-gradient-to-br from-[#8B1A1A]/5 to-[#C8A96E]/10">
+    <Card className="shadow-sm border-[#D38918]/30 bg-gradient-to-br from-[#1400FF]/5 to-[#D38918]/10">
       <CardContent className="p-5">
         <p className="text-xs text-muted-foreground uppercase tracking-wide font-semibold mb-3 flex items-center gap-1.5">
-          <CalendarDays size={14} className="text-[#C8A96E]" />
+          <CalendarDays size={14} className="text-[#D38918]" />
           Date de livraison estimée
         </p>
         <div className="flex items-center gap-5">
           <div
-            className="flex flex-col items-center justify-center w-24 h-24 rounded-2xl bg-[#8B1A1A] text-white shrink-0 shadow-lg"
+            className="flex flex-col items-center justify-center w-24 h-24 rounded-2xl bg-[#1400FF] text-white shrink-0 shadow-lg"
             style={{ animation: 'cpi-pulse 2s ease-in-out infinite' }}
           >
             <span className="text-4xl font-black leading-none">{days}</span>
@@ -332,8 +333,8 @@ const DeliveryCountdown = ({ registration }) => {
       {/* Inline keyframe — injected once */}
       <style>{`
         @keyframes cpi-pulse {
-          0%, 100% { transform: scale(1); box-shadow: 0 4px 20px rgba(139,26,26,0.3); }
-          50%       { transform: scale(1.04); box-shadow: 0 6px 28px rgba(139,26,26,0.45); }
+          0%, 100% { transform: scale(1); box-shadow: 0 4px 20px rgba(20,0,255,0.3); }
+          50%       { transform: scale(1.04); box-shadow: 0 6px 28px rgba(20,0,255,0.45); }
         }
       `}</style>
     </Card>
@@ -360,6 +361,7 @@ const CompleterDossierBanner = ({ registration, onUpdated }) => {
   const missingPhone   = !registration?.phone;
 
   const [open, setOpen]           = useState(false);
+  useEscapeKey(open, () => setOpen(false));
   const [programs, setPrograms]   = useState([]);
   const [saving, setSaving]       = useState(false);
   const [form, setForm]           = useState({
@@ -451,10 +453,10 @@ const CompleterDossierBanner = ({ registration, onUpdated }) => {
       {open && (
         <div className="fixed inset-0 z-[300] flex items-center justify-center bg-black/50 p-4"
              onClick={e => { if (e.target === e.currentTarget) setOpen(false); }}>
-          <div className="bg-white rounded-2xl shadow-2xl w-full max-w-lg overflow-hidden">
+          <div role="dialog" aria-modal="true" aria-labelledby="complete-dossier-title" className="bg-white rounded-2xl shadow-2xl w-full max-w-lg overflow-hidden">
             {/* Header */}
-            <div className="bg-gradient-to-r from-[#8B1A1A] to-[#a02020] px-6 py-5">
-              <h2 className="text-white font-bold text-xl">Compléter mon dossier</h2>
+            <div className="bg-gradient-to-r from-[#1400FF] to-[#a02020] px-6 py-5">
+              <h2 id="complete-dossier-title" className="text-white font-bold text-xl">Compléter mon dossier</h2>
               <p className="text-white/70 text-sm mt-0.5">Ces informations seront transmises à votre conseiller CPI.</p>
             </div>
 
@@ -463,10 +465,10 @@ const CompleterDossierBanner = ({ registration, onUpdated }) => {
               {/* Programme */}
               <div>
                 <label className="text-sm font-semibold text-gray-700 flex items-center gap-1.5 mb-2">
-                  <Building2 size={14} className="text-[#8B1A1A]" /> Programme souhaité
+                  <Building2 size={14} className="text-[#1400FF]" /> Programme souhaité
                 </label>
                 <select
-                  className="w-full border border-gray-200 rounded-xl px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-[#8B1A1A]/30"
+                  className="w-full border border-gray-200 rounded-xl px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-[#1400FF]/30"
                   value={form.programId}
                   onChange={e => {
                     const prog = programs.find(p => p.id === e.target.value);
@@ -483,14 +485,14 @@ const CompleterDossierBanner = ({ registration, onUpdated }) => {
               {/* Type de bien */}
               <div>
                 <label className="text-sm font-semibold text-gray-700 flex items-center gap-1.5 mb-2">
-                  <Home size={14} className="text-[#8B1A1A]" /> Type de bien souhaité
+                  <Home size={14} className="text-[#1400FF]" /> Type de bien souhaité
                 </label>
                 <div className="grid grid-cols-2 gap-2">
                   {BIENS_TYPES.map(bt => (
                     <label key={bt.value}
                       className={`flex items-center gap-2 border rounded-xl px-3 py-2.5 cursor-pointer transition-all text-sm ${
                         form.typologie_choisie === bt.value
-                          ? 'border-[#8B1A1A] bg-[#8B1A1A]/5 text-[#8B1A1A] font-semibold'
+                          ? 'border-[#1400FF] bg-[#1400FF]/5 text-[#1400FF] font-semibold'
                           : 'border-gray-200 hover:border-gray-300'
                       }`}
                     >
@@ -502,7 +504,7 @@ const CompleterDossierBanner = ({ registration, onUpdated }) => {
                         onChange={() => setForm(f => ({ ...f, typologie_choisie: bt.value }))}
                         className="hidden"
                       />
-                      <span className={`w-3 h-3 rounded-full border-2 shrink-0 ${form.typologie_choisie === bt.value ? 'bg-[#8B1A1A] border-[#8B1A1A]' : 'border-gray-300'}`} />
+                      <span className={`w-3 h-3 rounded-full border-2 shrink-0 ${form.typologie_choisie === bt.value ? 'bg-[#1400FF] border-[#1400FF]' : 'border-gray-300'}`} />
                       {bt.label}
                     </label>
                   ))}
@@ -512,7 +514,7 @@ const CompleterDossierBanner = ({ registration, onUpdated }) => {
               {/* Zone preference */}
               <div>
                 <label className="text-sm font-semibold text-gray-700 flex items-center gap-1.5 mb-2">
-                  <Layers size={14} className="text-[#8B1A1A]" /> Zone préférée <span className="font-normal text-gray-400">(optionnel)</span>
+                  <Layers size={14} className="text-[#1400FF]" /> Zone préférée <span className="font-normal text-gray-400">(optionnel)</span>
                 </label>
                 <div className="flex gap-2 flex-wrap">
                   {['A', 'B', 'C', 'D', 'E', 'Aucune préférence'].map(z => (
@@ -520,7 +522,7 @@ const CompleterDossierBanner = ({ registration, onUpdated }) => {
                       onClick={() => setForm(f => ({ ...f, zone_preference: z === 'Aucune préférence' ? '' : z }))}
                       className={`px-4 py-1.5 rounded-full border text-sm font-medium transition-all ${
                         (z === 'Aucune préférence' && !form.zone_preference) || form.zone_preference === z
-                          ? 'bg-[#8B1A1A] text-white border-[#8B1A1A]'
+                          ? 'bg-[#1400FF] text-white border-[#1400FF]'
                           : 'border-gray-200 text-gray-600 hover:border-gray-400'
                       }`}
                     >{z}</button>
@@ -532,11 +534,11 @@ const CompleterDossierBanner = ({ registration, onUpdated }) => {
               {missingPhone && (
                 <div>
                   <label className="text-sm font-semibold text-gray-700 flex items-center gap-1.5 mb-2">
-                    <Phone size={14} className="text-[#8B1A1A]" /> Téléphone principal
+                    <Phone size={14} className="text-[#1400FF]" /> Téléphone principal
                   </label>
                   <input
                     type="tel"
-                    className="w-full border border-gray-200 rounded-xl px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-[#8B1A1A]/30"
+                    className="w-full border border-gray-200 rounded-xl px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-[#1400FF]/30"
                     placeholder="+221 77 000 00 00"
                     value={form.phone}
                     onChange={e => setForm(f => ({ ...f, phone: e.target.value }))}
@@ -561,7 +563,7 @@ const CompleterDossierBanner = ({ registration, onUpdated }) => {
               <button
                 onClick={handleSave}
                 disabled={saving || (!form.programId && !form.program && !form.typologie_choisie && !form.phone)}
-                className="flex-1 bg-[#8B1A1A] hover:bg-[#a02020] text-white rounded-xl py-2.5 text-sm font-bold disabled:opacity-50 transition-colors"
+                className="flex-1 bg-[#1400FF] hover:bg-[#a02020] text-white rounded-xl py-2.5 text-sm font-bold disabled:opacity-50 transition-colors"
               >
                 {saving ? 'Enregistrement…' : 'Enregistrer'}
               </button>
@@ -609,7 +611,7 @@ const DossierProgressStepper = ({ status }) => {
                       isCompleted
                         ? 'bg-green-500 border-green-500 text-white'
                         : isActive
-                        ? 'bg-[#8B1A1A] border-[#8B1A1A] text-white scale-110'
+                        ? 'bg-[#1400FF] border-[#1400FF] text-white scale-110'
                         : 'bg-muted border-border text-muted-foreground'
                     }`}
                   >
@@ -617,7 +619,7 @@ const DossierProgressStepper = ({ status }) => {
                   </div>
                   <span
                     className={`text-[10px] text-center max-w-[72px] leading-tight ${
-                      isActive ? 'font-bold text-[#8B1A1A]' : isCompleted ? 'text-green-600 font-medium' : 'text-muted-foreground'
+                      isActive ? 'font-bold text-[#1400FF]' : isCompleted ? 'text-green-600 font-medium' : 'text-muted-foreground'
                     }`}
                   >
                     {step}
@@ -707,8 +709,7 @@ const MiniKPIBar = ({ registration, sharedOrders, sharedEcheancier }) => {
       .catch(() => setLoading(false));
   }, [registration?.id, sharedOrders, sharedEcheancier]);
 
-  const formatCurrency = (v) =>
-    new Intl.NumberFormat('fr-SN', { style: 'currency', currency: 'XOF', maximumFractionDigits: 0 }).format(v || 0);
+  const formatCurrency = formatXOF;
   const formatDate = (d) => d ? new Date(d).toLocaleDateString('fr-FR') : '—';
 
   const cards = [
@@ -823,7 +824,7 @@ const ClientDashboardPage = () => {
         // 403 = listRule PocketBase trop restrictive ou mal configurée
         // Ne PAS bloquer le rendu — afficher l'état vide avec un avertissement
         logPermissionError('ClientDashboardPage', e);
-        console.warn(`[ClientDashboardPage] Permission denied (403) for userId: ${currentUser?.id} — check PocketBase listRule for "registrations" collection. Expected: userId = @request.auth.id || @request.auth.role = "admin" || @request.auth.role = "superadmin"`);
+        console.warn(`[ClientDashboardPage] Permission denied (403) for userId: ${currentUser?.id} — check PocketBase listRule for "registrations" collection. Expected: userId = @request.auth.id || @request.auth.role = "admin"`);
         toast.warning('Erreur de configuration — contactez le support', {
           description: 'Vos données sont temporairement inaccessibles. Notre équipe a été notifiée.',
         });

@@ -49,8 +49,23 @@ router.post('/upload', async (req, res) => {
       return res.status(403).json({ error: 'Accès refusé — vous ne pouvez uploader que vos propres documents.' });
     }
 
+    // ── Validation type + taille (anti XSS stocké / abus de stockage) ──
+    // SVG et HTML volontairement exclus (vecteurs XSS une fois resservis).
+    const ALLOWED_MIME = new Set([
+      'application/pdf',
+      'image/jpeg', 'image/png', 'image/webp', 'image/heic',
+      'application/msword',
+      'application/vnd.openxmlformats-officedocument.wordprocessingml.document',
+    ]);
+    if (!ALLOWED_MIME.has(mimeType)) {
+      return res.status(400).json({ error: 'Type de fichier non autorisé (PDF, image JPEG/PNG/WebP/HEIC ou Word uniquement).' });
+    }
     const buffer = Buffer.from(fileBase64, 'base64');
-    const blob = new Blob([buffer], { type: mimeType || 'application/octet-stream' });
+    const MAX_BYTES = 10 * 1024 * 1024; // 10 Mo
+    if (buffer.length === 0 || buffer.length > MAX_BYTES) {
+      return res.status(400).json({ error: 'Fichier vide ou trop volumineux (max 10 Mo).' });
+    }
+    const blob = new Blob([buffer], { type: mimeType });
 
     const formData = new FormData();
     formData.append('file', blob, fileName);
